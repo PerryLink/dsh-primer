@@ -63,6 +63,7 @@
     "url": "git+https://github.com/PerryLink/dsh-primer.git"
   },
   "scripts": {
+    "check": "pnpm run typecheck && pnpm test",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "typecheck:ci": "tsc --noEmit --pretty false",
