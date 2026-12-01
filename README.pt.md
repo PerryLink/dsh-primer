@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: pergunte primeiro a versão do host — a base de conhecimento carrega como skill de agente sob demanda; só name + description ficam no catálogo, o corpo do SKILL.md carrega ao ser acionado e guide/ e references/ são lidos apenas quando citados; além do CLI dsh-plugin-dev new / check / verify">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: pergunte primeiro a versão do host — a base de conhecimento carrega como skill de agente sob demanda; só name + description ficam no catálogo, o corpo do SKILL.md carrega ao ser acionado e guide/ e references/ são lidos apenas quando citados; além do CLI dsh-plugin-dev new / check / verify">
 </picture>
 
 # dsh-primer
@@ -50,11 +50,11 @@ Por que não basta ler a documentação oficial? Porque ela é escrita para quem
 | **"Meu plugin está realmente correto?"** | Um [CLI sem dependências](SKILL.md) (`dsh-plugin-dev new / check / verify`) mais um [espelho literal offline](references/official-docs/) da documentação oficial, para que o agente cite a página exata em vez de adivinhar. |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="Estrutura de dois canais do dsh-primer: um bundle somente leitura alimenta uma camada cognitiva (registro da skill → uma entrada de catálogo → páginas sob demanda) e uma camada mecânica (new / check / verify / seams); os dois canais convergem num mesmo veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="Estrutura de dois canais do dsh-primer: um bundle somente leitura alimenta uma camada cognitiva (registro da skill → uma entrada de catálogo → páginas sob demanda) e uma camada mecânica (new / check / verify / seams); os dois canais convergem num mesmo veredicto">
 </picture>
 
-![dsh-primer: execução real de terminal](docs/assets/dsh-primer-demo.gif)
+![dsh-primer: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: pregunta primero la versión del host — la base de conocimiento se carga como skill de agente bajo demanda; solo name + description quedan en el catálogo, el cuerpo de SKILL.md se carga al activarse y guide/ y references/ se leen solo al citarlos; además del CLI dsh-plugin-dev new / check / verify">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: pregunta primero la versión del host — la base de conocimiento se carga como skill de agente bajo demanda; solo name + description quedan en el catálogo, el cuerpo de SKILL.md se carga al activarse y guide/ y references/ se leen solo al citarlos; además del CLI dsh-plugin-dev new / check / verify">
 </picture>
 
 # dsh-primer
@@ -50,11 +50,11 @@ Mantenido por la comunidad, **no** es un producto oficial de DeepSeek. DeepSeek 
 | **"¿Mi plugin es realmente correcto?"** | Un [CLI sin dependencias](SKILL.md) (`dsh-plugin-dev new / check / verify`) más un [espejo literal sin conexión](references/official-docs/) de la documentación oficial, para que el agente cite la página exacta en vez de adivinar. |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="Estructura de doble canal de dsh-primer: un bundle de solo lectura alimenta una capa cognitiva (registro de la skill → una entrada de catálogo → páginas bajo demanda) y una capa mecánica (new / check / verify / seams); ambas convergen en un mismo veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="Estructura de doble canal de dsh-primer: un bundle de solo lectura alimenta una capa cognitiva (registro de la skill → una entrada de catálogo → páginas bajo demanda) y una capa mecánica (new / check / verify / seams); ambas convergen en un mismo veredicto">
 </picture>
 
-![dsh-primer: ejecución real de terminal](docs/assets/dsh-primer-demo.gif)
+![dsh-primer: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

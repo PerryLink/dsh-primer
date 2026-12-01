@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: पहले होस्ट संस्करण पूछें — ज्ञान-आधार माँगने पर एजेंट स्किल के रूप में लोड होता है; कैटलॉग में केवल name + description रहते हैं, ट्रिगर पर SKILL.md का मुख्य भाग लोड होता है और guide/ तथा references/ केवल उद्धरण पर पढ़े जाते हैं; साथ में dsh-plugin-dev new / check / verify CLI">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: पहले होस्ट संस्करण पूछें — ज्ञान-आधार माँगने पर एजेंट स्किल के रूप में लोड होता है; कैटलॉग में केवल name + description रहते हैं, ट्रिगर पर SKILL.md का मुख्य भाग लोड होता है और guide/ तथा references/ केवल उद्धरण पर पढ़े जाते हैं; साथ में dsh-plugin-dev new / check / verify CLI">
 </picture>
 
 # dsh-primer
@@ -50,11 +50,11 @@ dsh plugin --profile <name> add dsh-primer
 | **"मेरा प्लगइन सचमुच सही है?"** | एक [शून्य-निर्भरता CLI](SKILL.md) (`dsh-plugin-dev new / check / verify`) और आधिकारिक दस्तावेज़ों का [शब्दशः ऑफ़लाइन मिरर](references/official-docs/), ताकि एजेंट अनुमान न लगाए बल्कि सटीक पृष्ठ उद्धृत करे। |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer की दो-चैनल संरचना: एक केवल-पढ़ने योग्य bundle संज्ञानात्मक परत (स्किल पंजीकरण → कैटलॉग में एक प्रविष्टि → माँगने पर पृष्ठ) और यांत्रिक परत (new / check / verify / seams) को भरता है; दोनों चैनल एक ही निष्कर्ष पर मिलते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer की दो-चैनल संरचना: एक केवल-पढ़ने योग्य bundle संज्ञानात्मक परत (स्किल पंजीकरण → कैटलॉग में एक प्रविष्टि → माँगने पर पृष्ठ) और यांत्रिक परत (new / check / verify / seams) को भरता है; दोनों चैनल एक ही निष्कर्ष पर मिलते हैं">
 </picture>
 
-![dsh-primer का असली टर्मिनल रन](docs/assets/dsh-primer-demo.gif)
+![dsh-primer का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

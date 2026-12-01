@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: ask the host version first — the knowledge base loads as an agent skill on demand; only name + description stay in the catalog, the SKILL.md body loads when triggered, and guide/ plus references/ are read only when cited; the dsh-plugin-dev new / check / verify CLI sits alongside">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: ask the host version first — the knowledge base loads as an agent skill on demand; only name + description stay in the catalog, the SKILL.md body loads when triggered, and guide/ plus references/ are read only when cited; the dsh-plugin-dev new / check / verify CLI sits alongside">
 </picture>
 
 # dsh-primer
@@ -50,8 +50,8 @@ Why not just read the official docs? Because they are written for someone who al
 | **"Is my plugin actually correct?"** | A [zero-dependency CLI](SKILL.md) (`dsh-plugin-dev new / check / verify`) plus an [offline verbatim mirror](references/official-docs/) of the official docs, so your agent can cite the exact page instead of guessing. |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer dual-channel structure: one read-only bundle feeds a cognitive layer (skill registration → one catalog entry → pages on demand) and a mechanical layer (new / check / verify / seams); both channels converge on one verdict">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer dual-channel structure: one read-only bundle feeds a cognitive layer (skill registration → one catalog entry → pages on demand) and a mechanical layer (new / check / verify / seams); both channels converge on one verdict">
 </picture>
 
 ## Three-step setup
@@ -171,7 +171,7 @@ dsh-plugin-dev seams <query> | --since <version>   # is this API in my target ho
 
 ## Examples
 
-![dsh-primer: real terminal run](docs/assets/dsh-primer-demo.gif)
+![dsh-primer: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
