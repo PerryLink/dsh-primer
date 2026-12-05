@@ -101,6 +101,10 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-05
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
 ## [0.4.8] - 2026-11-22
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
