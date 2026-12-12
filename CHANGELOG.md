@@ -101,6 +101,11 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-12-12
+
+- Compatibility: verify against DeepSeek Harness 0.3.0-alpha.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-alpha.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
+- Harness pins: `dsh-plugin-dev verify` (`--base`/`--headless` defaults) and `.github/workflows/compat.yml` move from `0.2.2-rc.3` to `0.3.0-alpha.1`; the in-repo `verify:self-contained` gate installs those exact base/headless bundles, and the older line is rejected by the 0.3.0 host at install time.
+
 ## [0.4.9] - 2026-12-05
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.

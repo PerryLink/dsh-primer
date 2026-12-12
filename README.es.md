@@ -11,7 +11,7 @@
 
 La base de conocimiento de desarrollo de plugins para DeepSeek Harness: espejo literal de la documentación oficial, matriz de compatibilidad de versiones, seams de migración y trampas probadas, instalada como skill de agente bajo demanda; además del CLI `dsh-plugin-dev new / check / verify`.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
