@@ -101,6 +101,12 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 
 ## [Unreleased]
 
+## [0.4.13] - 2026-12-13
+
+### Changed
+
+- Image assets are now labelled as **Illustrative mockup** (frames rendered from real command output, not screenshots): README captions/alt text were corrected, and `capture.json`/`screenshots.json` record the illustrative flag. No code/API change.
+
 ## [0.4.12] - 2026-12-13
 
 ### Changed

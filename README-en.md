@@ -171,9 +171,9 @@ dsh-plugin-dev seams <query> | --since <version>   # is this API in my target ho
 
 ## Examples
 
-![dsh-primer: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
+![dsh-primer: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
