@@ -43,7 +43,7 @@ const SCOPE_EXACT = new Set([
   'CONTRIBUTING.md',
   'CONTRIBUTING.zh.md',
   'CONTRIBUTING.i18n.yaml',
-  'README-zh.md',
+  'README.zh.md',
   'README.i18n.yaml',
   'THIRD_PARTY_NOTICES.md',
   'LICENSE',
@@ -137,7 +137,7 @@ if (asJson) {
     show('ADDED upstream (the mirror is missing these)', report.added)
     show('REMOVED upstream (the mirror still carries these)', report.removed)
     show('MODIFIED upstream (the mirror has stale content)', report.modified)
-    console.log('\nAction: run  pwsh -File scripts/sync-official-docs.ps1  to refresh the mirror (never hand-edit it).')
+    console.log('\nAction: run  node scripts/sync-official-docs.mjs --ref <newest tag reported by check-docs-drift.mjs>  to refresh the mirror (never hand-edit it; the pwsh script is the Windows equivalent).')
   }
 }
 

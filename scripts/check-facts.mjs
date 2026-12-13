@@ -13,7 +13,7 @@
 //
 // Usage: node scripts/check-facts.mjs [--json]
 
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const root = process.cwd()
@@ -123,37 +123,31 @@ function bulletsInSection(text, ordinal) {
   }
 }
 
-// ---- 4. Host line and the rc.3 upgrade-guide counts -------------------------------
-// The facts.json host block is the one home for the published line. Two things drift:
-// the dist-tags are restated in six prose files, and the "46 guides in rc.3" count only
-// holds if the 13 v0.2.2-rc.2 guides stay out of it.
+// ---- 4. Host line and the post-rc.3 guide directories -------------------------------
+// The facts.json host block is the one home for the published line; the dist-tags are
+// restated in seven prose files. The rc.3 tag's 46-guide count is a historical measurement
+// kept in facts.json: upstream keeps adding guide directories to released version folders,
+// so it is not asserted against a mirror that has moved past the rc.3 tag.
 {
   const host = facts.host
   const guideDir = join(root, 'references', 'official-docs', 'docs', 'upgrade-guide')
-  const counts = {}
-  for (const version of Object.keys(host.rc3GuideCounts).filter((v) => v !== 'total')) {
-    let dirs = []
-    try {
-      dirs = readdirSync(join(guideDir, `v${version}`), { withFileTypes: true })
-    } catch {
-      bad('rc.3 guide directories', `missing docs/upgrade-guide/v${version} in the mirror`)
-      continue
-    }
-    counts[version] = dirs.filter((e) => e.isDirectory()).length
-    const want = host.rc3GuideCounts[version]
-    if (counts[version] !== want) bad(`rc.3 guides v${version}`, `${counts[version]} dirs vs ${want} in facts.json`)
-    else ok(`rc.3 guides v${version}`, String(counts[version]))
-  }
-  const total = Object.values(counts).reduce((a, b) => a + b, 0)
-  if (total !== host.rc3GuideCounts.total) bad('rc.3 guides total', `${total} vs ${host.rc3GuideCounts.total} in facts.json`)
-  else ok('rc.3 guides total', String(total))
-
-  // The next-version guides are master-only; they must not be in the mirror at all.
+  // The 13 guides authored at v0.2.2-rc.2 were master-only while the mirror was pinned to the
+  // rc.3 tag. The mirror has since moved to the newer dsh-v0.3.0-rc.1 baseline, which includes
+  // the releases those guides landed in, so they are now expected in the mirror. The flag keeps
+  // the two baselines explicit instead of silently inverting the assertion.
   const nextDir = join(guideDir, `v${host.nextVersion.authoredAt}`)
-  let nextPresent = false
-  try { readdirSync(nextDir); nextPresent = true } catch { /* absent, as expected */ }
-  if (nextPresent) bad('next-version guides in mirror', `docs/upgrade-guide/v${host.nextVersion.authoredAt} is present but belongs after the rc.3 tag`)
-  else ok('next-version guides absent from mirror', host.nextVersion.authoredAt)
+  let nextPresent = 0
+  try {
+    nextPresent = readdirSync(nextDir, { withFileTypes: true }).filter((e) => e.isDirectory()).length
+  } catch { /* absent */ }
+  if (host.nextVersion.inMirror) {
+    if (nextPresent !== host.nextVersion.count) bad('post-rc.3 guides in mirror', `${nextPresent} dirs in v${host.nextVersion.authoredAt} vs ${host.nextVersion.count} in facts.json`)
+    else ok('post-rc.3 guides in mirror', `${host.nextVersion.authoredAt} (${nextPresent} dirs)`)
+  } else if (nextPresent > 0) {
+    bad('post-rc.3 guides in mirror', `docs/upgrade-guide/v${host.nextVersion.authoredAt} is present but belongs after the rc.3 tag`)
+  } else {
+    ok('post-rc.3 guides absent from mirror', host.nextVersion.authoredAt)
+  }
 
   // Every prose file that states the host line must restate these exact tokens.
   const docFiles = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md', 'SKILL.md', 'guide/version-matrix.md']
@@ -218,9 +212,19 @@ function bulletsInSection(text, ordinal) {
   if (unreleased !== facts.seams.unreleased) bad('unreleased seams', `${unreleased} vs ${facts.seams.unreleased}`)
   else ok('unreleased seams', String(unreleased))
 
-  // The seam index must baseline on the same release the mirror is pinned to.
-  if (idx.hostBaseline !== facts.mirror.pinnedTag) bad('seam host baseline', `${idx.hostBaseline} vs ${facts.mirror.pinnedTag}`)
+  // The seam index keeps its own baseline. It was derived from the 0.2.2 line inside the rc.3
+  // tag, and the mirror pin has since moved to a newer release; tying the two together would
+  // force a false claim that the index covers the newer line. Both values still have one home.
+  if (idx.hostBaseline !== facts.seams.hostBaseline) bad('seam host baseline', `${idx.hostBaseline} vs ${facts.seams.hostBaseline} in facts.json`)
   else ok('seam host baseline', idx.hostBaseline)
+
+  // Every seam cites an official guide under docs/upgrade-guide/**. The mirror refresh must not
+  // silently drop the evidence the index depends on (the guide tree legitimately gains files, so
+  // this asserts presence, not an exact count).
+  const cited = idx.seams.map((s) => s.doc).filter((doc) => typeof doc === 'string' && doc.startsWith('docs/'))
+  const missing = cited.filter((doc) => !existsSync(join(root, 'references', 'official-docs', doc)))
+  if (missing.length) bad('seam docs present in mirror', `${missing.length} cited guide(s) missing, e.g. ${missing.slice(0, 3).join(', ')}`)
+  else ok('seam docs present in mirror', `${cited.length} cited guides`)
 }
 
 // ---- 7. Release consistency ------------------------------------------------------

@@ -315,7 +315,7 @@ Este plugin **no** interfiere con otros plugins:
 
 | Superficie | Estado |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`. Línea actual del host: npm `latest` = `0.2.2-rc.1`, `next` = `0.2.2-rc.3`, `alpha` = `0.2.2-alpha.3`, etiqueta más reciente = `dsh-v0.2.2-rc.3`; **no existe línea estable** — las 44 versiones de npm y las 39 releases de GitHub son prereleases. El espejo de la documentación oficial está fijado en la etiqueta `dsh-v0.2.2-rc.3` (`38a6a5c9…`, sincronizado el 2026-11-14, 709 páginas md / 352 pares EN-ZH). |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`. Línea actual del host: npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, etiqueta más reciente = `dsh-v0.3.0-rc.1`; **no existe línea estable** — las 52 versiones de npm y las 47 releases de GitHub son prereleases. El espejo de la documentación oficial está fijado en la etiqueta `dsh-v0.3.0-rc.1` (`bb6cdc38…`, sincronizado el 2026-12-13, 1039 páginas md / 517 pares EN-ZH). |
 | Node | `>=24.9.0` |
 | Plataformas | Donde corra DSH (bundle ESM puro; sin código nativo, sin red) |
 | Modelo | Cualquiera (sin interacción con modelos: el host inyecta el cuerpo de la skill en el contexto) |

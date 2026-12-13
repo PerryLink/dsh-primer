@@ -115,7 +115,7 @@ else {
   console.log(`pinned (SNAPSHOT.md): ${result.pinnedRef} @ ${result.pinnedCommit}`)
   console.log(`upstream:             ${result.upstreamRef} @ ${result.upstreamCommit}`)
   console.log(`DRIFT: ${result.message ?? 'a newer official release tag exists than the one mirrored'}`)
-  console.log(`Action: run  pwsh -File scripts/sync-official-docs.ps1 -Ref ${result.upstreamRef}  to refresh the mirror (do not hand-edit it).`)
+  console.log(`Action: run  node scripts/sync-official-docs.mjs --ref ${result.upstreamRef}  to refresh the mirror (do not hand-edit it; the pwsh script is the Windows equivalent).`)
 }
 emit('yes')
 process.exit(failOnDrift ? 1 : 0)

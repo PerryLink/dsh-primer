@@ -15,8 +15,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-primer-hero-zh-light.webp" width="100%" alt="dsh-primer：先问版本，再写插件——知识库以 agent 技能按需加载，会话目录只常驻 name + description，触发后读 SKILL.md，引用时再取 guide/ 与 references/；另附 dsh-plugin-dev new / check / verify CLI">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-light.webp" width="100%" alt="dsh-primer：先问版本，再写插件——知识库以 agent 技能按需加载，会话目录只常驻 name + description，触发后读 SKILL.md，引用时再取 guide/ 与 references/；另附 dsh-plugin-dev new / check / verify CLI">
 </picture>
 
 # dsh-primer
@@ -24,6 +24,8 @@
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify` 脚手架与检查 CLI。
+
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -49,6 +51,10 @@ dsh plugin --profile <name> add dsh-primer
 
 ## 它是什么
 
+![dsh-primer 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
+
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
+
 `dsh-primer` 把 DSH 插件开发所需的东西打成一个可安装 bundle：一部分是知识库，注册成 `dsh-primer` agent 技能（每个会话的技能目录里可见，按需把工作流步骤、官方文档与社区深读加载进上下文）；另一部分是零运行时依赖的 `dsh-plugin-dev` CLI，在知识库之上提供三个机械层。
 
 社区维护，**非** DeepSeek 官方产品。DeepSeek Harness 处于开发者预览期并持续发布破坏性变更；有疑问时以 `references/official-docs/` 里的官方文档为准。
@@ -62,8 +68,8 @@ dsh plugin --profile <name> add dsh-primer
 | **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer 双通道结构：同一个只读 bundle 分成认知层（技能注册 → 目录常驻 1 条 → 按需取页）与机械层（new / check / verify / seams），两条通道汇成同一个结论">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer 双通道结构：同一个只读 bundle 分成认知层（技能注册 → 目录常驻 1 条 → 按需取页）与机械层（new / check / verify / seams），两条通道汇成同一个结论">
 </picture>
 
 ## 三步上手
@@ -304,7 +310,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 ## 已知限制
 
-- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.2.2-rc.3` / `38a6a5c9`），上游发新版时用 `scripts/sync-official-docs.ps1 -Ref <tag>` 重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
+- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.1` / `bb6cdc38`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
 - **`downloads/` 由脚本生成、不入库。** 原始快照（社区仓库归档、Discussions、文章）使用前需用 `scripts/download-*.ps1` 生成。
 - **`awesome-dsh-plugins` 内容仅本地。** 其上游声明内部使用约束，故不随仓库再分发。
 
@@ -323,7 +329,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`。当前宿主线：npm `latest` = `0.2.2-rc.1`、`next` = `0.2.2-rc.3`、`alpha` = `0.2.2-alpha.3`，最新 tag = `dsh-v0.2.2-rc.3`；**不存在稳定版**——44 个 npm 版本与 39 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.2.2-rc.3`（`38a6a5c9…`，2026-11-14 同步，709 篇 md / 352 对中英双语）。 |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`。当前宿主线：npm `latest` = `0.2.2-rc.5`、`next` = `0.3.0-rc.1`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；**不存在稳定版**——52 个 npm 版本与 47 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.1`（`bb6cdc38…`，2026-12-13 同步，1039 篇 md / 517 对中英双语）。 |
 | Node | `>=24.9.0` |
 | 平台 | 任何 DSH 可运行处（纯 ESM bundle；无原生代码、无网络） |
 | 模型 | 任意（不调用模型：技能正文由宿主注入上下文） |
@@ -401,17 +407,27 @@ Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plug
 | **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
 | **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
 | **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 已冻结 — 见仓库 README |
+| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 已退役 — 见仓库 README |
 | **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
 | **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
+| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 已冻结 — 见仓库 README |
+| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
 | **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
+| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
+| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
+| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
+| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
 | **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
 | **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
 | **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 已冻结 — 见仓库 README |
+| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
+| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
 | **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
+| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
 | **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
 | **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
@@ -422,7 +438,7 @@ Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plug
 | **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
 | **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
 | **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github](https://github.com/PerryLink/dsh-github)** |  |
+| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
 | **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
 | **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
 | **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
@@ -450,48 +466,42 @@ Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plug
 | **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
 | **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
 | **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
+| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
 | **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
 | **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
+| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
+| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
 | **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
 | **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-plugin-doctor](https://github.com/PerryLink/dsh-plugin-doctor)** | 🚫 已退役（仓库已归档） |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-plugin-kit](https://github.com/PerryLink/dsh-plugin-kit)** | 🚫 已退役（仓库已归档） |
-| **[dsh-plugin-upgrade](https://github.com/PerryLink/dsh-plugin-upgrade)** | 🚫 已退役（仓库已归档） |
 | **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
 | **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
 | **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
 | **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
+| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
 | **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
 | **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
+| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 已冻结 — 见仓库 README |
 | **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
 | **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
 | **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
 | **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
 | **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
+| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
 | **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 已冻结 — 见仓库 README |
+| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
+| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 已退役 — 见仓库 README |
 | **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
 | **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-skill-pack-security](https://github.com/PerryLink/dsh-skill-pack-security)** |  |
 | **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
 | **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
 | **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
 | **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
 | **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
+| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 已退役 — 见仓库 README |
 | **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
 | **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
 | **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-ticktick](https://github.com/PerryLink/dsh-ticktick)** | 🚫 已退役（仓库已归档） |
-| **[dsh-translate](https://github.com/PerryLink/dsh-translate)** |  |
 | **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 已退役（仓库已归档） |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 已退役（仓库已归档） |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 已退役（仓库已归档） |
 
 </details>
 
@@ -539,9 +549,9 @@ description: Use when developing, reviewing, packaging, debugging, or answering 
    | `0.1.7-alpha.1` – `0.2.1-alpha.1` | 中间线 | 会话格式 V4 已生效；§13 的 19 条**不适用** |
    | `0.2.1-alpha.2` – `0.2.2-alpha.2` | 0.2.1 尾线 | §13 的 19 条**适用**；`§14` 的 0.2.2 线（`K1`–`K46`）尚未落地 |
    | `0.2.2-alpha.3` – `0.2.2-rc.1` | 0.2.2 线中段 | `K1`–`K22` 已落地（alpha.3）、`K23`–`K27` 已落地（rc.1）；`K28`–`K46` 尚未 |
-   | `0.2.2-rc.2` 或更新（当前 `0.2.2-rc.3`） | **当前线** | §13 + §14 全部 **46 条**（`K1`–`K46`）适用；`v0.2.2-rc.2` 的 13 条指南是**下一版**内容，**不适用** |
-   | **npm `latest`（= `0.2.2-rc.1`）** | **默认安装拿到的就是这一版** | 它**早于**最新 tag 两个发布：`K28`–`K46` 尚未落地，其余同 0.2.2 线 |
-   **几个"最新"不是同一个东西**：npm `latest`=`0.2.2-rc.1`、`next`=`0.2.2-rc.3`、`alpha`=`0.2.2-alpha.3`，最新 tag = `dsh-v0.2.2-rc.3`（2026-11-13）。**不存在稳定版**（全部 44 个 npm 版本与 39 个 GitHub Release 都是 prerelease）。完整谱系、子包 `latest` 冻结陷阱与 peer/engines 区间选择见 `guide/version-matrix.md`。
+   | `0.2.2-rc.2` 或更新（当前 `0.3.0-rc.1`） | **当前线** | §13 + §14 全部 **46 条**（`K1`–`K46`）适用；`v0.2.2-rc.2` 的 13 条指南是 rc.3 之后落地的内容，对 `0.2.2-rc.2` 宿主**不适用** |
+   | **npm `latest`（= `0.2.2-rc.5`）** | **默认安装拿到的就是这一版** | 它是 0.2.2 线的最后一版（`K1`–`K46` 全部落地），但不含 0.3.0 线的变更 |
+   **几个"最新"不是同一个东西**：npm `latest`=`0.2.2-rc.5`、`next`=`0.3.0-rc.1`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`（2026-12-13）。**不存在稳定版**（全部 52 个 npm 版本与 47 个 GitHub Release 都是 prerelease）。完整谱系、子包 `latest` 冻结陷阱与 peer/engines 区间选择见 `guide/version-matrix.md`。
 1. 若未读过 Cordis 概念：读 `references/official-docs/docs/cordis-primer.md`（5 个概念，5 分钟）；需要动手跟练时跑 `references/official-docs/docs/cordis-tutorial/` 01-07（无 API key 可跑）。
 2. 打开 `guide/quick-reference.md`（契约速查）+ `guide/plugin-dev-guide.md`（完整路径）。官方/社区文档 URL 对照见 `guide/links.md`。排查官方运行时行为/未修复 bug 时查 `guide/unfixed-issues.md`（master 基线源码核实的问题清单 + 已修复提交号 + 设计行为对照 + 本世代新核实的 T1–T11）。决定一个插件**该不该继续维护**（官方已进内核 / 第三方采用度显著更高）时查 `guide/when-to-retire-a-plugin.md`（判据 + 实测倍数表）；判断某个能力面谁领先时查 `guide/choosing-a-plugin.md`。
 2b. **要判断"该改哪一行 / 该找哪个工具"时**，读 `guide/family-toolchain.md`（家族工具链路由：问题→所有者→可引用产物；`dsh-plugin-doctor` 33 项检查全表与裁定语义；本库 16 项检查与 doctor 的交叉对照）。发布流水线（多插件组合的持续可安装/可发布/可升级）见 `guide/release-engineering.md`。
@@ -584,7 +594,7 @@ description: Use when developing, reviewing, packaging, debugging, or answering 
 - **权限 / 审批 / 沙箱**：`docs/subsystems/approval.md`（审批流与 `ask` 决策）+ `docs/subsystems/permission-presets.md`（预设档位）+ `docs/subsystems/sandbox.md`（进程约束及其已知边界：Windows ACL 部分强制）。需要拦截工具调用时读 `docs/cookbook/extension-cookbook.md` 的 permission-gate 范例。
 - **上下文 / 压缩 / 性能**：`docs/subsystems/compaction.md`（压缩缝与阈值语义）+ `docs/subsystems/spill.md`（溢出存储：只负责存储，无保留策略、无检索 API）；`ctx` 自身的 API 面见 `docs/cordis-api/context.md`（**没有** subsystems 版的 context 页）。per-session 派生状态用 `ctx.sessionProjections`（见 §4.8 第 5 条）。
 - **打包/发布**：`docs/user/develop/basic/publish.md`（bundle/profile、层顺序、多 patch 数组、peer 解析、git 安装坑）。
-- **升级/迁移**：`guide/version-matrix.md`（**版本适配矩阵：先读这个**——几个"最新"、子包 `latest` 冻结、破坏性变更断层、peer/engines 区间选择、会话格式 V0→V4）→ `guide/migration-0.2.md`（本库综述，0.1.6→0.2.1 线 + §14 的 0.2.2 线）→ `docs/upgrade-guide/**`（官方逐版本迁移指南）+ `docs/persistence-changes/**`（持久化类型变更记录）+ `docs/session-format-status.md`（会话格式版本权威）。⚠️ **目标宿主落在 `0.2.2-rc.2` 或更新（当前 rc.3）时**：`version-matrix.md` §3 的 19 条（0.2.1-alpha.2 线）**与** `migration-0.2.md` §14 的 46 条（0.2.2 线，`K1`–`K46`）都适用——后者含 `engines.dsh` 门禁语义、`dsh-doc-skill`、`plugin-update-method`（`BundleInfo.updatable`→`update`）、`Session.append` 双 overload、`window-drag-regions`、`attachment-error-codes` 等。镜像里**没有** `v0.2.2-rc.2` 目录：那 13 条属下一版，别当 rc.3 变更。
+- **升级/迁移**：`guide/version-matrix.md`（**版本适配矩阵：先读这个**——几个"最新"、子包 `latest` 冻结、破坏性变更断层、peer/engines 区间选择、会话格式 V0→V4）→ `guide/migration-0.2.md`（本库综述，0.1.6→0.2.1 线 + §14 的 0.2.2 线）→ `docs/upgrade-guide/**`（官方逐版本迁移指南）+ `docs/persistence-changes/**`（持久化类型变更记录）+ `docs/session-format-status.md`（会话格式版本权威）。⚠️ **目标宿主落在 `0.2.2-rc.2` 或更新（当前 0.3.0-rc.1）时**：`version-matrix.md` §3 的 19 条（0.2.1-alpha.2 线）**与** `migration-0.2.md` §14 的 46 条（0.2.2 线，`K1`–`K46`）都适用——后者含 `engines.dsh` 门禁语义、`dsh-doc-skill`、`plugin-update-method`（`BundleInfo.updatable`→`update`）、`Session.append` 双 overload、`window-drag-regions`、`attachment-error-codes` 等。镜像（0.3.0-rc.1 基线）已包含 `v0.2.2-rc.2` 目录的 13 条（rc.3 之后落地的内容），它们不算进 rc.3 的 46 条。
 - **查服务/事件精确签名**：**优先用会话内 inspection**（`cordis_inspect_list` / `cordis_inspect_query`：Service / Event / Config / Tool / Slots / Theme），其次 `docs/subsystems/*.md` 生成式 Cordis API 区 + `docs/cordis-api/*`；**不要自造第二份静态清单**。站点 URL ↔ 本地副本对照见 `guide/links.md`，社区链接完整清单见 `references/community-ecosystem.md`。
 - **官方自带插件开发技能（0.2 世代新增，先读）**：`references/official-plugin-dev-skill.md`（主流程 + 六份分面参考要点 + 模板定位）；上游在 `packages/preset/agent-preset/skills/cordis-plugin-development/**`。它规定的官方路径是：工作区写 bundle → `plugin_manager` `install_bundle`（绝对目录）→ `cordis_inspect_query` 核对，**禁止**手写 profile 的 `package.json`/`cordis.patch.yml`、禁止在 profile 目录跑 pnpm。
 - **参考社区实现与实测坑**：`references/community-ecosystem.md`、`references/community-repo-deep-dive.md`（首批 15 个开发仓库深读）、`downloads/community-repos/`（**114 个仓库完整源码副本**，需先跑 `scripts/download-community-repos.ps1` 生成）。社区已确认的机制变化（repository-plugin 0811 移除、bundle vs 纯 cordis 双通道）与实测坑清单在 `guide/plugin-dev-guide.md` §7，源码级问题索引在 `guide/unfixed-issues.md`（含本世代新核实的 T1–T11）。官方 Discussions 全量归档（**2026-10-06 刷新**，含 #1629 官方插件脚手架 RFC）与 npm 全家桶元数据分别在 `downloads/github/harness/discussions/` 与 `downloads/npm/`；中英文社区文章 HTML 快照在 `downloads/web/community-articles/`。
@@ -600,7 +610,7 @@ description: Use when developing, reviewing, packaging, debugging, or answering 
 
 ## 知识库维护（需要时）
 
-- 同步官方文档副本：`pwsh -File ./scripts/sync-official-docs.ps1 [-Checkout <deepseek-harness checkout>] [-Ref <tag|sha>]`——用 `-Ref` 钉**发布 tag**（当前 = `dsh-v0.2.2-rc.3` / `38a6a5c9…`，709 篇 md / 352 对中英），不钉 master HEAD；只同步 git 已跟踪文件（未跟踪草稿与未推送提交不会进来），并刷新 `references/official-docs/SNAPSHOT.md`；README 的"最后核验"日期与提交号引用 SNAPSHOT.md，不要手改。新鲜度校验（无 checkout）：`node ./scripts/check-docs-drift.mjs`（比较最新 release tag 与 SNAPSHOT 的 Source ref；**不要**用旧的 branch-tip 探针，tag 钉住时它必然报 drift）。有 checkout 时用 `pwsh -File ./scripts/verify-kit.ps1 -Checkout <checkout>` 做逐文件哈希对比。
+- 同步官方文档副本：`node ./scripts/sync-official-docs.mjs [--checkout <deepseek-harness checkout>] [--ref <tag|sha>]`（跨平台；Windows 也可用 `pwsh -File ./scripts/sync-official-docs.ps1 -Ref <tag>`）——用 `--ref` 钉**发布 tag**（当前 = `dsh-v0.3.0-rc.1` / `bb6cdc38…`，1039 篇 md / 517 对中英），不钉 master HEAD；只同步 git 已跟踪文件（未跟踪草稿与未推送提交不会进来），并刷新 `references/official-docs/SNAPSHOT.md`；README 的"最后核验"日期与提交号引用 SNAPSHOT.md，不要手改。新鲜度校验（无 checkout）：`node ./scripts/check-docs-drift.mjs`（比较最新 release tag 与 SNAPSHOT 的 Source ref；**不要**用旧的 branch-tip 探针，tag 钉住时它必然报 drift）。有 checkout 时用 `pwsh -File ./scripts/verify-kit.ps1 -Checkout <checkout>` 做逐文件哈希对比。
 - 刷新线上资料：`pwsh -File ./scripts/download-sources.ps1`；刷新社区仓库：`pwsh -File ./scripts/download-community-repos.ps1`；刷新社区文章快照：`pwsh -File ./scripts/download-community-articles.ps1`（三个脚本幂等，产出进 `./downloads/`）。刷新官方 Discussions 归档：`$env:GH_TOKEN=<token>; pwsh -File ./scripts/archive-discussions.ps1`（list.json + 精选线程评论，防缩水保护；**2026-10-06 期：list=5000、精选 1648**）。**注意 REST 分页天花板**：`/discussions` 列表最多翻到 5000 条，而仓库实际 total_count≈8850（GraphQL 口径）——需要更全的历史时按 GraphQL `UPDATED_AT DESC` 补抓。话题清单计数重核：`pwsh -File ./scripts/gen-topic-snapshot.ps1 -OutDir <dir> -MaxPages 10`。
 - **维护节奏建议**：0.2.2 线在 17 天内发了 5 个 prerelease（2026-10-27 `alpha.2` → 11-13 `rc.3`），所以"最后核验"日期要跟 tag 走；每次官方发版后按 `references/official-docs/docs/upgrade-guide/**`（**无 index、无入链**，必须主动看）+ `docs/persistence-changes/**` + GitHub Releases 说明三处增量更新 `guide/migration-0.2.md` 与 `guide/unfixed-issues.md`。
 - 安装/刷新 agent 技能副本：`pwsh -File ./scripts/install-skill.ps1 -Target <skill目录>`（跳过 downloads/ 与 .github/，逐字节校验）。
@@ -618,7 +628,7 @@ description: Use when developing, reviewing, packaging, debugging, or answering 
 - `new <name>`：参数化脚手架，生成 TS 或 JS 插件仓库骨架（`src/index.ts` 契约模板、Schemastery Config、tests、tsdown/vitest、注释齐全的 `cordis.patch.yml`、五语 README），模板与 `references/official-docs` 同步更新。标志：`--lang <ts|js>`、`--dir <path>`、`--force`、`--git`。
 - `check [--json] [--strict] [--cwd <dir>]`：静态检查（`cordis.patch.yml` 合法性、`package.json` 元数据（`dsh.bundle.patch` 指向/peer 依赖/engines/files 白名单）、五语 README 一致性、工程红线模式），输出 CI 可消费的结构化 JSON；每个检查项在输出里引用本知识库对应章节（skill 联动），agent 可继续人工审计。**这 16 项是同族 `dsh-plugin-doctor` 33 项的子集**（逐项对照见 `guide/family-toolchain.md` §3）；发布前建议两个都跑。
 - `verify [--cwd <dir>] [--base <spec>] [--headless <spec>] [--profile <name>]`：`pnpm pack` 后装入干净临时 `DSH_HOME` profile 做安装+启动+卸载冒烟（对齐官方 verify:self-contained）；失败给出日志尾部与建议。
-- `seams <query>` / `seams --since <version>`：**回答"这个 API 在我目标宿主里存不存在"**，而不是让你去翻 709 页镜像。`query` 可以是 seam id（`L3` / `K12`）、能力 id（`A20`）、版本号或任意词。`--since 0.2.0-rc.2` 列出**在该版本之后落地**的所有破坏性变更，并标出哪些**静态检查看不到**。
+- `seams <query>` / `seams --since <version>`：**回答"这个 API 在我目标宿主里存不存在"**，而不是让你去翻 1039 页镜像。`query` 可以是 seam id（`L3` / `K12`）、能力 id（`A20`）、版本号或任意词。`--since 0.2.0-rc.2` 列出**在该版本之后落地**的所有破坏性变更，并标出哪些**静态检查看不到**。
   - **第三态是强制的**：知识库没有依据时**退出码 3 并明确说"这是知识库没有依据，不等于该 API 不存在"**——绝不把"不知道"渲染成"没有"。
   - 数据源 `data/seams/index.json`：19 条 `L` 走廊 seam（0.2.1 线）+ 7 条机制 seam + **46 条 `K` seam（0.2.2 线，rc.3 包内）** + 22 个能力区；另用 `unreleased` 单列 `v0.2.2-rc.2` 的 13 条下一版指南。每条带 `confidence`（`documented`/`inferred`/`unknown`）与官方出处；**其中 23 条标 `detectable: false` 并写明原因**（数据丢失、运行时状态、部署相关行为），任何消费者都不得把它们算作通过。
 
@@ -640,9 +650,9 @@ description: Use when developing, reviewing, packaging, debugging, or answering 
 > **这份文件回答一个问题**：我的插件要跑在哪个 DSH 上，那个版本有什么、没有什么、
 > 哪一版开始行为变了。
 >
-> **测量时间**：2026-11-14（官方版本线 = `0.2.2-rc.3`；镜像与计数同日重核）。
+> **测量时间**：2026-11-14（官方版本线 = `0.2.2-rc.3`）。**2026-12-13 更新**：npm dist-tags = `latest`=`0.2.2-rc.5`、`next`=`0.3.0-rc.1`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；52 个 npm 版本 / 47 个 GitHub Release；镜像已重同步到 `dsh-v0.3.0-rc.1`（`bb6cdc38…`，1039 md / 517 对中英）。下文 §1 的 2026-11-14 快照保留为历史测量。
 > **数据来源**：npm registry `@deepseek-ai/dsh` 的 dist-tags 与版本清单、GitHub REST API（tags/releases）、
-> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.2.2-rc.3`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
+> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.1`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
 >
 > **口径**：本文件只写**有出处**的数字。取不到的一律写 `未核`，不写推测值。
 > 官方说法与社区实测冲突时分别标注。
@@ -904,7 +914,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 服务 seam `ctx.deepseekChatImport`（配置 `maxSessions`/`maxUploadBytes`/`maxEntryBytes`/`maxTitleBytes`）+ 实验 bundle `@deepseek-ai/dsh-deepseek-chat-import` | `0.2.2-rc.3` | `docs/capability-seams.md`、`docs/config-catalog.md`；**加性**，默认未装，无迁移指南 |
 
 > 22 面全表连同每面的**工具名、API 名、配置键与逐条出处行号**，来自一次
-> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.2.2-rc.3` / `38a6a5c9`**，
+> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.1` / `bb6cdc38`**，
 > 本文只摘"引入版本"一列；**要完整清单请按上文口径重跑**，或读官方
 > `docs/subsystems/*.md` + `docs/capability-seams.md` + `docs/tool-catalog.md`。
 
@@ -915,13 +925,13 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```powershell
 # 五个"最新"里的前四个
 npm view @deepseek-ai/dsh dist-tags
-# { latest: '0.2.2-rc.1', next: '0.2.2-rc.3', alpha: '0.2.2-alpha.3' }
+# { latest: '0.2.2-rc.5', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
 
 # 子包 latest 是否冻结（换包名即可）
 npm view @deepseek-ai/dsh-tools dist-tags
-# { latest: '0.0.1-rc.1', next: '0.2.2-rc.3', alpha: '0.2.2-alpha.3' }
+# { latest: '0.0.1-rc.1', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
 
-# 版本/Release 计数（2026-11-14：44 / 39）
+# 版本/Release 计数（2026-12-13：52 / 47）
 npm view @deepseek-ai/dsh versions --json | ConvertFrom-Json | Measure-Object | Select-Object Count
 Invoke-RestMethod -Headers @{'User-Agent'='x'} `
   'https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100' | Measure-Object | Select-Object Count
@@ -1580,7 +1590,7 @@ bundle 挂一个普通 provider 插件：`inject = ['cmdlineArgs']`，用 `@deep
 
 ## 9.1 版本兼容与迁移（0.2 世代必读）
 
-- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代全部破坏性变更（会话格式 V4）。npm 上 `latest`=`0.2.2-rc.1`、`next`=`0.2.2-rc.3`、`alpha`=`0.2.2-alpha.3`，最新 tag 是 `dsh-v0.2.2-rc.3`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 44 个 npm 版本与 39 个 GitHub Release 都是 prerelease）。
+- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代全部破坏性变更（会话格式 V4）。npm 上 `latest`=`0.2.2-rc.5`、`next`=`0.3.0-rc.1`、`alpha`=`0.3.0-alpha.1`，最新 tag 是 `dsh-v0.3.0-rc.1`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 52 个 npm 版本与 47 个 GitHub Release 都是 prerelease）。
 - **peer 范围要写全两侧的 prerelease 元组**（如 `>=0.1.2-rc.1 <0.2.0 || … || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0`）。⚠️ **这个范围会被安装期强制**，不是文档意图：`dsh plugin add` 用运行时版本比对它，不匹配就拒绝安装并打印你声明的范围。所以少一个 0.2.x clause，插件在 0.2.x 宿主上**根本装不上**（拦在安装期，不是运行期）。范围之外仍要靠运行时特性探测——范围只表达"能不能装"，表达不了"某个 API 在不在"。
 - **共享实例的 dsh 包只放 peer + dev**，绝不放 dependencies（否则 profile 内副本会遮蔽运行时版本）。
 - **升级后必做**：`dsh --profile <name> --dump-config` 看有没有 `patch: entry <id> not found`（上游删行/改名后，你的 override 会**静默失效**）；再跑一次真实能力。
@@ -1929,7 +1939,7 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 ## Key source index
 
-- Official docs verbatim: `references/official-docs/docs/**` (709 md pages, all 352 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.2.2-rc.3`, commit `38a6a5c9…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling, module-graph) are listed in [links.md](links.md) §2.1
+- Official docs verbatim: `references/official-docs/docs/**` (1039 md pages, all 517 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.3.0-rc.1`, commit `bb6cdc38…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling, module-graph) are listed in [links.md](links.md) §2.1
 - Migration checklist: [migration-0.2.md](migration-0.2.md) — §0–§12 cover every breaking change from `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 covers `0.2.1-alpha.1` → `0.2.1-alpha.2` as 19 citable seams (`L1`–`L19`), and §14 covers the 46 seams of the 0.2.2 line shipped in the rc.3 tag (`K1`–`K46`) plus the 13 next-version guides listed separately; each entry cites its official upgrade-guide source
 - The official in-repo plugin-development skill: [references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md)
 - Repo-root constraints: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; sync state in `references/official-docs/SNAPSHOT.md`
@@ -1950,7 +1960,7 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 > **适用对象**：所有针对 DeepSeek Harness `0.1.6-alpha.2` 及更早版本开发的第三方插件（bundle / 纯 cordis 插件 / UI 插件 / MCP 配置包）。
 > **基线 1（0.1.6→0.2.1 线）**：本文件对照 `d743267388641bc76f17c45ce8b4c231aed1d32c`（tag `dsh-v0.2.1-alpha.2`，2026-10-09）核验；区间起点为 `ddefc45fbc7f8e46dd73185e68295696d1297887`（tag `dsh-v0.1.6-alpha.2`，2026-09-17）。
-> **基线 2（当前线）**：官方文档镜像已钉到发布 tag `dsh-v0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`，2026-11-13）；rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`。
+> **基线 2（当前线）**：官方文档镜像已重同步到发布 tag `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`，2026-12-13）；本文件 §14 的 0.2.2 线分析仍以 rc.3（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`。
 > **覆盖范围**：§0–§12 覆盖 `0.1.6-alpha.2` → `0.2.1-alpha.1`；
 > **§13 覆盖 `0.2.1-alpha.1` → `0.2.1-alpha.2`（19 个 seam，`L1`–`L19`）**；
 > **§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**，并单列 `v0.2.2-rc.2` 的 13 条**下一版**指南（不属于 rc.3）。
@@ -2222,7 +2232,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**，这是本世�
 > **口径（与 §2/§13 相同）**：官方 `docs/upgrade-guide/v<X>/` 的目录名 `X` 是**变更被写下的版本**，
 > 描述的是**从 X 升到下一个 release** 的行为；表里 `landed` 列才是**变更落地**的版本。
 > 因此 `K1`–`K22` 落 `0.2.2-alpha.3`、`K23`–`K27` 落 `0.2.2-rc.1`、`K28`–`K46` 落 `0.2.2-rc.2`，
-> **全部都在 rc.3 发布包的快照范围内**（镜像已钉 `dsh-v0.2.2-rc.3` / `38a6a5c9…`）。
+> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.1`（`bb6cdc38…`），这 46 条的官方原文都在其范围内。
 >
 > **不要混淆下一版**：`v0.2.2-rc.2/` 的 13 条只存在于 rc.3 tag **之后**的 master，**不属于 rc.3**，
 > 单列在本节末尾与 `data/seams/index.json` 的 `unreleased` 中。
@@ -3351,7 +3361,7 @@ Corrections and additions are welcome; the practical entry points are listed in 
 > - **复核基线 3：`5badb15009ae1756c3afe0ae0cef1faafc290ccc`（`dsh-v0.2.1-alpha.1`，2026-10-03；+2300 余提交 / 8763 改动文件）——2026-10-06 全表重核，逐条复核覆盖 #1–#32 与 S1–S7**：
 >
 > ⚠️ **阅读本表前必读的基线口径**：本文件全部 `path:line` 与"已修复提交号"**钉在复核基线 3（`5badb15`，2026-10-03）**。
-> 本库的官方文档镜像已在 **2026-11-14 按发布 tag 重同步到 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`（`dsh-v0.2.2-rc.3`）**——
+> 本库的官方文档镜像已在 **2026-11-14 按发布 tag 重同步到 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`（`dsh-v0.2.2-rc.3`），并于 2026-12-13 再次重同步到 `bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`（`dsh-v0.3.0-rc.1`）**——
 > 也就是说**镜像已远新于本表**。二者不是矛盾，是两个不同用途的基线：
 > 镜像求"与上游逐字节一致"，本表求"每条结论有可复核的行号锚点"。
 > **在 `5badb15` 上复核行号**（`git -C <checkout> show 5badb15:<path>`），或用镜像里的路径但**预期行号可能已漂移**。
@@ -3547,12 +3557,12 @@ Corrections and additions are welcome; the practical entry points are listed in 
 | 主题 | 本地副本 | GitHub 直链 |
 |---|---|---|
 | 会话格式版本状态（**版本权威**） | `docs/session-format-status.md`（**版本权威**；镜像基线已更新为 `latestReleasedVersion: 4` / `evidenceTag: dsh-v0.2.0-rc.2`） | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/session-format-status.md) |
-| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.2.2-rc.3` 内 12 个版本目录，0.2.2 线 46 条） | `docs/upgrade-guide/v0.1.7-rc.2/**`、`v0.2.0-rc.2/**`、**`v0.2.2-alpha.2/**`（22 条）、`v0.2.2-alpha.3/**`（5 条）、`v0.2.2-rc.1/**`（19 条）** | [目录（rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.2-rc.3/docs/upgrade-guide) |
+| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.1` 内 22 个版本目录：0.2.2 线 46 条 + rc.3 之后落地的 0.2.3/0.3.0 线） | `docs/upgrade-guide/v0.1.7-rc.2/**`、`v0.2.0-rc.2/**`、**`v0.2.2-alpha.2/**`（22 条）、`v0.2.2-alpha.3/**`（5 条）、`v0.2.2-rc.1/**`（19 条）** | [目录（v0.3.0-rc.1 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.1/docs/upgrade-guide) |
 | 持久化类型变更记录（含 V4 声明） | `docs/persistence-changes/**`（`2026-09-16-session-format-v4.md`、`finalized/v4.json`、`historical-formats/v3.md`…） | [目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/persistence-changes) |
 | 圆角规范 | `docs/ui-radius.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/ui-radius.md) |
 | Web 样式 | `docs/web-styling.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/web-styling.md) |
 | 模块图 / 依赖目录 / 持久化 schema | `docs/module-graph.md`、`docs/dependency-catalog.json`、`docs/persistence-schema.json` | [docs 目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs) |
-| **官方自带插件开发技能**（preset 内，最该读的一份） | 不在 `docs/` 下：rc.3 起是**单个 `dsh-doc` 技能**（`packages/preset/agent-preset/skills/dsh-doc/**`，17 份 references + 2 套模板）；本库要点摘录见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.2.2-rc.3/packages/preset/agent-preset/skills) |
+| **官方自带插件开发技能**（preset 内，最该读的一份） | 不在 `docs/` 下：rc.3 起是**单个 `dsh-doc` 技能**（`packages/preset/agent-preset/skills/dsh-doc/**`，17 份 references + 2 套模板）；本库要点摘录见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.1 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.1/packages/preset/agent-preset/skills) |
 
 ## 3. 官方仓库与直链（GitHub，master 分支）
 
@@ -7251,13 +7261,13 @@ vendored `cordis` README 开宗明义：
 
 ## C. 本地 checkout 文档副本（references/official-docs/）
 
-- `docs/**`（**709 个 md**，含 352 个 `.zh.md` 双语对；2026-11-14 按**发布 tag** `dsh-v0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量（计数以 `references/official-docs/SNAPSHOT.md` 为准）
+- `docs/**`（**1039 个 md**，含 517 个 `.zh.md` 双语对；2026-12-13 按**发布 tag** `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量（计数以 `references/official-docs/SNAPSHOT.md` 为准）
 - 仓库根文件（**2026-08-14 晚新增**）：`AGENTS.md`、`CLAUDE.md`（上游为 symlink→AGENTS.md，副本存其目标文本）、`BENCHMARK.md`、`CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`、`README-zh.md`/`.i18n.yaml`、`THIRD_PARTY_NOTICES.md`、`LICENSE`
 - `packages/AGENTS.md` · `packages/README.md` · `vendor/README.md`
 - `website-docs.ts`（站点投影清单）
 - 上游英文 `README.md` 不进入本目录（与 KB 索引同名），线上快照在 `downloads/github/harness/README.md`
 - 同步脚本本次加固：pathspec 全部 `:(top)` 锚定（避免 basename 全局匹配误收仓库深处 symlink）；Windows 下无法解出的 symlink 按其 blob 目标文本落地；目的目录只保留范围内条目（曾因一次失败抽取残留污染，已由脚本自动修剪 107 项）。
-- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（rc.3 tag 内 12 个版本目录、46 条 0.2.2 线指南；**无 index、无任何入链**）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`module-graph.md`、`dependency-catalog.json`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。
+- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.1 快照内 22 个版本目录：0.2.2 线 46 条 + rc.3 之后落地的 0.2.3/0.3.0 线指南；**无 index、无任何入链**）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`module-graph.md`、`dependency-catalog.json`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。
 - **官方自带插件开发技能不在 `docs/` 下**：在 `packages/preset/agent-preset/skills/**`（本库要点摘录见 [official-plugin-dev-skill.md](official-plugin-dev-skill.md)）。
 
 ## D. 社区与生态（downloads/community/ + references/community-ecosystem.md）

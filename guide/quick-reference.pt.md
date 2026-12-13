@@ -172,7 +172,7 @@ Documentação comunitária de desenvolvimento — modelos/tutoriais/armadilhas,
 
 ## Índice de fontes principais
 
-- Documentação oficial textual: `references/official-docs/docs/**` (709 páginas, inclui 352 pares `.zh.md`; espelho fixado na tag `dsh-v0.2.2-rc.3`, commit `38a6a5c9…`)
+- Documentação oficial textual: `references/official-docs/docs/**` (1039 páginas, inclui 517 pares `.zh.md`; espelho fixado na tag `dsh-v0.3.0-rc.1`, commit `bb6cdc38…`)
 - Restrições da raiz do repo: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; estado de sincronização em `references/official-docs/SNAPSHOT.md`
 - HTML do site: `downloads/web/site/**` (site completo EN+ZH) + `downloads/manifest.tsv`
 - Cordis upstream: `downloads/github/cordis/**` + pesquisa `references/upstream-cordis.md`

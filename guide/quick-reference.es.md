@@ -172,7 +172,7 @@ Documentación comunitaria de desarrollo — plantillas/tutoriales/errores, list
 
 ## Índice de fuentes clave
 
-- Documentación oficial textual: `references/official-docs/docs/**` (709 páginas, incluye 352 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.2.2-rc.3`, commit `38a6a5c9…`)
+- Documentación oficial textual: `references/official-docs/docs/**` (1039 páginas, incluye 517 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.3.0-rc.1`, commit `bb6cdc38…`)
 - Restricciones raíz del repo: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; estado de sincronización en `references/official-docs/SNAPSHOT.md`
 - HTML del sitio: `downloads/web/site/**` (sitio completo EN+ZH) + `downloads/manifest.tsv`
 - Cordis upstream: `downloads/github/cordis/**` + investigación `references/upstream-cordis.md`

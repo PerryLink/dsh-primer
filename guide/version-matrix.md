@@ -3,9 +3,9 @@
 > **这份文件回答一个问题**：我的插件要跑在哪个 DSH 上，那个版本有什么、没有什么、
 > 哪一版开始行为变了。
 >
-> **测量时间**：2026-11-14（官方版本线 = `0.2.2-rc.3`；镜像与计数同日重核）。
+> **测量时间**：2026-11-14（官方版本线 = `0.2.2-rc.3`）。**2026-12-13 更新**：npm dist-tags = `latest`=`0.2.2-rc.5`、`next`=`0.3.0-rc.1`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；52 个 npm 版本 / 47 个 GitHub Release；镜像已重同步到 `dsh-v0.3.0-rc.1`（`bb6cdc38…`，1039 md / 517 对中英）。下文 §1 的 2026-11-14 快照保留为历史测量。
 > **数据来源**：npm registry `@deepseek-ai/dsh` 的 dist-tags 与版本清单、GitHub REST API（tags/releases）、
-> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.2.2-rc.3`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
+> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.1`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
 >
 > **口径**：本文件只写**有出处**的数字。取不到的一律写 `未核`，不写推测值。
 > 官方说法与社区实测冲突时分别标注。
@@ -267,7 +267,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 服务 seam `ctx.deepseekChatImport`（配置 `maxSessions`/`maxUploadBytes`/`maxEntryBytes`/`maxTitleBytes`）+ 实验 bundle `@deepseek-ai/dsh-deepseek-chat-import` | `0.2.2-rc.3` | `docs/capability-seams.md`、`docs/config-catalog.md`；**加性**，默认未装，无迁移指南 |
 
 > 22 面全表连同每面的**工具名、API 名、配置键与逐条出处行号**，来自一次
-> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.2.2-rc.3` / `38a6a5c9`**，
+> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.1` / `bb6cdc38`**，
 > 本文只摘"引入版本"一列；**要完整清单请按上文口径重跑**，或读官方
 > `docs/subsystems/*.md` + `docs/capability-seams.md` + `docs/tool-catalog.md`。
 
@@ -278,13 +278,13 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```powershell
 # 五个"最新"里的前四个
 npm view @deepseek-ai/dsh dist-tags
-# { latest: '0.2.2-rc.1', next: '0.2.2-rc.3', alpha: '0.2.2-alpha.3' }
+# { latest: '0.2.2-rc.5', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
 
 # 子包 latest 是否冻结（换包名即可）
 npm view @deepseek-ai/dsh-tools dist-tags
-# { latest: '0.0.1-rc.1', next: '0.2.2-rc.3', alpha: '0.2.2-alpha.3' }
+# { latest: '0.0.1-rc.1', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
 
-# 版本/Release 计数（2026-11-14：44 / 39）
+# 版本/Release 计数（2026-12-13：52 / 47）
 npm view @deepseek-ai/dsh versions --json | ConvertFrom-Json | Measure-Object | Select-Object Count
 Invoke-RestMethod -Headers @{'User-Agent'='x'} `
   'https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100' | Measure-Object | Select-Object Count

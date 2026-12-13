@@ -172,7 +172,7 @@ Consumer (`dsh-tool-my-cap`): `inject = ['tools','myCap']`, `ctx.tools.register(
 
 ## मुख्य स्रोत सूची
 
-- आधिकारिक दस्तावेज़ हूबहू: `references/official-docs/docs/**` (709 पृष्ठ, 352 `.zh.md` जोड़े सहित; मिरर रिलीज़ टैग `dsh-v0.2.2-rc.3`, commit `38a6a5c9…` पर पिन)
+- आधिकारिक दस्तावेज़ हूबहू: `references/official-docs/docs/**` (1039 पृष्ठ, 517 `.zh.md` जोड़े सहित; मिरर रिलीज़ टैग `dsh-v0.3.0-rc.1`, commit `bb6cdc38…` पर पिन)
 - रिपो-रूट बाधाएँ: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; सिंक स्थिति `references/official-docs/SNAPSHOT.md` में
 - साइट क्रॉल HTML: `downloads/web/site/**` (EN+ZH पूर्ण साइट) + `downloads/manifest.tsv`
 - अपस्ट्रीम Cordis: `downloads/github/cordis/**` + शोध `references/upstream-cordis.md`

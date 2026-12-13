@@ -3,7 +3,7 @@
   "generatedFrom": {
     "guide/version-matrix.md": "§2 seams, §3 the 0.2.1-alpha.2 breaking changes, §5 session formats, §6.1 create-only seams",
     "guide/migration-0.2.md": "§13 the L1–L19 corridor, §14 the K1–K46 0.2.2 line",
-    "references/official-docs/": "verbatim mirror pinned to dsh-v0.2.2-rc.3 (tag commit 38a6a5c9)"
+    "references/official-docs/": "verbatim mirror, pinned to dsh-v0.2.2-rc.3 (tag commit 38a6a5c9) when this index was generated; the mirror has since been refreshed to dsh-v0.3.0-rc.1 (see data/facts.json)"
   },
   "measuredAt": "2026-11-14",
   "hostBaseline": "dsh-v0.2.2-rc.3",

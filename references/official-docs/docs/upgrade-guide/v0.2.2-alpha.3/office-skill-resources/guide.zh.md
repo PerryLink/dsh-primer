@@ -9,7 +9,7 @@ description: "`DSH_BUNDLED_OFFICE_SKILLS` 和 `office-skills/` 资源目录被�
 
 ## 变更
 
-Web 和 SDK profile 不再为 `skill-office` 行设置 `assetRoot`，因此 [`@deepseek-ai/dsh-skill-office`](../../../../packages/skill/skill-office/README-zh.md) 在所有部署中都从包内 `assets/` 读取 Office 技能：
+Web 和 SDK profile 不再为 `skill-office` 行设置 `assetRoot`，因此 [`@deepseek-ai/dsh-skill-office`](../../../../packages/skill/skill-office/README.zh.md) 在所有部署中都从包内 `assets/` 读取 Office 技能：
 
 | 已删除 | 替代 |
 |---|---|
@@ -31,6 +31,6 @@ Web 和 SDK profile 不再为 `skill-office` 行设置 `assetRoot`，因此 [`@d
        pythonEnvironment: user
    ```
 
-2. 也可以在[项目或用户技能目录](../../../../packages/skill/skill-filesystem/README-zh.md)中放置名为 `office`、`office-docx`、`office-pptx` 或 `office-xlsx` 的技能；文件系统技能优先于同名内置技能。
+2. 也可以在[项目或用户技能目录](../../../../packages/skill/skill-filesystem/README.zh.md)中放置名为 `office`、`office-docx`、`office-pptx` 或 `office-xlsx` 的技能；文件系统技能优先于同名内置技能。
 3. 删除从 Desktop 资源、Python wheel 或准备好的主运行时载荷中复制或读取 `office-skills/` 的步骤。容器只复制 `primary-runtime/`，并让 `DSH_PRIMARY_RUNTIME` 继续指向它。
 4. 确认：在新 Session 中加载 `office-docx`，其结果给出的基础目录位于技能包的 `assets/` 下、所配置的 `assetRoot` 下，或覆盖它的技能目录中。

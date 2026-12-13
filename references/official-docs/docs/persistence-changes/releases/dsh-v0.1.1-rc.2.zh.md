@@ -24,7 +24,7 @@ permission/preset 删除 origin；附件记录新增可选字段 originalDimensi
 <a id="evidence"></a>
 ## 发行来源
 
-这是供阅读和格式校验的近似回填，不是当时的兼容性确认。提取方法和覆盖限制见[归档说明](README-zh.md)。
+这是供阅读和格式校验的近似回填，不是当时的兼容性确认。提取方法和覆盖限制见[归档说明](README.zh.md)。
 
 | 项目 | 记录值 |
 |---|---|

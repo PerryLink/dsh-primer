@@ -296,7 +296,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 ## 已知限制
 
-- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.2.2-rc.3` / `38a6a5c9`），上游发新版时用 `scripts/sync-official-docs.ps1 -Ref <tag>` 重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
+- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.1` / `bb6cdc38`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
 - **`downloads/` 由脚本生成、不入库。** 原始快照（社区仓库归档、Discussions、文章）使用前需用 `scripts/download-*.ps1` 生成。
 - **`awesome-dsh-plugins` 内容仅本地。** 其上游声明内部使用约束，故不随仓库再分发。
 
@@ -315,7 +315,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`。当前宿主线：npm `latest` = `0.2.2-rc.1`、`next` = `0.2.2-rc.3`、`alpha` = `0.2.2-alpha.3`，最新 tag = `dsh-v0.2.2-rc.3`；**不存在稳定版**——44 个 npm 版本与 39 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.2.2-rc.3`（`38a6a5c9…`，2026-11-14 同步，709 篇 md / 352 对中英双语）。 |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`。当前宿主线：npm `latest` = `0.2.2-rc.5`、`next` = `0.3.0-rc.1`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；**不存在稳定版**——52 个 npm 版本与 47 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.1`（`bb6cdc38…`，2026-12-13 同步，1039 篇 md / 517 对中英双语）。 |
 | Node | `>=24.9.0` |
 | 平台 | 任何 DSH 可运行处（纯 ESM bundle；无原生代码、无网络） |
 | 模型 | 任意（不调用模型：技能正文由宿主注入上下文） |

@@ -1,6 +1,6 @@
 {
   "name": "dsh-primer",
-  "version": "0.4.13",
+  "version": "0.4.14",
   "description": "DSH plugin development as an on-demand agent skill: official docs mirror, version-compatibility matrix, migration seams, measured pitfalls, plus a scaffolder, checker and pack verifier CLI.",
   "type": "module",
   "main": "index.js",
@@ -75,6 +75,7 @@
     "check:docs-drift-detail": "node scripts/check-docs-drift-detail.mjs",
     "measure:mirror": "node scripts/measure-mirror-references.mjs",
     "check:ps1-bom": "node scripts/check-ps1-bom.mjs",
+    "sync:official-docs": "node scripts/sync-official-docs.mjs",
     "build:llms": "node scripts/build-llms-full.mjs",
     "check:kit": "pwsh -File scripts/verify-kit.ps1",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",

@@ -101,6 +101,23 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 
 ## [Unreleased]
 
+## [0.4.14] - 2026-12-13
+
+### Fixed
+
+- **The official-docs mirror is refreshed to `dsh-v0.3.0-rc.1` (issue #9).** `references/official-docs` was pinned to `dsh-v0.2.2-rc.3` (`38a6a5c9…`). Upstream had moved through `dsh-v0.2.3-alpha.4` (`da0d984…`, the commit named in the issue) to the newest release tag **`dsh-v0.3.0-rc.1` (`bb6cdc38…`, also the current master tip)**, and the mirror is now a verbatim copy of that tag: **1039 md pages / 517 `.zh.md` pairs** (was 709 / 352), 523 files added, 398 pages refreshed, none removed, `SNAPSHOT.md` regenerated. Every mirrored file was hash-compared against the tag's blob (`1664/1664` in-scope files equal, zero mismatches); `CLAUDE.md` stores the upstream symlink target text.
+- **`scripts/sync-official-docs.mjs`: the sync script now runs without `pwsh`.** It is a one-for-one Node port of `sync-official-docs.ps1` (same `:(top)` pathspecs, root/subdirectory keep-lists, prune rules, tag pin and `SNAPSHOT.md` layout) so the mirror can be refreshed on Linux/CI. The PowerShell script is unchanged and remains the Windows path; `package.json` gains `sync:official-docs`.
+- **The pin record and the freshness claims moved with the mirror.** `SNAPSHOT.md`, `data/facts.json`, the five READMEs, `SKILL.md`, the five quick references, `references/sources.md`, `references/official-docs/README.md`, `guide/version-matrix.md`, `guide/migration-0.2.md`, `guide/unfixed-issues.md` and `guide/links.md` now cite `dsh-v0.3.0-rc.1` / `bb6cdc38…` / 1039 md / 517 pairs / 2026-12-13 and point at the Node script as the cross-platform refresh command.
+- **Host line recounted 2026-12-13:** npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.1`, **52 npm versions / 47 GitHub Releases**, all prereleases, no stable line.
+- **`scripts/check-docs-drift-detail.mjs` named the wrong file.** Its in-scope set had `README-zh.md` while the upstream file (and the mirror) is `README.zh.md`, so the detail probe silently ignored that file; fixed.
+- **`scripts/check-facts.mjs` now separates the two baselines.** The 13 guides authored at `v0.2.2-rc.2` were master-only while the mirror was pinned to the rc.3 tag; they are now expected in the mirror (flag `host.nextVersion.inMirror`). The rc.3 guide counts became historical data (upstream keeps adding guides to released version folders), and the replacement assertion checks that every guide cited by `data/seams/index.json` still exists in the mirror. The seam index keeps its own `hostBaseline` (`dsh-v0.2.2-rc.3`) instead of being forced to equal the mirror pin.
+
+### Verified
+
+- `check:drift`: **FRESH** at `dsh-v0.3.0-rc.1`; `check:docs-drift-detail --checkout /home/yy/deepseek-harness`: 0 in-scope files differ.
+- `check:facts` OK (41 assertions), `check:readmes` OK, `check:parity` OK (0 block drift), `check:ps1-bom` OK, `measure:mirror` OK; `llms-full.txt` regenerated with `build:llms`.
+- Not run here: the `pwsh`-based `verify-kit.ps1` / `check:kit` (no `pwsh` on this Linux host) — the Node drift probes and the hash comparison above cover the same mirror claim.
+
 ## [0.4.13] - 2026-12-13
 
 ### Changed
