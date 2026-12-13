@@ -55,7 +55,7 @@ function bulletsInSection(text, ordinal) {
 // H2 count and the same number of entries in the capabilities section (the
 // fourth H2 of the family layout: preamble, what-it-is, setup, capabilities).
 {
-  const files = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md']
+  const files = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
   const texts = files.map((f) => read(f))
   const sectionCounts = texts.map((t) => sections(t))
   const sectionRef = sectionCounts[0]
@@ -156,7 +156,7 @@ function bulletsInSection(text, ordinal) {
   else ok('next-version guides absent from mirror', host.nextVersion.authoredAt)
 
   // Every prose file that states the host line must restate these exact tokens.
-  const docFiles = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md', 'SKILL.md', 'guide/version-matrix.md']
+  const docFiles = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md', 'SKILL.md', 'guide/version-matrix.md']
   const tokens = [host.npmLatest, host.npmNext, host.npmAlpha, host.newestTag, String(host.npmVersionCount), String(host.githubReleaseCount)]
   for (const f of docFiles) {
     const t = read(f)
@@ -166,7 +166,7 @@ function bulletsInSection(text, ordinal) {
   }
 
   // The mirror pin and its counts are restated in the same places.
-  const pinFiles = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md', 'SKILL.md', 'references/sources.md', 'references/official-docs/README.md', 'guide/quick-reference.md', 'guide/quick-reference.zh-CN.md', 'guide/quick-reference.es.md', 'guide/quick-reference.pt.md', 'guide/quick-reference.hi.md']
+  const pinFiles = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md', 'SKILL.md', 'references/sources.md', 'references/official-docs/README.md', 'guide/quick-reference.md', 'guide/quick-reference.zh-CN.md', 'guide/quick-reference.es.md', 'guide/quick-reference.pt.md', 'guide/quick-reference.hi.md']
   const pinTokens = [facts.mirror.pinnedCommit.slice(0, 8), String(facts.mirror.mdPages), String(facts.mirror.zhPairs)]
   for (const f of pinFiles) {
     const t = read(f)

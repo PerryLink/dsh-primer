@@ -50,7 +50,7 @@ import { isSurfaceEligibleType } from '../../core/session/src/surface.ts'
 - 形态不要照抄数字，就地复算：先列 `packages/*/*` 下的 `tsconfig.json`，再列同时带 `tsconfig.client.json` 与 `tsconfig.host.json` 的包，最后列声明 `dsh.client` 的包。
 - 边界：双面包允许被 `include` 或 `exclude`。
 - 例外：无；没有审批通道。包的形态或编译面变更须先改正家文档，并须经对应领域专家确认。
-- 正家：[development.zh.md](../development.zh.md#typescript-project-layout) 管编译面，[packages/README.zh.md](../../packages/README.zh.md) 管包分组，[adding-a-package.zh.md](../cookbook/adding-a-package.zh.md) 管步骤。
+- 正家：[development.zh.md](../development.zh.md#typescript-project-layout) 管编译面，[packages/README-zh.md](../../packages/README-zh.md) 管包分组，[adding-a-package.zh.md](../cookbook/adding-a-package.zh.md) 管步骤。
 
 属于两类之一的包：使用标准清单字段，没有手写 external 清单。
 
@@ -118,7 +118,7 @@ python3 -c "import json,glob,collections; c=collections.Counter(); [c.update(jso
 依赖声明与版本一致性由依赖扫描机械保证；本页既不复述 `devDependencies` 与 `peerDependencies` 的字段规则，也不另立包准入清单。扫描失败时，在本地复现并修正它指名的清单，因为规则的正家是扫描与其策略文件。为了让改动落地而修改扫描或放宽策略不属于常规改动，须经对应领域专家确认。
 
 - 入口：[verify-package-dependencies.ts](../../scripts/verify-package-dependencies.ts)，以 `pnpm run verify-package-dependencies` 运行，被 `scripts/run-gates.ts` 作为 `package-dependencies` 门禁调用，`.github/workflows/release.yml` 也直接运行它。
-- 策略正家：[package-dependency-policy.ts](../../scripts/package-dependency-policy.ts) 导出 `PACKAGE_DEPENDENCY_POLICY`；声明面、版本形态与豁免都在该文件定义，包级背景见 [packages/README.zh.md](../../packages/README.zh.md)。
+- 策略正家：[package-dependency-policy.ts](../../scripts/package-dependency-policy.ts) 导出 `PACKAGE_DEPENDENCY_POLICY`；声明面、版本形态与豁免都在该文件定义，包级背景见 [packages/README-zh.md](../../packages/README-zh.md)。
 - 边界：本页不列包清单、字段规则或阈值，只指向正家文件。
 - 查接线：`grep -rn "verify-package-dependencies" package.json .github/workflows scripts/run-gates.ts`。
 - 例外：修改扫描或策略须经对应领域专家确认，并在改动上记录理由。

@@ -43,7 +43,7 @@ const SCOPE_EXACT = new Set([
   'CONTRIBUTING.md',
   'CONTRIBUTING.zh.md',
   'CONTRIBUTING.i18n.yaml',
-  'README.zh.md',
+  'README-zh.md',
   'README.i18n.yaml',
   'THIRD_PARTY_NOTICES.md',
   'LICENSE',

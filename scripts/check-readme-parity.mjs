@@ -27,7 +27,7 @@ const FAMILIES = [
   {
     name: 'README',
     base: 'README.md',
-    variants: ['README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md'],
+    variants: ['README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md'],
   },
   {
     name: 'quick-reference',
