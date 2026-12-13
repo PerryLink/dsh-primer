@@ -7,6 +7,8 @@
 
 # dsh-primer
 
+Current version `0.4.14`.
+
 **Ask which version you are targeting before you write code — make the agent build against the host line, not against a remembered API.**
 
 The DeepSeek Harness plugin-development knowledge base: an offline verbatim docs mirror, a version-compatibility matrix, migration seams and battle-tested pitfalls, installed as an on-demand agent skill — plus the `dsh-plugin-dev new / check / verify` scaffolder and checker CLI.

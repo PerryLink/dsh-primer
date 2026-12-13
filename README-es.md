@@ -7,6 +7,8 @@
 
 # dsh-primer
 
+Versión actual `0.4.14`.
+
 **Pregunta primero a qué versión apuntas: haz que el agente construya contra la línea del host, no contra una API recordada.**
 
 La base de conocimiento de desarrollo de plugins para DeepSeek Harness: espejo literal de la documentación oficial, matriz de compatibilidad de versiones, seams de migración y trampas probadas, instalada como skill de agente bajo demanda; además del CLI `dsh-plugin-dev new / check / verify`.

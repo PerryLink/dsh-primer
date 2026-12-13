@@ -101,6 +101,10 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: all five READMEs now carry the "current version" line under the title (`0.4.14`, matching `package.json`). No code/API change.
+
 ## [0.4.14] - 2026-12-13
 
 ### Fixed

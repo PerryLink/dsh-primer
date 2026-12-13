@@ -7,6 +7,8 @@
 
 # dsh-primer
 
+当前版本 `0.4.14`。
+
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify` 脚手架与检查 CLI。
