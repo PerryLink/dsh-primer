@@ -29,12 +29,15 @@ export class UsageError extends Error {}
  *
  * @param argv - process.argv.slice(2) style input.
  * @param allowed - optional allowlist of accepted long flag names.
+ * @param booleans - optional list of long flag names that never take a value,
+ *   so `--force hello` keeps `hello` as a positional instead of consuming it.
  * @returns the parsed structure.
  */
-export function parseArgs(argv: string[], allowed?: readonly string[]): ParsedArgs {
+export function parseArgs(argv: string[], allowed?: readonly string[], booleans?: readonly string[]): ParsedArgs {
   const positionals: string[] = []
   const flags: Record<string, string | boolean> = {}
   const permitted = allowed ? new Set(allowed) : undefined
+  const booleanFlags = booleans ? new Set(booleans) : undefined
 
   const assertAllowed = (key: string): void => {
     if (permitted && !permitted.has(key)) {
@@ -61,8 +64,9 @@ export function parseArgs(argv: string[], allowed?: readonly string[]): ParsedAr
       }
       const key = body
       assertAllowed(LONG_ALIASES[key] ?? key)
+      const isBoolean = booleanFlags?.has(key) === true || booleanFlags?.has(LONG_ALIASES[key]) === true
       const next = argv[i + 1]
-      if (next !== undefined && !next.startsWith('-')) {
+      if (!isBoolean && next !== undefined && !next.startsWith('-')) {
         setFlag(flags, key, next)
         i++
       } else {

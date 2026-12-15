@@ -100,9 +100,16 @@ export async function main(argv: string[], cwd: string = process.cwd()): Promise
     'query',
   ] as const
 
+  // Boolean flags never consume the following token: `new --force hello` must
+  // keep `hello` as the plugin name rather than turning --force into its value.
+  const BOOLEAN_FLAGS = [
+    'help', 'h', 'version', 'V',
+    'force', 'git', 'json', 'strict',
+  ] as const
+
   let parsed
   try {
-    parsed = parseArgs(argv, KNOWN_FLAGS)
+    parsed = parseArgs(argv, KNOWN_FLAGS, BOOLEAN_FLAGS)
   } catch (err) {
     if (err instanceof UsageError) {
       // 2 = usage error, matching the documented exit-code contract.

@@ -18,7 +18,7 @@ DeepSeek Harness के लिए प्लगइन-डेवलपमेंट
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-primer?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-primer)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-primer/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-primer/actions/workflows/verify.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -317,7 +317,7 @@ CI में चार द्वार चलते हैं: `check:readmes` �
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`। वर्तमान होस्ट लाइन: npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, नवीनतम टैग = `dsh-v0.3.0-rc.1`; **कोई स्थिर लाइन नहीं** — सभी 52 npm संस्करण और सभी 47 GitHub Release prerelease हैं। आधिकारिक-दस्तावेज़ मिरर जारी टैग `dsh-v0.3.0-rc.1` पर पिन है (`bb6cdc38…`, 2026-12-13 को सिंक, 1039 md पृष्ठ / 517 EN-ZH जोड़े)। |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`। वर्तमान होस्ट लाइन: npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, नवीनतम टैग = `dsh-v0.3.0-rc.1`; **कोई स्थिर लाइन नहीं** — सभी 52 npm संस्करण और सभी 47 GitHub Release prerelease हैं। आधिकारिक-दस्तावेज़ मिरर जारी टैग `dsh-v0.3.0-rc.1` पर पिन है (`bb6cdc38…`, 2026-12-13 को सिंक, 1039 md पृष्ठ / 517 EN-ZH जोड़े)। |
 | Node | `>=24.9.0` |
 | प्लेटफ़ॉर्म | जहाँ DSH चले (शुद्ध ESM bundle; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं) |
 | मॉडल | कोई भी (मॉडल के साथ कोई अंतःक्रिया नहीं: होस्ट स्किल-भाग को संदर्भ में डालता है) |

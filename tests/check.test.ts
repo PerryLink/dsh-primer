@@ -244,7 +244,7 @@ describe('check command', () => {
     // Asserted with the real `semver` package rather than a hand-rolled matcher:
     // semver's prerelease rule is subtle enough that a reimplementation is its own
     // bug source (a first attempt here got `alpha` vs `rc` precedence backwards).
-    for (const runtime of ['0.2.0-rc.2', '0.2.1-alpha.1', '0.2.0']) {
+    for (const runtime of ['0.2.0-rc.2', '0.2.1-alpha.1', '0.2.0', '0.3.0-rc.1', '0.3.0']) {
       expect(semver.satisfies(runtime, DSH_PEER_RANGE)).toBe(true)
     }
     // The 0.1.x-only range is the bug being guarded against: it rejects every
@@ -256,7 +256,7 @@ describe('check command', () => {
     }
     // The range must stay well-formed and must not reach outside the 0.x line.
     expect(semver.validRange(DSH_PEER_RANGE)).toBeTruthy()
-    expect(semver.satisfies('0.3.0', DSH_PEER_RANGE)).toBe(false)
+    expect(semver.satisfies('0.4.0', DSH_PEER_RANGE)).toBe(false)
     expect(semver.satisfies('1.0.0', DSH_PEER_RANGE)).toBe(false)
   })
 })

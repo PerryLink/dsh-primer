@@ -24,6 +24,14 @@ describe('parseArgs', () => {
     expect(flags.h).toBe(true)
   })
 
+  it('keeps a positional after a declared boolean flag', () => {
+    const { positionals, flags } = parseArgs(['new', '--force', 'hello'], ['force'], ['force'])
+    expect(flags.force).toBe(true)
+    expect(positionals).toEqual(['new', 'hello'])
+    // Unknown-to-the-parser flags keep the old value-taking behavior.
+    expect(parseArgs(['--flag', 'value']).flags.flag).toBe('value')
+  })
+
   // Regression: `check --stirct` used to parse the typo, silently skip the
   // strict pass, and exit 0. A gate that a spelling mistake can disable while
   // staying green is worse than no gate.

@@ -22,6 +22,9 @@ describe('verify helpers', () => {
     expect(isSmokeOk('', 'dsh: MISSING_CREDENTIAL: no API key')).toBe(true)
     expect(isSmokeOk('', 'plugin tree failed to load')).toBe(false)
     expect(isSmokeOk('ok', '')).toBe(true)
+    expect(isSmokeOk('', 'not ok')).toBe(false)
+    expect(isSmokeOk('', 'Error: hook failed to load')).toBe(false)
+    expect(isSmokeOk('ok\n', '')).toBe(true)
   })
 
   it('accepts a keyed host whose provider call fails after dispatch', () => {

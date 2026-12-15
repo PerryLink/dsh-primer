@@ -222,7 +222,10 @@ const SMOKE_LOADED_SIGNATURES = [
 export function isSmokeOk(stdout: string, stderr: string): boolean {
   const text = `${stdout}\n${stderr}`
   if (SMOKE_LOADED_SIGNATURES.some((signature) => text.includes(signature))) return true
-  return /(^|[^a-z])ok([^a-z]|$)/i.test(text)
+  // The model is asked to reply with exactly `ok`; accept that as a line of its
+  // own, not any occurrence of the word (a message like "not ok" or a path
+  // containing `ok` must not prove the tree loaded).
+  return /^[ \t]*ok[ \t]*$/im.test(text)
 }
 
 /** Resolve the dsh binary: explicit flag/env first, then PATH `dsh`. */
