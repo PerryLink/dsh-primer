@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.4.15] - 2026-12-15
+
+### Fixed
+
+- Docs: all five READMEs now carry the "current version" line under the title (`0.4.15`, matching `package.json`). No code/API change.
+- CI: `scripts/verify-kit.ps1` now lists the hyphenated `README-en.md` / `README-es.md` / `README-pt.md` / `README-hi.md` as critical paths, matching the repository and `package.json#files`; the script keeps its UTF-8 BOM.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.4.7] - 2026-11-14
 
 Patch release on the 0.4.6 line: the target line is unchanged (DeepSeek Harness `0.2.2-rc.3`, tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`, Node `>=24.9.0`, Cordis wrapper `4.1.0`, upstream `4.0.0-rc.11`) and the official-docs mirror is not touched.
@@ -98,12 +108,6 @@ Target: DeepSeek Harness `0.2.2-rc.3` (tag `dsh-v0.2.2-rc.3` = `38a6a5c9…`), N
 - Add `STANDARDS.md` and a non-official/companion disclaimer in the README.
 - Point the package at the public standard repository.
 
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: all five READMEs now carry the "current version" line under the title (`0.4.14`, matching `package.json`). No code/API change.
 
 ## [0.4.14] - 2026-12-13
 

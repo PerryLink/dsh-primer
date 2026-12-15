@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-Current version `0.4.14`.
+Current version `0.4.15`.
 
 **Ask which version you are targeting before you write code — make the agent build against the host line, not against a remembered API.**
 
