@@ -38,7 +38,6 @@ $critical = @(
   'references/official-docs/docs/architecture.md',
   'references/official-docs/docs/cookbook/extension-cookbook.md',
   'references/official-docs/docs/cookbook/adding-a-tool.md',
-  'references/official-docs/docs/event-producer-consumer.md',
   'references/official-docs/docs/user/develop/basic/index.md',
   'references/official-docs/docs/user/develop/basic/tool.md',
   'references/official-docs/docs/user/develop/basic/config.md',
@@ -54,6 +53,8 @@ $critical = @(
   'references/official-docs/SNAPSHOT.md',
   'references/official-docs/packages/AGENTS.md',
   'references/official-docs/packages/README.md',
+  'references/official-docs/packages/preset/agent-preset/skills/dsh-doc/SKILL.md',
+  'references/official-docs/packages/preset/agent-preset/skills/dsh-upgrade-plugin/SKILL.md',
   'references/official-docs/vendor/README.md',
   'scripts/download-sources.ps1','scripts/download-community-repos.ps1','scripts/gen-topic-snapshot.ps1','scripts/sync-official-docs.ps1','scripts/install-skill.ps1','scripts/verify-kit.ps1','scripts/archive-discussions.ps1','scripts/download-community-articles.ps1'
 )
@@ -141,6 +142,7 @@ if ($Checkout -and (Test-Path $Checkout)) {
       'LICENSE'                = 'LICENSE';
       'packages/AGENTS.md'     = 'packages\AGENTS.md';
       'packages/README.md'     = 'packages\README.md';
+      'packages/preset/agent-preset/skills' = 'packages\preset\agent-preset\skills';
       'vendor/README.md'       = 'vendor\README.md';
       'website/docs.ts'        = 'website-docs.ts'
     }

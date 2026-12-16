@@ -1,37 +1,42 @@
-# dsh-plugin-guide
+# dsh-primer
 
-> DeepSeek Harness (dsh) plugin development knowledge base — the development guide, the release playbook, the source-verified list of unfixed upstream issues, and the measured ecosystem data behind one author's retirement and freeze decisions.
+> DeepSeek Harness (dsh) plugin development knowledge base — the version and breaking-change ledger, the official-docs mirror, the development guide, the source-verified list of unfixed upstream issues, and the measured ecosystem data behind one author's retirement and freeze decisions.
 
 This file is the machine-readable index. The whole corpus in one plain-text file:
-[llms-full.txt](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/llms-full.txt)
+[llms-full.txt](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/llms-full.txt)
 
 The same material ships as an installable DSH bundle so an agent can consult it in-session:
 
 ```
-dsh plugin --profile web add dsh-plugin-guide
+dsh plugin --profile web add dsh-primer
 ```
+
+Current host line: npm `latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`; 54 npm versions and 49 GitHub releases (all prerelease). The official-docs mirror is pinned to `dsh-v0.3.0-rc.3` (`181d6850…`, 1047 md / 521 zh pairs).
 
 ## Start here
 
-- [Version adaptivity matrix](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/version-matrix.md): the different "latest" values (npm `latest`=`0.2.2-rc.5`, `next`=`0.3.0-rc.1`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.1`), the frozen sub-package `latest` tags, the breaking-change seams, how to pick a peer/`engines.dsh` range, the session-format lineage V0→V4, and the 19 changes in `0.2.1-alpha.2` plus the 46 seams of the 0.2.2 line shipped in rc.3. **Read this first — DSH has no stable line.**
-- [Plugin development guide (10 chapters)](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/plugin-dev-guide.md): the contract, the capability seams, session/event vocabulary, the 20+ measured pitfalls, and the shipping checklist.
-- [Adoption levels: ENTRY / FLOW / BOOST](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/standards.md): the three different questions, the GB / GB-T / GB-Z analogy (analogy only, non-official), the two-axis evidence table, and how to move up. Grades A–D are orthogonal. (Chinese: `guide/standards.zh-CN.md`)
-- [Quick reference](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/quick-reference.md): one page, five languages.
-- [Migration to the 0.2 generation](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/migration-0.2.md): every breaking change from `0.1.6-alpha.2` to `0.2.2-rc.3`, each with its official source: §0–§13 cover the 0.1.6→0.2.1 line and §14 the 46 rc.3-shipped 0.2.2 seams (`K1`–`K46`), with the 13 next-version guides listed separately.
-- [When to retire or freeze a plugin](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/when-to-retire-a-plugin.md): the criteria, the measured npm multipliers against each rival, what frozen does and does not mean, and eight self-check questions. (Chinese: `guide/when-to-retire-a-plugin.zh-CN.md`)
+- [Version adaptivity matrix](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/version-matrix.md): the different "latest" values, the frozen sub-package `latest` tags, the breaking-change seams, how to pick a peer/`engines.dsh` range, the session-format lineage V0→V4, the L/K corridors through 0.2.2, and the 0.3.0 U/P corridor. **Read this first — DSH has no stable line.**
+- [Migration to the 0.3 generation](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/migration-0.3.md): U1–U13 (formerly "unreleased") and P1–P33, with landed versions and fixes for the 0.2.2-rc.3 → 0.3.0-rc.3 corridor.
+- [Cordis inside DSH](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/cordis-in-dsh.md): wrapper 4.2.1, upstream core 4.0.0-rc.12, kernel behavior changes and fork-specific rules.
+- [0.3.0 surface atlas](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/surface-atlas.md): where host, agent, Client, composition, CUA and official-skill surfaces live.
+- [Plugin development guide (10 chapters)](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/plugin-dev-guide.md): the contract, the capability seams, session/event vocabulary, the 20+ measured pitfalls, and the shipping checklist.
+- [Adoption levels: ENTRY / FLOW / BOOST](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/standards.md): the three different questions, the GB / GB-T / GB-Z analogy (analogy only, non-official), the two-axis evidence table, and how to move up. Grades A–D are orthogonal. (Chinese: `guide/standards.zh-CN.md`)
+- [Quick reference](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/quick-reference.md): one page, five languages.
+- [Migration to the 0.2 generation](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/migration-0.2.md): every breaking change from `0.1.6-alpha.2` to `0.2.2-rc.3`, each with its official source: §0–§13 cover the 0.1.6→0.2.1 line and §14 the 46 rc.3-shipped 0.2.2 seams (`K1`–`K46`). U1–U13 and the P corridor continue in migration-0.3.
+- [When to retire or freeze a plugin](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/when-to-retire-a-plugin.md): the criteria, the measured npm multipliers against each rival, what frozen does and does not mean, and eight self-check questions. (Chinese: `guide/when-to-retire-a-plugin.zh-CN.md`)
 
 ## Reference
 
-- [Family toolchain router](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/family-toolchain.md): which tool owns which question, the full 33-check `dsh-plugin-doctor` catalog with verdict semantics, and the crosswalk against this repo's 16 checks.
-- [Release engineering](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/release-engineering.md): tagging, npm provenance, the `-0` prerelease floor, and why the tag workflow owns the GitHub Release.
-- [Unfixed upstream issues](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/unfixed-issues.md): every entry carries `path:line` against a named host commit, the workaround, and the fixing commit when one exists.
-- [Curated links](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/guide/links.md): official development docs, site URL against local mirror copy.
-- [Distilled official plugin-development skill](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/official-plugin-dev-skill.md) · [Competing plugin-development resources](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/dev-resource-landscape.md)
-- [Community ecosystem](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/community-ecosystem.md) · [Community repository deep dive](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/community-repo-deep-dive.md)
-- [Harness repository reference](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/harness-repo.md) · [Upstream Cordis](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/upstream-cordis.md) · [Cordis paper and community](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/cordis-paper-and-community.md) · [Official website pages](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/references/website-pages.md)
+- [Family toolchain router](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/family-toolchain.md): which tool owns which question, the full 33-check `dsh-plugin-doctor` catalog with verdict semantics, and the crosswalk against this repo's 16 checks.
+- [Release engineering](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/release-engineering.md): tagging, npm provenance, the `-0` prerelease floor, and why the tag workflow owns the GitHub Release.
+- [Unfixed upstream issues](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/unfixed-issues.md): every entry carries `path:line` against a named host commit, the workaround, and the fixing commit when one exists.
+- [Curated links](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/links.md): official development docs, site URL against local mirror copy.
+- [Official in-repo skills: locator and differences](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/official-plugin-dev-skill.md) · [Competing plugin-development resources](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/dev-resource-landscape.md)
+- [Community ecosystem](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/community-ecosystem.md) · [Community repository deep dive](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/community-repo-deep-dive.md)
+- [Harness repository reference](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/harness-repo.md) · [Upstream Cordis](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/upstream-cordis.md) · [Cordis paper and community](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/cordis-paper-and-community.md) · [Official website pages](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/references/website-pages.md)
 
 ## Source of truth
 
-- Repository: https://github.com/PerryLink/dsh-plugin-guide
+- Repository: https://github.com/PerryLink/dsh-primer
 - Host project: https://github.com/deepseek-ai/deepseek-harness
 - Plugin discovery, per the host's own `CONTRIBUTING.md`: tag the repository with the `dsh-plugin` GitHub topic.

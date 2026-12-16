@@ -1,17 +1,16 @@
 // Answer "WHAT changed upstream?", not just "is the mirror stale?".
 //
-// `check-docs-drift.ps1` compares the upstream branch-tip SHA against the SHA
-// recorded in `references/official-docs/SNAPSHOT.md`. When they differ it says so
-// and stops — a maintainer still has to work out which of ~700 mirrored files
-// moved. A drift report that names no file is why the weekly job can sit red for
-// eleven weeks without anyone acting on it.
+// `check-docs-drift.mjs` compares the newest upstream release tag (or a legacy
+// branch pin) against the ref recorded in `references/official-docs/SNAPSHOT.md`.
+// When they differ it says so and stops — a maintainer still has to work out which
+// of ~700 mirrored files moved. This script names those files.
 //
-// This script names the files: it compares the pinned commit's tree against the
-// upstream head's tree and lists added, removed, and modified paths inside the
-// mirror's declared scope.
+// It compares the pinned commit's tree against the target ref's tree (newest
+// release tag in CI, branch tip for a legacy branch pin) and lists added, removed,
+// and modified paths inside the mirror's declared scope.
 //
 // Usage:
-//   node scripts/check-docs-drift-detail.mjs [--commit <sha>] [--json]
+//   node scripts/check-docs-drift-detail.mjs [--commit <tag|sha>] [--json]
 //   node scripts/check-docs-drift-detail.mjs --checkout D:\deepseek-harness
 //
 // Exit codes: 0 = fresh or report produced, 2 = could not probe, 1 = drift (with --fail-on-drift).
@@ -34,9 +33,9 @@ const SNAPSHOT = join(root, 'references', 'official-docs', 'SNAPSHOT.md')
 const MIRROR = join(root, 'references', 'official-docs')
 
 // The mirror's declared scope, matching sync-official-docs.ps1 `$paths` exactly.
-// `packages/` contributes only AGENTS.md and README.md, and `vendor/` only
-// README.md — a bare directory prefix would report every package file as
-// "missing from the mirror", which is 2,000 paths of noise.
+// `packages/` contributes AGENTS.md, README.md and the official preset skills,
+// and `vendor/` only README.md — a bare directory prefix would report every
+// package file as "missing from the mirror", which is 2,000 paths of noise.
 const SCOPE_EXACT = new Set([
   'AGENTS.md',
   'BENCHMARK.md',
@@ -49,13 +48,15 @@ const SCOPE_EXACT = new Set([
   'LICENSE',
   'packages/AGENTS.md',
   'packages/README.md',
+  'packages/preset/agent-preset/skills',
   'vendor/README.md',
   'website/docs.ts',
 ])
-const inScope = (p) => p.startsWith('docs/') || SCOPE_EXACT.has(p)
+const SCOPE_PREFIXES = ['docs/', 'packages/preset/agent-preset/skills/']
+const inScope = (p) => SCOPE_PREFIXES.some((prefix) => p.startsWith(prefix)) || SCOPE_EXACT.has(p)
 
 /** The scope, for the report header. */
-const SCOPE = ['docs/', ...SCOPE_EXACT]
+const SCOPE = [...SCOPE_PREFIXES, ...SCOPE_EXACT]
 
 /** Read the pinned SHA and scope out of SNAPSHOT.md. */
 function readSnapshot() {
@@ -91,8 +92,7 @@ if (checkout) {
   }
   const { sha: pinned } = readSnapshot()
   const head = git(['rev-parse', 'HEAD']).trim()
-  const upstreamRev = git(['rev-parse', 'origin/master']).trim()
-  const target = flag('--commit', upstreamRev)
+  const target = flag('--commit', null) ?? git(['rev-parse', 'origin/master']).trim()
   let a
   let b
   try {

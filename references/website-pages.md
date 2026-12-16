@@ -425,7 +425,7 @@
   - `dsh-base` 是每个 profile 的第一层（模型适配器、工具、持久化、沙箱/审批策略、设置、凭据、遥测）；`dsh-web-app` 加浏览器应用；`dsh-headless` 加无服务器的 one-shot runner。
   - 查看实际启动的树：`dsh --profile web --dump-config`。
 - **核心包表**：`core/session`→`ctx.sessions`（append-only `SessionEvent` 日志 + 内存 store）、`core/system-prompt`→`ctx.systemPrompt`（prompt 段与 tool schema 组装）、`core/tools`→`ctx.tools`（scoped 工具注册表 + 守卫执行管线）、`core/agent`→`ctx.agents`（`Agent` 接口 + 活跃注册表 + `agent/*` 事件）、`core/agent-loop`→`ctx.agentLoop`（默认 driver）、`core/scope`（库，无 key）、`llm/llm`→`ctx.llm`（消息/流词汇 + 适配器 seam）。
-- **事件即扩展点**：会话事件（durable 事实，经 `session/event` 广播）、Agent 事件（`agent/*`，携带活跃 `Agent`）、能力事件（`fs/*`、`tools/*`、`telemetry/*`，给 seam 挂策略/适配器）。`event-producer-consumer.md` 列每个事件的生产者/消费者。
+- **事件即扩展点**：会话事件（durable 事实，经 `session/event` 广播）、Agent 事件（`agent/*`，携带活跃 `Agent`）、能力事件（`fs/*`、`tools/*`、`telemetry/*`，给 seam 挂策略/适配器）。旧的 `event-producer-consumer.md` 已在上游 0.3.0-rc.2 删除；当前以 `docs/cordis-api/events.md` 与各 subsystem 页为准。
 - **Turn flow（转流）**：step = 一次模型请求 + 其调用的工具；turn = 0..n step。给出完整事件序列：
   ```
   turn/start → claim input → assemble prompt+tools → agent/pre-step (waterfall)

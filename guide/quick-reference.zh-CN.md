@@ -153,7 +153,7 @@ Chunk 协议：`block-start` → `text-delta*` → `block-end`（完整块）→
 - Windows junction 用 PowerShell `New-Item -ItemType Junction`；vitest 盘符大写 `C:/`。
 - `DSH_PERMISSION_MODE=danger-full-access` 高风险（Windows 无沙箱后端、禁用审批）；`DSH_*` 放 `~/.dsh/.env` 会报错。
 - 会话文件多帧 zstd：用 `scanZstdFrames`/`createZstdFrameDecoder`（`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`）。
-- npm：无作用域 `dsh` 是无关项目 node-dsh（shell）——官方包是 `@deepseek-ai/dsh`（`latest`=`0.2.2-rc.1`、`next`=`0.2.2-rc.3`、`alpha`=`0.2.2-alpha.3`）；`@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-headless`、`@deepseek-ai/dsh-session-persistence-jsonl` 的 `latest` 仍是过期版本（0.0.1-rc.1），要钉 `next`（`0.2.2-rc.3`）或 `alpha`（`0.2.2-alpha.3`）；`create-dsh-plugin` latest=0.2.3；`@deepseek-ai/cordis` latest=4.1.0（DSH 0.2.2-rc.3 vendored 的 wrapper；上游基线 4.0.0-rc.11）；dsh-core/dsh-sdk 仍未发布（2026-11-14 复核）。
+- npm：无作用域 `dsh` 是无关项目 node-dsh（shell）——官方包是 `@deepseek-ai/dsh`（`latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`）；`@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-headless`、`@deepseek-ai/dsh-session-persistence-jsonl` 的 `latest` 仍是过期版本（0.0.1-rc.1），要钉 `next`（`0.3.0-rc.3`）或 `alpha`（`0.3.0-alpha.1`）；`create-dsh-plugin` latest=0.2.3；`@deepseek-ai/cordis` latest=4.2.1（DSH 0.3.0-rc.3 vendored 的 wrapper；上游基线 4.0.0-rc.12）；dsh-core/dsh-sdk 仍未发布（2026-12-16 复核）。
 - 路径比较前两侧都 `resolve()`（Windows 反斜杠陷阱）。
 
 ## 文档链接
@@ -171,7 +171,7 @@ Chunk 协议：`block-start` → `text-delta*` → `block-end`（完整块）→
 
 ## 关键源索引
 
-- 本地官方文档全文：`references/official-docs/docs/**`（1039 篇，含全部 517 个 `.zh.md`；镜像钉在发布 tag `dsh-v0.3.0-rc.1`，commit `bb6cdc38…`）；**没上文档站**的那些页（session-format-status、`upgrade-guide/**`、`persistence-changes/**`、ui-radius、web-styling、module-graph）见 [links.md](links.md) §2.1
+- 本地官方文档全文：`references/official-docs/docs/**`（1047 篇，含全部 521 个 `.zh.md`；镜像钉在发布 tag `dsh-v0.3.0-rc.3`，commit `181d6850…`）；**没上文档站**的那些页（session-format-status、`upgrade-guide/**`、`persistence-changes/**`、ui-radius、web-styling）见 [links.md](links.md) §2.1
 - 迁移清单：[migration-0.2.md](migration-0.2.md) —— §0–§12 覆盖 `0.1.6-alpha.2` → `0.2.1-alpha.1` 的全部破坏性变更，**§13 把 `0.2.1-alpha.1` → `0.2.1-alpha.2` 整理成 19 个可引用 seam（`L1`–`L19`）**，**§14 是 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**，另单列下一版 13 条；每条都附官方 upgrade-guide 出处
 - 官方自带插件开发技能：[references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md)
 - 仓库根约束：`references/official-docs/AGENTS.md`、`references/official-docs/packages/AGENTS.md`、`references/official-docs/vendor/README.md`；同步状态见 `references/official-docs/SNAPSHOT.md`

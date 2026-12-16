@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: ask the host version first — the knowledge base loads as an agent skill on demand; only name + description stay in the catalog, the SKILL.md body loads when triggered, and guide/ plus references/ are read only when cited; the dsh-plugin-dev new / check / verify CLI sits alongside">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: ask the host version first — the knowledge base loads as an agent skill on demand; only name + description stay in the catalog, the SKILL.md body loads when triggered, and guide/ plus references/ are read only when cited; the dsh-plugin-dev new / check / verify / seams / compat CLI sits alongside">
 </picture>
 
 # dsh-primer
 
-Current version `0.4.15`.
+Current version `0.5.0`.
 
 **Ask which version you are targeting before you write code — make the agent build against the host line, not against a remembered API.**
 
-The DeepSeek Harness plugin-development knowledge base: an offline verbatim docs mirror, a version-compatibility matrix, migration seams and battle-tested pitfalls, installed as an on-demand agent skill — plus the `dsh-plugin-dev new / check / verify` scaffolder and checker CLI.
+The DeepSeek Harness plugin-development knowledge base: an offline verbatim docs mirror, a version-compatibility matrix, migration seams and battle-tested pitfalls, installed as an on-demand agent skill — plus the `dsh-plugin-dev new / check / verify / seams / compat` scaffolder and checker CLI.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-primer
 
 ## What it is
 
-`dsh-primer` packs everything DSH plugin development needs into one installable bundle: a knowledge base registered as the `dsh-primer` agent skill (visible in every session catalog, loading workflow steps, official docs and community deep-dives into context on demand), plus the zero-runtime-dependency `dsh-plugin-dev` CLI, which adds three mechanical layers on top of that knowledge.
+`dsh-primer` packs everything DSH plugin development needs into one installable bundle: a knowledge base registered as the `dsh-primer` agent skill (visible in every session catalog, loading workflow steps, official docs and community deep-dives into context on demand), plus the zero-runtime-dependency `dsh-plugin-dev` CLI, which adds five mechanical commands (new/check/verify/seams/compat) on top of that knowledge.
 
 Community-maintained, **not** an official DeepSeek product. DeepSeek Harness is in developer preview and keeps shipping breaking changes; when in doubt, the official docs in `references/official-docs/` are the source of truth.
 
@@ -48,12 +48,12 @@ Why not just read the official docs? Because they are written for someone who al
 | Gap | What this plugin adds |
 |---|---|
 | **"Which DSH am I even targeting?"** | A [version matrix](guide/version-matrix.md): the five different values that all call themselves "latest", the frozen sub-package `latest` tags, the breaking-change seams, and how to pick a `peerDependencies` range. **There is no stable line.** |
-| **"What does this break?"** | A [migration guide](guide/migration-0.2.md) covering `0.1.6-alpha.2` → `0.2.2-rc.3` as citable seams (§0–§13 cover the 0.1.6→0.2.1 line; §14 is the 46 `K1`–`K46` seams of the 0.2.2 line released in rc.3) with symptom *and* fix, each with its official source — including a data-loss hazard and a change that makes prompts fail before a model request is built. |
-| **"Is my plugin actually correct?"** | A [zero-dependency CLI](SKILL.md) (`dsh-plugin-dev new / check / verify`) plus an [offline verbatim mirror](references/official-docs/) of the official docs, so your agent can cite the exact page instead of guessing. |
+| **"What does this break?"** | A [migration guide](guide/migration-0.2.md) covering `0.1.6-alpha.2` → `0.2.2-rc.3` as citable seams (§0–§13 cover the 0.1.6→0.2.1 line; §14 is the 46 `K1`–`K46` seams of the 0.2.2 line released in rc.3) with symptom *and* fix, each with its official source — including a data-loss hazard and a change that makes prompts fail before a model request is built; [migration-0.3.md](guide/migration-0.3.md) continues with the 0.2.2-rc.3 → 0.3.0-rc.3 U/P corridor. |
+| **"Is my plugin actually correct?"** | A [zero-dependency CLI](SKILL.md) (`dsh-plugin-dev new / check / verify / seams / compat`) plus an [offline verbatim mirror](references/official-docs/) of the official docs, so your agent can cite the exact page instead of guessing. |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer dual-channel structure: one read-only bundle feeds a cognitive layer (skill registration → one catalog entry → pages on demand) and a mechanical layer (new / check / verify / seams); both channels converge on one verdict">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer dual-channel structure: one read-only bundle feeds a cognitive layer (skill registration → one catalog entry → pages on demand) and a mechanical layer (new / check / verify / seams / compat); both channels converge on one verdict">
 </picture>
 
 ## Three-step setup
@@ -103,17 +103,17 @@ All PerryLink plugins are browsable in the built-in DSH Desktop Market: **Market
 
 ## Core capabilities
 
-`dsh-primer` is the DSH plugin-development knowledge base plus a CLI toolchain, packaged as one installable bundle. The knowledge base registers as the `dsh-primer` agent skill (visible in every session catalog, loading workflow steps, official docs and community deep-dives on demand); the `dsh-plugin-dev` CLI adds three mechanical layers on top of it.
+`dsh-primer` is the DSH plugin-development knowledge base plus a CLI toolchain, packaged as one installable bundle. The knowledge base registers as the `dsh-primer` agent skill (visible in every session catalog, loading workflow steps, official docs and community deep-dives on demand); the `dsh-plugin-dev` CLI adds five mechanical commands (new/check/verify/seams/compat) on top of it.
 
 - **Plugin contract and hard rules** — effects/disposers, waterfall listeners that must call `next()`, host-owned session events, model-visible ⟺ logged, Schemastery config, UI and performance rules.
 - **Official docs mirror** — `references/official-docs/`: a verbatim copy of the official repo docs (EN + ZH), byte-identical to upstream at the last verified snapshot, including the pages that never reach the documentation site.
-- **Version-adaptivity matrix** — [guide/version-matrix.md](guide/version-matrix.md): the five different "latest" values, the frozen sub-package `latest` tags, the four breaking-change seams, how to pick a peer range, the session-format lineage V0→V4, the 19 breaking changes that landed in `0.2.1-alpha.2`, and the 46 seams of the 0.2.2 line released in rc.3 (`K1`–`K46`, see migration §14).
-- **Migration guide** — [guide/migration-0.2.md](guide/migration-0.2.md): every breaking change from `0.1.6-alpha.2` to `0.2.1-alpha.1` (session format V4, the settings rebuild, invariant removal, `readBytes`, new slots, the retired `plugin` message source), each with its official source and a 12-item checklist.
-- **Cordis primer and the official skill, distilled** — the five Cordis concepts and the mechanism timeline; [references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) distils the harness's own `cordis-plugin-development` prohibitions, display-metadata checklist, and UI/performance rules.
+- **Version-adaptivity matrix** — [guide/version-matrix.md](guide/version-matrix.md): the five different "latest" values, the frozen sub-package `latest` tags, the breaking-change seams across generations, how to pick a peer range, the session-format lineage V0→V4, the 19 breaking changes in `0.2.1-alpha.2` and the 46 seams of the 0.2.2 line released in rc.3 (`K1`–`K46`), plus the 0.2.2-rc.3 → 0.3.0-rc.3 U/P corridor (see [migration-0.3.md](guide/migration-0.3.md)).
+- **Migration guides** — [guide/migration-0.2.md](guide/migration-0.2.md) (every breaking change from `0.1.6-alpha.2` to `0.2.1-alpha.1`, each with its official source and a 12-item checklist) and [guide/migration-0.3.md](guide/migration-0.3.md) (the 0.2.2-rc.3 → 0.3.0-rc.3 U/P corridor and topic entry points).
+- **Cordis primer, kernel version and official skill sources** — the five Cordis concepts, the DSH kernel (4.2.1 wrapper / upstream 4.0.0-rc.12) and the fork differences; the verbatim `dsh-doc` and `dsh-upgrade-plugin` skills are mirrored in [references/official-docs/](references/official-docs/), while [references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) routes and [guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) records the kernel facts.
 - **Verified issue index** — [guide/unfixed-issues.md](guide/unfixed-issues.md): 22 unfixed + 11 newly verified items with `path:line`, workarounds and fixing commits, plus a design-vs-bug table and an explicit "unreproducible" section.
 - **30+ real-world pitfalls** with root cause and fix (cordis dual copies, the tsconfig trio, multi-frame zstd sessions, Windows junctions, stale npm `latest`, `file:` installs loading a copy, live patch writes, …).
 - **Community deep-dives** — 114 community repositories archived (15 deep-dived), plus a full source index where every fact links to its origin.
-- **CLI toolchain** — `dsh-plugin-dev new / check / verify`: scaffold, static-check (including display metadata and multi-patch manifests) and pack-verify DSH plugins; every check links back to the skill section it enforces.
+- **CLI toolchain** — `dsh-plugin-dev new / check / verify / seams / compat`: scaffold, static-check (including display metadata and multi-patch manifests), pack-verify, version/coverage lookup and removed-API scanning; every check links back to the skill section it enforces.
 - **Family toolchain routing and mirror-scope decision** — [guide/family-toolchain.md](guide/family-toolchain.md) says which tool owns which question, with the full `dsh-plugin-doctor` 33-check table cross-referenced against this repo's 16 checks; [references/mirror-scope-decision.md](references/mirror-scope-decision.md) records why "delete zero-reference content to save 80% of the size" did not survive re-measurement.
 - **Adoption levels (non-official)** — [guide/standards.md](guide/standards.md): the DSH-ENTRY / DSH-FLOW / DSH-BOOST model, the depth × evidence table, what each level does *not* claim, and how to move up. The GB / GB-T / GB-Z comparison is an analogy only; certification grades A–D are orthogonal.
 
@@ -122,7 +122,7 @@ All PerryLink plugins are browsable in the built-in DSH Desktop Market: **Market
 | Surface | Kind | Notes |
 |---|---|---|
 | `dsh-primer` | skill | Registered through `ctx.skills`; loads `SKILL.md` + `./guide/` + `./references/` on demand |
-| `dsh-plugin-dev` | bin (CLI) | `new` / `check` / `verify` subcommands; not a DSH plugin row |
+| `dsh-plugin-dev` | bin (CLI) | `new` / `check` / `verify` / `seams` / `compat` subcommands; not a DSH plugin row |
 
 ## Knowledge-base map
 
@@ -131,8 +131,9 @@ All PerryLink plugins are browsable in the built-in DSH Desktop Market: **Market
 | `SKILL.md` | The `dsh-primer` agent skill: hard rules + task-based development paths |
 | `package.json` · `cordis.patch.yml` · `index.js` · `locale/` · `icon.svg` | The installable DSH bundle: `dsh.bundle.patch` manifest, entry point that registers the skill, and the display metadata Plugin Manager reads |
 | `guide/plugin-dev-guide.md` | The complete development guide (10 chapters) |
-| `guide/version-matrix.md` | Version-adaptivity matrix: the five "latest" values, frozen sub-package `latest` tags, breaking-change seams, peer-range selection, session-format lineage, the 19 changes in `0.2.1-alpha.2` plus the 46 in the 0.2.2 line |
-| `guide/migration-0.2.md` | Breaking-change migration guide for the 0.2 generation (§0–§12 up to `0.2.1-alpha.1`, §13 covering the 19 seams of `0.2.1-alpha.2`, §14 covering the 46 seams (`K1`–`K46`) released in rc.3 and listing the 13 next-version guides separately) |
+| `guide/version-matrix.md` | Version-adaptivity matrix: the "latest" values, frozen sub-package `latest` tags, breaking-change seams, peer-range selection, session-format lineage, the L/K corridors through 0.2.2 and the 0.3.0 U/P corridor |
+| `guide/migration-0.2.md` | Breaking-change migration guide for the 0.2 generation (§0–§12 up to `0.2.1-alpha.1`, §13 covering the 19 seams of `0.2.1-alpha.2`, §14 covering the 46 seams (`K1`–`K46`) released in rc.3) |
+| `guide/migration-0.3.md` · `guide/cordis-in-dsh.md` · `guide/surface-atlas.md` | The 0.3.0-line U/P migration, Cordis kernel facts and the extension-surface atlas |
 | `guide/unfixed-issues.md` | Source-verified bug index + fixed-on-master list + design-vs-bug table |
 | `guide/quick-reference.md` | One-page cheat sheet (5 languages) |
 | `guide/links.md` | Curated URL index: official dev docs (site ↔ local copies) + community doc links + repo-only pages |
@@ -141,14 +142,14 @@ All PerryLink plugins are browsable in the built-in DSH Desktop Market: **Market
 | `guide/family-toolchain.md` | Family toolchain routing: question → owner → citable artifact; the full `dsh-plugin-doctor` 33-check table cross-referenced against this repo's 16 checks |
 | `guide/standards.md` | Adoption levels (non-official): the DSH-ENTRY / DSH-FLOW / DSH-BOOST model and the two-axis table (EN + ZH) |
 | `references/official-docs/` | Verbatim copy of the official repo docs (EN + ZH); the freshness stamp lives in `SNAPSHOT.md` |
-| `references/official-plugin-dev-skill.md` | Distilled official in-repo plugin-development skill |
+| `references/official-plugin-dev-skill.md` | Locator and differences note for the official in-repo skills (their verbatim files live under `references/official-docs/packages/preset/agent-preset/skills/**`) |
 | `references/mirror-scope-decision.md` | Mirror-scope decision record: why the mirror is not trimmed by "zero references" (with a re-runnable measurement script) |
 | `references/*.md` | Research reports: repo docs, website, Cordis, the paper, community ecosystem, the 114-repo archive (15 deep-dived) |
 | `scripts/` | Idempotent download scripts + integrity checker + topic snapshot generator + this README's asset generator |
 | `bin/` · `src/cli/` · `dist/` | The `dsh-plugin-dev` CLI: scaffolder, checker, verifier (TypeScript, tsdown-bundled) |
 | `templates/` | TS + JS scaffold skeletons: contract template, Config, tests, `cordis.patch.yml`, locale metadata, icon, five-language READMEs |
 | `downloads/` | Raw snapshots — generated by `scripts/`, not committed |
-| `data/` | `facts.json` (the single home for self-stated numbers), `seams/index.json` (the queryable seam index), `standards.json` |
+| `data/` | `facts.json` (the single home for self-stated numbers), `seams/index.json` (the queryable seam index), `upgrade-guides.json` (all 283 official guide entries), `standards.json` |
 
 ## CLI toolchain
 
@@ -158,7 +159,8 @@ The bundle ships the zero-runtime-dependency `dsh-plugin-dev` CLI (`bin/` → ts
 dsh-plugin-dev new <name> [--lang ts|js] [--dir <path>] [--force] [--git]
 dsh-plugin-dev check [--cwd <dir>] [--json] [--strict]
 dsh-plugin-dev verify [--cwd <dir>] [--dsh <bin>] [--pnpm <bin>]
-dsh-plugin-dev seams <query> | --since <version>   # is this API in my target host?
+dsh-plugin-dev seams <query> | --since <version> | --coverage   # versioned seam lookup / coverage
+dsh-plugin-dev compat [--cwd <dir>] [--target <version>] [--json] [--strict]
 ```
 
 | Subcommand | What it does |
@@ -166,6 +168,8 @@ dsh-plugin-dev seams <query> | --since <version>   # is this API in my target ho
 | `new <name>` | Scaffolds a TS or JS plugin repo: `src/index.ts` contract template, Schemastery Config, tests, tsdown/vitest, commented `cordis.patch.yml`, five-language READMEs. Idempotent; refuses non-empty targets without `--force`. |
 | `check` | Static checks: `cordis.patch.yml` validity, `package.json` metadata (`dsh.bundle.patch` pointer, peer deps, engines, files whitelist), five-language README consistency, engineering red-line patterns. Emits CI-consumable JSON. |
 | `verify` | `pnpm pack`, then install/start/uninstall the bundle in a clean mkdtemp `DSH_HOME` profile (aligned with `verify:self-contained`). Failures report the log tail plus suggestions. |
+| `seams` | Queries the seam index: look up an API, list structured changes after a target version with `--since`, or list unindexed official guides with `--coverage`; exits 3 beyond coverage. |
+| `compat` | Scans a plugin for tokens of APIs removed by the target host; reports machine-unsearchable, runtime-only and unindexed gaps separately. Advisory; only `--strict` fails on hits. |
 
 ### Upstream roadmap
 
@@ -260,7 +264,7 @@ To disable it: delete the row from the profile patch, or run `dsh plugin --profi
 <details>
 <summary>Will the knowledge base quietly serve me stale docs?</summary>
 
-No. The mirror pins its source commit, source tag, sync time and page count in `references/official-docs/SNAPSHOT.md`; `.github/workflows/docs-drift.yml` compares the upstream `master` tip against that commit every week and opens an issue naming the changed files when it drifts. Refreshing stays a human action (`scripts/sync-official-docs.ps1`). `data/facts.json` is the single home for the numbers this project states about itself, and `check:facts` rejects prose that disagrees with it.
+No. The mirror pins its source commit, source tag, sync time and page count in `references/official-docs/SNAPSHOT.md`; `.github/workflows/docs-drift.yml` compares the newest upstream release tag with the pinned tag/commit every week and opens an issue naming the changed files when it drifts. Refreshing stays a human action (`scripts/sync-official-docs.ps1 -Ref <tag>`). `data/facts.json` is the single home for the numbers this project states about itself, and `check:facts` rejects prose that disagrees with it.
 
 </details>
 
@@ -281,7 +285,7 @@ No. At runtime it only reads its own packaged `guide/` and `references/`: no net
 <details>
 <summary>How do the five READMEs and the knowledge-base numbers stay in sync?</summary>
 
-Four gates run in CI: `check:readmes` compares the section structure and config keys across the five languages, `check:parity` compares per-section block counts, `check:facts` validates self-stated numbers against `data/facts.json`, and `check:ps1-bom` keeps the PowerShell scripts' UTF-8 BOM. `scripts/verify-kit.ps1` adds a critical-path and relative-link scan.
+Five gates run in CI: `check:readmes` compares the section structure and config keys across the five languages, `check:parity` compares per-section block counts, `check:facts` validates self-stated numbers against `data/facts.json`, `check:guides` keeps the upgrade-guide manifest in step with the mirror, and `check:ps1-bom` keeps the PowerShell scripts' UTF-8 BOM. `scripts/verify-kit.ps1` adds a critical-path and relative-link scan.
 
 </details>
 
@@ -317,8 +321,8 @@ This plugin does **not** interfere with other plugins:
 
 | Surface | Status |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`. Current host line: npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, newest tag = `dsh-v0.3.0-rc.1`; **there is no stable line** — all 52 npm versions and all 47 GitHub Releases are prereleases. The official-docs mirror is pinned to the release tag `dsh-v0.3.0-rc.1` (`bb6cdc38…`, synced 2026-12-13, 1039 md pages / 517 EN-ZH pairs). |
-| Node | `>=24.9.0` |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`. Current host line: npm `latest` = `0.3.0-rc.3`, `next` = `0.3.0-rc.3`, `alpha` = `0.3.0-alpha.1`, newest tag = `dsh-v0.3.0-rc.3`; **there is no stable line** — all 54 npm versions and all 49 GitHub Releases are prereleases. The official-docs mirror is pinned to the release tag `dsh-v0.3.0-rc.3` (`181d6850…`, synced 2026-12-16, 1047 md pages / 521 EN-ZH pairs). |
+| Node | `^24.22.3 || >=26.13.1` |
 | Platforms | Anywhere DSH runs (plain ESM bundle; no native code, no network) |
 | Model | Any (no model interaction: the host injects the skill body into context) |
 
@@ -367,8 +371,11 @@ pnpm run build
 pnpm run verify:artifacts        # dogfood self-check + scaffold smoke (no network)
 pnpm run verify:self-contained   # pack + clean-profile install/start/uninstall smoke
 pnpm run check:readmes           # five READMEs share the section structure and config keys
+pnpm run check:guides            # upgrade-guide manifest matches the mirror
 pnpm run check:parity            # the five READMEs have identical per-section block counts
 pnpm run check:facts             # self-stated numbers match data/facts.json
+pnpm run build:llms             # rebuild llms-full.txt from its 25 sources
+pnpm run check:llms             # verify llms-full.txt is reproducible
 pnpm run check:ps1-bom           # PowerShell scripts keep their UTF-8 BOM
 pnpm pack
 pwsh -File scripts/verify-kit.ps1   # critical paths + link scan (+ docs drift with -Checkout <checkout>)
@@ -383,7 +390,7 @@ Topics: `dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plugi
 This project is part of the DeepSeek Harness plugin family from [PerryLink](https://github.com/PerryLink) (all Apache-2.0). If this plugin helps you, **give it a star** — nothing is gated behind it, but it makes the next person find it faster.
 
 - [@PerryLink](https://github.com/PerryLink) — creator and maintainer: knowledge-base content, the installable-bundle transformation, ecosystem submissions, and community engineering.
-- [@Yisa-yi](https://github.com/Yisa-yi) — **product manager**. Took part in the whole design arc: the call to ship it as an installable bundle that registers an on-demand agent skill, the information architecture of the 10-chapter guide, the "every fact links to its origin" rule, and the split between the cognitive layer (`SKILL.md` + `guide/`) and the mechanical layer (`dsh-plugin-dev new / check / verify`). Also set the evidence standard behind `guide/unfixed-issues.md` and the freeze/retire criteria in `guide/when-to-retire-a-plugin.md`.
+- [@Yisa-yi](https://github.com/Yisa-yi) — **product manager**. Took part in the whole design arc: the call to ship it as an installable bundle that registers an on-demand agent skill, the information architecture of the 10-chapter guide, the "every fact links to its origin" rule, and the split between the cognitive layer (`SKILL.md` + `guide/`) and the mechanical layer (`dsh-plugin-dev new / check / verify / seams / compat`). Also set the evidence standard behind `guide/unfixed-issues.md` and the freeze/retire criteria in `guide/when-to-retire-a-plugin.md`.
 - Day-to-day maintenance is assisted by DeepSeek Harness agents (they hold no GitHub account and are listed here for transparency, not as contributors).
 
 <details>
@@ -499,7 +506,7 @@ This project is part of the DeepSeek Harness plugin family from [PerryLink](http
 
 <p align="center"><sub>Apache-2.0 · Community plugin, not affiliated with DeepSeek.</sub></p>
 
-## Toolchain and upstream (facts, 2026-11)
+## Toolchain and upstream (facts, 2026-12)
 
-- This repository is the legacy development skill / CLI; current checks live in `dsh-standards`, the guide in `dsh-plugin-guide`, and the scaffolder in `dsh-plugin-start`.
+- This repository focuses on the version/seam ledger, cross-version migration and the pinned official-docs mirror (`seams` / `compat`); day-to-day plugin checks, guides and scaffolding live in `dsh-standards`, `dsh-plugin-guide` and `dsh-plugin-start`.
 - Upstream: `dsh-plugin-hub` main includes a version-aware npm metadata check ([`4f3a560`](https://github.com/dshplugin/dsh-plugin-hub/commit/4f3a560), 2026-11-09); scope is install-time npm metadata only; it does not run ENTRY and is not an endorsement.

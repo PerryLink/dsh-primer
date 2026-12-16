@@ -2,6 +2,7 @@
 import { UsageError, flagBool, flagString, parseArgs } from './lib/args'
 import { readCliVersion } from './meta'
 import { runCheck, printCheckReport } from './commands/check'
+import { renderCompatReport, runCompat } from './commands/compat'
 import { runNew } from './commands/new'
 import { runSeams } from './commands/seams'
 import { loadSeamIndex } from './lib/seams'
@@ -26,6 +27,10 @@ Commands:
                   Flags: --lang <ts|js> --dir <path> --force --git
   check           Run static plugin checks and emit a CI-consumable report.
                   Flags: --cwd <dir> --json --strict
+  compat          Scan a plugin repo for tokens of APIs removed by the target
+                  host, using the versioned seam index. Advisory, not a pass:
+                  reports unscannable and unindexed gaps too.
+                  Flags: --cwd <dir> --target <version> --json --strict
   verify          pnpm pack, then install/start/uninstall the bundle in a clean
                   mkdtemp DSH_HOME profile (aligned with verify:self-contained).
                   Flags: --cwd <dir> --dsh <bin> --pnpm <bin> --profile <name>
@@ -38,6 +43,10 @@ Commands:
   seams --since <version>
                   List every recorded breaking change that lands AFTER a version
                   you target, flagging which ones static inspection cannot see.
+                  Exit 3 when the version is newer than the index's coverage.
+  seams --coverage [--target <version>]
+                  Compare every authored official upgrade guide with the
+                  structured seam records and list the unindexed ones.
 
 Global:
   -h, --help      Show this help
@@ -87,6 +96,9 @@ export async function main(argv: string[], cwd: string = process.cwd()): Promise
     'cwd',
     'json',
     'strict',
+    // compat / seams coverage
+    'target',
+    'coverage',
     // verify
     'dsh',
     'pnpm',
@@ -104,7 +116,7 @@ export async function main(argv: string[], cwd: string = process.cwd()): Promise
   // keep `hello` as the plugin name rather than turning --force into its value.
   const BOOLEAN_FLAGS = [
     'help', 'h', 'version', 'V',
-    'force', 'git', 'json', 'strict',
+    'force', 'git', 'json', 'strict', 'coverage',
   ] as const
 
   let parsed
@@ -156,6 +168,18 @@ export async function main(argv: string[], cwd: string = process.cwd()): Promise
         return exitCode
       }
 
+      case 'compat': {
+        const root = flagString(flags, 'cwd', cwd) ?? cwd
+        const { report, exitCode } = runCompat({
+          root,
+          target: flagString(flags, 'target'),
+          strict: flagBool(flags, 'strict'),
+        })
+        if (flagBool(flags, 'json')) process.stdout.write(`${JSON.stringify(report, null, 2)}\n`)
+        else process.stdout.write(`${renderCompatReport(report)}\n`)
+        return exitCode
+      }
+
       case 'verify': {        const root = flagString(flags, 'cwd', cwd) ?? cwd
         const result = await runVerify({
           root,
@@ -185,11 +209,16 @@ export async function main(argv: string[], cwd: string = process.cwd()): Promise
       }
 
       case 'seams': {
-        // Two spellings: `seams <query>` looks one thing up, `seams --since <v>`
-        // lists every recorded change that lands after a target version.
+        // Three spellings: a lookup, a version window, or a coverage report.
         const since = flagString(flags, 'since')
         const query = positionals[1] ?? flagString(flags, 'query')
-        return runSeams(loadSeamIndex(), { query, since, json: flagBool(flags, 'json') })
+        return runSeams(loadSeamIndex(), {
+          query,
+          since,
+          coverage: flagBool(flags, 'coverage'),
+          target: flagString(flags, 'target'),
+          json: flagBool(flags, 'json'),
+        })
       }
 
       default:

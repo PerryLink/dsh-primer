@@ -39,7 +39,7 @@ export const DSH_PEER_RANGE =
  * line (every published version and GitHub release carries `-alpha.N`/`-rc.N`),
  * so a scaffold that claimed a stable baseline would be lying.
  */
-export const DSH_BASELINE = '0.3.0-rc.1'
+export const DSH_BASELINE = '0.3.0-rc.3'
 
 /** Placeholder values substituted into template files. */
 export interface TemplateContext {

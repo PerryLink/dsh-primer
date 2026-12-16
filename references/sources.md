@@ -1,6 +1,6 @@
 # 全部资料来源清单（sources.md）
 
-> 本清单是 `dsh-plugin-guide` 的"下载与记录"总账：每条来源的 URL、本地归档位置、抓取方式与状态。
+> 本清单是 `dsh-primer` 的"下载与记录"总账：每条来源的 URL、本地归档位置、抓取方式与状态。
 > 下载明细（状态/字节数）见 `downloads/manifest.tsv`；社区仓库明细见 `downloads/community-repos/_download.log`。
 > 2026-08-14 晚间二次补录（本文件本次更新）涵盖：官方 Discussions、npm 全家桶、cordiverse 组织其余仓库、GitHub 生态新增 80+ 文档仓库、中英文社区文章与 HN 线程。
 
@@ -33,13 +33,13 @@
 
 ## C. 本地 checkout 文档副本（references/official-docs/）
 
-- `docs/**`（**1039 个 md**，含 517 个 `.zh.md` 双语对；2026-12-13 按**发布 tag** `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量（计数以 `references/official-docs/SNAPSHOT.md` 为准）
+- `docs/**`（**1047 个 md**，含 521 个 `.zh.md` 双语对；2026-12-16 按**发布 tag** `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量；另含官方 preset skill `dsh-doc` 与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`）（计数以 `references/official-docs/SNAPSHOT.md` 为准）
 - 仓库根文件（**2026-08-14 晚新增**）：`AGENTS.md`、`CLAUDE.md`（上游为 symlink→AGENTS.md，副本存其目标文本）、`BENCHMARK.md`、`CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`、`README-zh.md`/`.i18n.yaml`、`THIRD_PARTY_NOTICES.md`、`LICENSE`
 - `packages/AGENTS.md` · `packages/README.md` · `vendor/README.md`
 - `website-docs.ts`（站点投影清单）
 - 上游英文 `README.md` 不进入本目录（与 KB 索引同名），线上快照在 `downloads/github/harness/README.md`
 - 同步脚本本次加固：pathspec 全部 `:(top)` 锚定（避免 basename 全局匹配误收仓库深处 symlink）；Windows 下无法解出的 symlink 按其 blob 目标文本落地；目的目录只保留范围内条目（曾因一次失败抽取残留污染，已由脚本自动修剪 107 项）。
-- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.1 快照内 22 个版本目录：0.2.2 线 46 条 + rc.3 之后落地的 0.2.3/0.3.0 线指南；**无 index、无任何入链**）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`module-graph.md`、`dependency-catalog.json`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。
+- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.3 快照内 24 个版本目录、283 条指南；**无 index、无任何入链**，全部条目见 `data/upgrade-guides.json`）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像。
 - **官方自带插件开发技能不在 `docs/` 下**：在 `packages/preset/agent-preset/skills/**`（本库要点摘录见 [official-plugin-dev-skill.md](official-plugin-dev-skill.md)）。
 
 ## D. 社区与生态（downloads/community/ + references/community-ecosystem.md）
@@ -134,7 +134,7 @@
 
 ## J. 生态投递记录（2026-08-15）
 
-本项目同时改造为可安装的 DSH bundle（`package.json#dsh.bundle` + 根 `cordis.patch.yml` + `index.js` 注册 `dsh-plugin-guide` 技能），并按各收录入口的专属规则投递：
+本项目同时改造为可安装的 DSH bundle（`package.json#dsh.bundle` + 根 `cordis.patch.yml` + `index.js` 注册 `dsh-primer` 技能），并按各收录入口的专属规则投递：
 
 - 榜单 PR：awesome-dsh-plugin [PR #465](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/465)（README.md/README-zh.md Skills 各 +1 行；#461 因 fork 分支被共享 fork 覆盖而自动关闭，已由 #465 取代）、AdamPlatin123/awesome-dsh-plugins [PR #151](https://github.com/AdamPlatin123/awesome-dsh-plugins/pull/151)（PLUGINS.md「🎓 技能」表 +1 行，运行级如实填「待测」）、0xsline/awesome-deepseek-harness [PR #183](https://github.com/0xsline/awesome-deepseek-harness/pull/183)（README.md/README.zh-CN.md Infrastructure & Development 各 +1）、bruc3van/awesome-dsh-plugin [PR #42](https://github.com/bruc3van/awesome-dsh-plugin/pull/42)（作者自荐区中英各 +1 行，`validate-curated.mjs` 本地通过）。
 - DSH Hub Workshop（omdsh-dev）：`package.json#dshWorkshop`（`omdsh-workshop-package/v1`）已提交（固定 commit `9447366f63a02229031af1e0bed2afedeff44860`）；v2 投稿经 `scripts/intake.mjs validate` 通过（"submission accepted for pending review"）；申请 [Issue #20](https://github.com/omdsh-dev/dsh-hub-workshop/issues/20)，pending-review 审核 PR 由 hub 自动化生成（异步）。

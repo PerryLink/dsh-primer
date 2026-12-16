@@ -47,18 +47,27 @@ describe('verify helpers', () => {
     expect(text).toContain('boom')
   })
 
-  it('pins the same harness line as the compat workflow', () => {
+  it('pins a host in the compat workflow matrix and keeps the three specs in lockstep', () => {
     // Regression guard. The defaults used to sit on 0.1.7-rc.2 while compat.yml
     // had already moved to 0.2.1-alpha.1; because `dsh` enforces install-time
     // compatibility, that made `verify` fail on every newer harness with a
-    // message naming the base bundle instead of the plugin under test.
+    // message naming the base bundle instead of the plugin under test. The
+    // workflow now runs a two-line matrix; the default pin must be one of them.
     const compat = readFileSync(join(process.cwd(), '.github', 'workflows', 'compat.yml'), 'utf8')
-    for (const spec of [VERIFY_BASE_SPEC, VERIFY_HEADLESS_SPEC]) {
-      const version = spec.slice(spec.lastIndexOf('@') + 1)
-      expect(version).toMatch(/^\d+\.\d+\.\d+/)
-      // The workflow installs `<pkg>@<version>`; the same version must be pinned.
-      expect(compat).toContain(`${spec}`)
-    }
-    expect(compat).toContain(`@deepseek-ai/dsh@${VERIFY_BASE_SPEC.slice(VERIFY_BASE_SPEC.lastIndexOf('@') + 1)}`)
+    const version = VERIFY_BASE_SPEC.slice(VERIFY_BASE_SPEC.lastIndexOf('@') + 1)
+    expect(version).toMatch(/^\d+\.\d+\.\d+/)
+    expect(VERIFY_HEADLESS_SPEC.endsWith(`@${version}`)).toBe(true)
+    const matrix = /host:\s*\[([^\]]+)\]/.exec(compat)?.[1] ?? ''
+    const hosts = matrix
+      .split(',')
+      .map((host) => host.trim().replace(/^['"]|['"]$/g, ''))
+      .filter(Boolean)
+    expect(hosts).toContain(version)
+    expect(hosts).toContain('0.2.2-rc.5')
+    // All three installs read the same matrix value; a literal in one place
+    // and a matrix expression in another would make the line silently split.
+    expect(compat).toContain('@deepseek-ai/dsh@${{ matrix.host }}')
+    expect(compat).toContain('@deepseek-ai/dsh-base@${{ matrix.host }}')
+    expect(compat).toContain('@deepseek-ai/dsh-headless@${{ matrix.host }}')
   })
 })

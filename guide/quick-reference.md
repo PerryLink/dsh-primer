@@ -154,7 +154,7 @@ Chunk protocol: `block-start` → `text-delta*` → `block-end` (complete block)
 - Windows junctions via PowerShell `New-Item -ItemType Junction`; vitest drive letter must be uppercase `C:/`.
 - `DSH_PERMISSION_MODE=danger-full-access` is high-risk (no sandbox backend on Windows, approvals disabled); `DSH_*` vars in `~/.dsh/.env` break startup.
 - Session files are multi-frame zstd: use `scanZstdFrames`/`createZstdFrameDecoder` (`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`).
-- npm: unscoped `dsh` is the unrelated node-dsh shell — install `@deepseek-ai/dsh` (`latest`=`0.2.2-rc.1`, `next`=`0.2.2-rc.3`, `alpha`=`0.2.2-alpha.3`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` and `@deepseek-ai/dsh-session-persistence-jsonl` still ship a stale `latest` (0.0.1-rc.1), so pin `next` (`0.2.2-rc.3`) or `alpha` (`0.2.2-alpha.3`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.1.0 (the wrapper DSH 0.2.2-rc.3 vendors; upstream baseline 4.0.0-rc.11); dsh-core/dsh-sdk still unpublished (verified 2026-11-14).
+- npm: unscoped `dsh` is the unrelated node-dsh shell — install `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` and `@deepseek-ai/dsh-session-persistence-jsonl` still ship a stale `latest` (0.0.1-rc.1), so pin `next` (`0.3.0-rc.3`) or `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (the wrapper DSH 0.3.0-rc.3 vendors; upstream baseline 4.0.0-rc.12); dsh-core/dsh-sdk still unpublished (verified 2026-12-16).
 - `resolve()` both sides before path comparisons (Windows backslash trap).
 
 ## Documentation links
@@ -172,7 +172,7 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 ## Key source index
 
-- Official docs verbatim: `references/official-docs/docs/**` (1039 md pages, all 517 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.3.0-rc.1`, commit `bb6cdc38…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling, module-graph) are listed in [links.md](links.md) §2.1
+- Official docs verbatim: `references/official-docs/docs/**` (1047 md pages, all 521 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.3.0-rc.3`, commit `181d6850…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling) are listed in [links.md](links.md) §2.1
 - Migration checklist: [migration-0.2.md](migration-0.2.md) — §0–§12 cover every breaking change from `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 covers `0.2.1-alpha.1` → `0.2.1-alpha.2` as 19 citable seams (`L1`–`L19`), and §14 covers the 46 seams of the 0.2.2 line shipped in the rc.3 tag (`K1`–`K46`) plus the 13 next-version guides listed separately; each entry cites its official upgrade-guide source
 - The official in-repo plugin-development skill: [references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md)
 - Repo-root constraints: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; sync state in `references/official-docs/SNAPSHOT.md`

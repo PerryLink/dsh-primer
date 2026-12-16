@@ -1,6 +1,6 @@
 # 文档链接索引（links.md）
 
-> `dsh-plugin-guide` 的 URL 索引：官方开发/参考文档的**线上 URL ↔ 本地副本**对照，加上社区开发文档的常用入口。
+> `dsh-primer` 的 URL 索引：官方开发/参考文档的**线上 URL ↔ 本地副本**对照，加上社区开发文档的常用入口。
 > **官方文档 URL 的唯一家**：官方链接在本文件维护，别处只引用本文件；社区链接的完整清单家是 [community-ecosystem.md](../references/community-ecosystem.md)，这里只列开发时最常用的入口，避免两份清单漂移。
 > 文档站根路由为中文，`en/` 前缀为英文投影；本地副本统一在 `references/official-docs/docs/`，`.zh.md` 为中文对。
 > 引用本文件的位置：[SKILL.md](../SKILL.md)、[plugin-dev-guide.md](plugin-dev-guide.md) §1/§9、[quick-reference.md](quick-reference.md)、README。
@@ -45,12 +45,12 @@
 | 主题 | 本地副本 | GitHub 直链 |
 |---|---|---|
 | 会话格式版本状态（**版本权威**） | `docs/session-format-status.md`（**版本权威**；镜像基线已更新为 `latestReleasedVersion: 4` / `evidenceTag: dsh-v0.2.0-rc.2`） | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/session-format-status.md) |
-| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.1` 内 22 个版本目录：0.2.2 线 46 条 + rc.3 之后落地的 0.2.3/0.3.0 线） | `docs/upgrade-guide/v0.1.7-rc.2/**`、`v0.2.0-rc.2/**`、**`v0.2.2-alpha.2/**`（22 条）、`v0.2.2-alpha.3/**`（5 条）、`v0.2.2-rc.1/**`（19 条）** | [目录（v0.3.0-rc.1 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.1/docs/upgrade-guide) |
+| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.3` 内 24 个版本目录、283 条 `guide.md`） | `docs/upgrade-guide/v0.1.7-rc.2/**` … `v0.3.0-rc.2/**`；全部条目见 `data/upgrade-guides.json`，未结构化项用 `seams --coverage` 查 | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/docs/upgrade-guide) |
 | 持久化类型变更记录（含 V4 声明） | `docs/persistence-changes/**`（`2026-09-16-session-format-v4.md`、`finalized/v4.json`、`historical-formats/v3.md`…） | [目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/persistence-changes) |
 | 圆角规范 | `docs/ui-radius.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/ui-radius.md) |
 | Web 样式 | `docs/web-styling.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/web-styling.md) |
-| 模块图 / 依赖目录 / 持久化 schema | `docs/module-graph.md`、`docs/dependency-catalog.json`、`docs/persistence-schema.json` | [docs 目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs) |
-| **官方自带插件开发技能**（preset 内，最该读的一份） | 不在 `docs/` 下：rc.3 起是**单个 `dsh-doc` 技能**（`packages/preset/agent-preset/skills/dsh-doc/**`，17 份 references + 2 套模板）；本库要点摘录见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.1 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.1/packages/preset/agent-preset/skills) |
+| 持久化 schema | `docs/persistence-schema.json`（`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像） | [docs 目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs) |
+| **官方自带插件开发技能**（preset 内，最该读的原文） | 不在 `docs/` 下：镜像逐字包含 `dsh-doc`（17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`，共 45 个文件）；定位说明见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills) |
 
 ## 3. 官方仓库与直链（GitHub，master 分支）
 
@@ -61,7 +61,6 @@
 - **重要社区帖（本世代）**：[#1629 RFC：官方插件脚手架](https://github.com/deepseek-ai/deepseek-harness/discussions/1629)、[#6520 未修复问题清单（本库汇总帖）](https://github.com/deepseek-ai/deepseek-harness/discussions/6520)、[#8199 升级后大批插件被判不兼容](https://github.com/deepseek-ai/deepseek-harness/discussions/8199)、[#8633 宿主插件失败在 web 下不可见](https://github.com/deepseek-ai/deepseek-harness/discussions/8633)、[#8968 改 patch 永久废掉 sessionController](https://github.com/deepseek-ai/deepseek-harness/discussions/8968)、[#8590 社区 0.1.5→0.2.0 移植实录](https://github.com/deepseek-ai/deepseek-harness/discussions/8590)、[#8537 插件验收 profile 隔离提案](https://github.com/deepseek-ai/deepseek-harness/discussions/8537)、[#8669 真实插件构建日志（12 评论）](https://github.com/deepseek-ai/deepseek-harness/discussions/8669)。
 - **npm 包**：`@deepseek-ai/dsh`（https://www.npmjs.com/package/@deepseek-ai/dsh）等全家桶 72 个包元数据归档于 `downloads/npm/`（README 含全表）；`create-dsh-plugin`（https://www.npmjs.com/package/create-dsh-plugin）
 - 未上站的仓库内文档（本地副本 references/official-docs/docs/ 同名文件）：
-  - [docs/event-producer-consumer.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/event-producer-consumer.md) — 全事件生产/消费矩阵
   - [docs/defensive-patterns.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/defensive-patterns.md) — 防御性模式
   - [docs/glossary.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/glossary.md) — 术语表
   - [docs/testing.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/testing.md) — 测试政策

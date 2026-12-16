@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: पहले होस्ट संस्करण पूछें — ज्ञान-आधार माँगने पर एजेंट स्किल के रूप में लोड होता है; कैटलॉग में केवल name + description रहते हैं, ट्रिगर पर SKILL.md का मुख्य भाग लोड होता है और guide/ तथा references/ केवल उद्धरण पर पढ़े जाते हैं; साथ में dsh-plugin-dev new / check / verify CLI">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-light.webp" width="100%" alt="dsh-primer: पहले होस्ट संस्करण पूछें — ज्ञान-आधार माँगने पर एजेंट स्किल के रूप में लोड होता है; कैटलॉग में केवल name + description रहते हैं, ट्रिगर पर SKILL.md का मुख्य भाग लोड होता है और guide/ तथा references/ केवल उद्धरण पर पढ़े जाते हैं; साथ में dsh-plugin-dev new / check / verify / seams / compat CLI">
 </picture>
 
 # dsh-primer
 
-वर्तमान संस्करण `0.4.15`।
+वर्तमान संस्करण `0.5.0`।
 
 **कोड लिखने से पहले पूछें कि लक्ष्य कौन-सा संस्करण है — एजेंट को याद की हुई API नहीं, होस्ट लाइन के अनुसार बनाने दें।**
 
-DeepSeek Harness के लिए प्लगइन-डेवलपमेंट ज्ञान-आधार: आधिकारिक दस्तावेज़ों का शब्दशः मिरर, संस्करण-संगतता मैट्रिक्स, माइग्रेशन seam और परखी हुई गलतियाँ, माँगने पर लोड होने वाली एजेंट स्किल के रूप में — साथ में `dsh-plugin-dev new / check / verify` CLI।
+DeepSeek Harness के लिए प्लगइन-डेवलपमेंट ज्ञान-आधार: आधिकारिक दस्तावेज़ों का शब्दशः मिरर, संस्करण-संगतता मैट्रिक्स, माइग्रेशन seam और परखी हुई गलतियाँ, माँगने पर लोड होने वाली एजेंट स्किल के रूप में — साथ में `dsh-plugin-dev new / check / verify / seams / compat` CLI।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-primer
 
 ## यह क्या है
 
-`dsh-primer` वह सब कुछ एक इंस्टॉल-योग्य bundle में पैक करता है जो DSH प्लगइन डेवलपमेंट को चाहिए: एक ज्ञान-आधार जो `dsh-primer` एजेंट स्किल के रूप में रजिस्टर होता है (हर सत्र की स्किल सूची में दिखता है और माँगने पर कार्यप्रवाह चरण, आधिकारिक दस्तावेज़ तथा सामुदायिक गहन-पठन संदर्भ में लाता है), और शून्य रनटाइम-निर्भरता वाला `dsh-plugin-dev` CLI, जो उस ज्ञान के ऊपर तीन यांत्रिक परतें जोड़ता है।
+`dsh-primer` वह सब कुछ एक इंस्टॉल-योग्य bundle में पैक करता है जो DSH प्लगइन डेवलपमेंट को चाहिए: एक ज्ञान-आधार जो `dsh-primer` एजेंट स्किल के रूप में रजिस्टर होता है (हर सत्र की स्किल सूची में दिखता है और माँगने पर कार्यप्रवाह चरण, आधिकारिक दस्तावेज़ तथा सामुदायिक गहन-पठन संदर्भ में लाता है), और शून्य रनटाइम-निर्भरता वाला `dsh-plugin-dev` CLI, जो उस ज्ञान के ऊपर पाँच यांत्रिक कमांड (new/check/verify/seams/compat) जोड़ता है।
 
 समुदाय द्वारा अनुरक्षित, **आधिकारिक DeepSeek उत्पाद नहीं**। DeepSeek Harness डेवलपर पूर्वावलोकन में है और लगातार असंगत बदलाव भेजता है; संदेह हो तो `references/official-docs/` की आधिकारिक दस्तावेज़ ही सत्य का स्रोत है।
 
@@ -48,12 +48,12 @@ dsh plugin --profile <name> add dsh-primer
 | अंतराल | यह प्लगइन क्या जोड़ता है |
 |---|---|
 | **"मैं किस DSH के लिए बना रहा हूँ?"** | एक [संस्करण मैट्रिक्स](guide/version-matrix.md): वे पाँच मान जो स्वयं को "latest" कहते हैं, उप-पैकेजों के जमे हुए `latest` टैग, असंगत-बदलाव seam, और `peerDependencies` रेंज कैसे चुनें। **कोई स्थिर लाइन नहीं है।** |
-| **"यह संस्करण क्या तोड़ता है?"** | एक [माइग्रेशन गाइड](guide/migration-0.2.md) जो `0.1.6-alpha.2` → `0.2.2-rc.3` को उद्धरण-योग्य seam के रूप में व्यवस्थित करता है (§0–§13 0.1.6→0.2.1 लाइन, §14 rc.3 में जारी 0.2.2 लाइन के 46 `K1`–`K46` seam), हर एक में लक्षण *और* समाधान तथा आधिकारिक स्रोत — जिसमें डेटा-हानि का एक जोखिम और एक ऐसा बदलाव शामिल है जो मॉडल अनुरोध बनने से पहले ही prompt विफल कर देता है। |
-| **"मेरा प्लगइन सचमुच सही है?"** | एक [शून्य-निर्भरता CLI](SKILL.md) (`dsh-plugin-dev new / check / verify`) और आधिकारिक दस्तावेज़ों का [शब्दशः ऑफ़लाइन मिरर](references/official-docs/), ताकि एजेंट अनुमान न लगाए बल्कि सटीक पृष्ठ उद्धृत करे। |
+| **"यह संस्करण क्या तोड़ता है?"** | एक [माइग्रेशन गाइड](guide/migration-0.2.md) जो `0.1.6-alpha.2` → `0.2.2-rc.3` को उद्धरण-योग्य seam के रूप में व्यवस्थित करता है (§0–§13 0.1.6→0.2.1 लाइन, §14 rc.3 में जारी 0.2.2 लाइन के 46 `K1`–`K46` seam), हर एक में लक्षण *और* समाधान तथा आधिकारिक स्रोत — जिसमें डेटा-हानि का एक जोखिम और एक ऐसा बदलाव शामिल है जो मॉडल अनुरोध बनने से पहले ही prompt विफल कर देता है; [migration-0.3.md](guide/migration-0.3.md) 0.2.2-rc.3 → 0.3.0-rc.3 के U/P कॉरिडोर के साथ आगे बढ़ता है। |
+| **"मेरा प्लगइन सचमुच सही है?"** | एक [शून्य-निर्भरता CLI](SKILL.md) (`dsh-plugin-dev new / check / verify / seams / compat`) और आधिकारिक दस्तावेज़ों का [शब्दशः ऑफ़लाइन मिरर](references/official-docs/), ताकि एजेंट अनुमान न लगाए बल्कि सटीक पृष्ठ उद्धृत करे। |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer की दो-चैनल संरचना: एक केवल-पढ़ने योग्य bundle संज्ञानात्मक परत (स्किल पंजीकरण → कैटलॉग में एक प्रविष्टि → माँगने पर पृष्ठ) और यांत्रिक परत (new / check / verify / seams) को भरता है; दोनों चैनल एक ही निष्कर्ष पर मिलते हैं">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer की दो-चैनल संरचना: एक केवल-पढ़ने योग्य bundle संज्ञानात्मक परत (स्किल पंजीकरण → कैटलॉग में एक प्रविष्टि → माँगने पर पृष्ठ) और यांत्रिक परत (new / check / verify / seams / compat) को भरता है; दोनों चैनल एक ही निष्कर्ष पर मिलते हैं">
 </picture>
 
 ![dsh-primer का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-demo.gif)
@@ -107,17 +107,17 @@ dsh plugin --profile <name> add dsh-primer
 
 ## मुख्य क्षमताएँ
 
-`dsh-primer` DSH प्लगइन-डेवलपमेंट ज्ञान-आधार और एक CLI टूलचेन है, जो एक इंस्टॉल-योग्य bundle में पैक है। ज्ञान-आधार `dsh-primer` एजेंट स्किल के रूप में रजिस्टर होता है (हर सत्र की सूची में दिखता है और माँगने पर कार्यप्रवाह चरण, आधिकारिक दस्तावेज़ तथा सामुदायिक गहन-पठन लाता है); `dsh-plugin-dev` CLI उसके ऊपर तीन यांत्रिक परतें जोड़ता है।
+`dsh-primer` DSH प्लगइन-डेवलपमेंट ज्ञान-आधार और एक CLI टूलचेन है, जो एक इंस्टॉल-योग्य bundle में पैक है। ज्ञान-आधार `dsh-primer` एजेंट स्किल के रूप में रजिस्टर होता है (हर सत्र की सूची में दिखता है और माँगने पर कार्यप्रवाह चरण, आधिकारिक दस्तावेज़ तथा सामुदायिक गहन-पठन लाता है); `dsh-plugin-dev` CLI उसके ऊपर पाँच यांत्रिक कमांड (new/check/verify/seams/compat) जोड़ता है।
 
 - **प्लगइन अनुबंध और कठोर नियम** — effect/disposer, `next()` कॉल करने वाले waterfall listener, होस्ट के स्वामित्व वाले सत्र इवेंट, मॉडल-दृश्य ⟺ लॉग में दर्ज, Schemastery कॉन्फ़िग, UI और प्रदर्शन नियम।
 - **आधिकारिक दस्तावेज़ों का शब्दशः मिरर** — `references/official-docs/`: आधिकारिक रेपो दस्तावेज़ों की बाइट-दर-बाइट प्रति (EN + ZH), अंतिम सत्यापित स्नैपशॉट पर upstream के समान, उन पृष्ठों सहित जो दस्तावेज़ साइट तक कभी नहीं पहुँचते।
-- **संस्करण-अनुकूलन मैट्रिक्स** — [guide/version-matrix.md](guide/version-matrix.md): पाँच "latest" मान, उप-पैकेजों के जमे हुए `latest` टैग, चार असंगत-बदलाव seam, peer रेंज का चयन, सत्र-प्रारूप वंशावली V0→V4, `0.2.1-alpha.2` के 19 असंगत बदलाव और rc.3 में जारी 0.2.2 लाइन के 46 seam (`K1`–`K46`, माइग्रेशन §14 देखें)।
-- **माइग्रेशन गाइड** — [guide/migration-0.2.md](guide/migration-0.2.md): `0.1.6-alpha.2` से `0.2.1-alpha.1` तक हर असंगत बदलाव (सत्र प्रारूप V4, settings का पुनर्निर्माण, invariant हटाना, `readBytes`, नए slot, सेवानिवृत्त `plugin` संदेश स्रोत), हर एक के आधिकारिक स्रोत और 12-मद चेकलिस्ट के साथ।
-- **Cordis प्राइमर और आधिकारिक स्किल का सार** — Cordis की पाँच अवधारणाएँ और तंत्र की समयरेखा; [references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) आधिकारिक `cordis-plugin-development` के निषेध, प्रदर्शन-मेटाडेटा सूची और UI/प्रदर्शन नियमों का सार देता है।
+- **संस्करण-अनुकूलन मैट्रिक्स** — [guide/version-matrix.md](guide/version-matrix.md): पाँच "latest" मान, उप-पैकेजों के जमे हुए `latest` टैग, पीढ़ियों के असंगत-बदलाव seam, peer रेंज का चयन, सत्र-प्रारूप वंशावली V0→V4, `0.2.1-alpha.2` के 19 बदलाव और rc.3 में जारी 0.2.2 लाइन के 46 seam (`K1`–`K46`), तथा 0.2.2-rc.3 → 0.3.0-rc.3 का U/P कॉरिडोर (देखें [migration-0.3.md](guide/migration-0.3.md))।
+- **माइग्रेशन गाइड** — [guide/migration-0.2.md](guide/migration-0.2.md) (`0.1.6-alpha.2` से `0.2.1-alpha.1` तक हर असंगत बदलाव, प्रत्येक के आधिकारिक स्रोत और 12-मद चेकलिस्ट सहित) तथा [guide/migration-0.3.md](guide/migration-0.3.md) (0.2.2-rc.3 → 0.3.0-rc.3 का U/P कॉरिडोर और विषय-प्रवेश बिंदु)।
+- **Cordis प्राइमर, kernel संस्करण और आधिकारिक skill स्रोत** — Cordis की पाँच अवधारणाएँ, DSH kernel (wrapper 4.2.1 / upstream 4.0.0-rc.12) और fork के अंतर; `dsh-doc` और `dsh-upgrade-plugin` skill का मूल पाठ [references/official-docs/](references/official-docs/) में मिरर है, [references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) मार्गदर्शन देता है और [guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) kernel तथ्य दर्ज करता है।
 - **सत्यापित bug सूची** — [guide/unfixed-issues.md](guide/unfixed-issues.md): 22 अनसुलझे + 11 नए सत्यापित, हर एक में `path:line`, बचने का उपाय और सुधार कमिट, साथ में डिज़ाइन-बनाम-bug तालिका और स्पष्ट "पुनरुत्पादन नहीं हो सका" अनुभाग।
 - **30+ वास्तविक गलतियाँ** मूल कारण और समाधान के साथ (cordis की दोहरी प्रतियाँ, tsconfig का त्रिक, मल्टी-फ़्रेम zstd सत्र, Windows junction, पुराना npm `latest`, `file:` इंस्टॉल जो प्रति लोड करता है, लाइव patch लेखन…)।
 - **सामुदायिक गहन-पठन** — 114 सामुदायिक रेपो संग्रहीत (15 गहराई से पढ़े), और पूरी स्रोत सूची जहाँ हर तथ्य अपने मूल से जुड़ता है।
-- **CLI टूलचेन** — `dsh-plugin-dev new / check / verify`: DSH प्लगइन का ढाँचा, स्थिर जाँच (प्रदर्शन मेटाडेटा और मल्टी-patch manifest सहित) और पैक-सत्यापन; हर जाँच उस स्किल अनुभाग से जुड़ती है जिसे वह लागू करती है।
+- **CLI टूलचेन** — `dsh-plugin-dev new / check / verify / seams / compat`: DSH प्लगइन का ढाँचा, स्थिर जाँच (प्रदर्शन मेटाडेटा और मल्टी-patch manifest सहित), पैक-सत्यापन, संस्करण/कवरेज खोज और हटाए गए API की स्कैन; हर जाँच उस स्किल अनुभाग से जुड़ती है जिसे वह लागू करती है।
 - **परिवार टूलचेन रूटिंग और मिरर-स्कोप निर्णय** — [guide/family-toolchain.md](guide/family-toolchain.md) बताता है कि कौन-सा प्रश्न किस उपकरण का है, `dsh-plugin-doctor` की पूरी 33-जाँच तालिका इस रेपो की 16 जाँचों के साथ; [references/mirror-scope-decision.md](references/mirror-scope-decision.md) दर्ज करता है कि "80% आकार बचाने के लिए शून्य-संदर्भ सामग्री हटाना" पुनर्मापन में क्यों टिका नहीं।
 - **अपनाने के स्तर (ग़ैर-आधिकारिक)** — [guide/standards.md](guide/standards.md): DSH-ENTRY / DSH-FLOW / DSH-BOOST मॉडल, गहराई × प्रमाण तालिका, हर स्तर क्या **नहीं** दावा करता, और आगे बढ़ने का मार्ग। GB / GB-T / GB-Z तुलना केवल एक उपमा है; प्रमाणन ग्रेड A–D इनसे स्वतंत्र हैं।
 
@@ -126,7 +126,7 @@ dsh plugin --profile <name> add dsh-primer
 | सतह | प्रकार | टिप्पणी |
 |---|---|---|
 | `dsh-primer` | skill | `ctx.skills` से रजिस्टर; माँगने पर `SKILL.md` + `./guide/` + `./references/` लोड करता है |
-| `dsh-plugin-dev` | bin (CLI) | `new` / `check` / `verify` उप-कमांड; DSH प्लगइन पंक्ति नहीं है |
+| `dsh-plugin-dev` | bin (CLI) | `new` / `check` / `verify` / `seams` / `compat` उप-कमांड; DSH प्लगइन पंक्ति नहीं है |
 
 ## ज्ञान-आधार का नक्शा
 
@@ -135,8 +135,9 @@ dsh plugin --profile <name> add dsh-primer
 | `SKILL.md` | `dsh-primer` एजेंट स्किल: कठोर नियम + कार्य-प्रकार के अनुसार विकास पथ |
 | `package.json` · `cordis.patch.yml` · `index.js` · `locale/` · `icon.svg` | इंस्टॉल-योग्य DSH bundle: `dsh.bundle.patch` manifest, स्किल रजिस्टर करने वाला प्रवेश-बिंदु, और Plugin Manager द्वारा पढ़ा जाने वाला प्रदर्शन मेटाडेटा |
 | `guide/plugin-dev-guide.md` | पूर्ण विकास गाइड (10 अध्याय) |
-| `guide/version-matrix.md` | संस्करण-अनुकूलन मैट्रिक्स: पाँच "latest", जमे हुए उप-पैकेज टैग, असंगत-बदलाव seam, peer रेंज चयन, सत्र-प्रारूप वंशावली, `0.2.1-alpha.2` के 19 बदलाव तथा 0.2.2 लाइन के 46 बदलाव |
-| `guide/migration-0.2.md` | 0.2 पीढ़ी के असंगत बदलावों की माइग्रेशन गाइड (§0–§12 `0.2.1-alpha.1` तक, §13 में `0.2.1-alpha.2` के 19 seam, §14 में rc.3 में जारी 0.2.2 लाइन के 46 seam (`K1`–`K46`) और अगली पीढ़ी के 13 अलग से) |
+| `guide/version-matrix.md` | संस्करण-अनुकूलन मैट्रिक्स: "latest" मान, जमे हुए उप-पैकेज `latest` टैग, असंगत-बदलाव seam, peer रेंज चयन, सत्र-प्रारूप वंशावली, 0.2.2 तक के L/K कॉरिडोर और 0.3.0 का U/P कॉरिडोर |
+| `guide/migration-0.2.md` | 0.2 पीढ़ी के असंगत बदलावों की माइग्रेशन गाइड (§0–§12 `0.2.1-alpha.1` तक, §13 में `0.2.1-alpha.2` के 19 seam, §14 में rc.3 में जारी 0.2.2 लाइन के 46 seam (`K1`–`K46`)) |
+| `guide/migration-0.3.md` · `guide/cordis-in-dsh.md` · `guide/surface-atlas.md` | 0.3.0 लाइन का U/P माइग्रेशन, Cordis kernel तथ्य और एक्सटेंशन-सतह नक्शा |
 | `guide/unfixed-issues.md` | स्रोत-सत्यापित bug सूची + master पर सुधर चुकी सूची + डिज़ाइन-बनाम-bug तालिका |
 | `guide/quick-reference.md` | एक पृष्ठ की चीटशीट (5 भाषाएँ) |
 | `guide/links.md` | चयनित URL सूची: आधिकारिक विकास दस्तावेज़ (साइट ↔ स्थानीय प्रतियाँ) + सामुदायिक दस्तावेज़ लिंक + केवल-रेपो पृष्ठ |
@@ -145,14 +146,14 @@ dsh plugin --profile <name> add dsh-primer
 | `guide/family-toolchain.md` | परिवार टूलचेन रूटिंग: प्रश्न → स्वामी → उद्धरण-योग्य आर्टिफ़ैक्ट; `dsh-plugin-doctor` की पूरी 33-जाँच तालिका इस रेपो की 16 जाँचों के साथ |
 | `guide/standards.md` | अपनाने के स्तर (ग़ैर-आधिकारिक): DSH-ENTRY / DSH-FLOW / DSH-BOOST मॉडल और दो-अक्ष तालिका (EN + ZH) |
 | `references/official-docs/` | आधिकारिक रेपो दस्तावेज़ों की शब्दशः प्रति (EN + ZH); ताज़गी की मुहर `SNAPSHOT.md` में |
-| `references/official-plugin-dev-skill.md` | आधिकारिक in-repo प्लगइन-डेवलपमेंट स्किल का सार |
+| `references/official-plugin-dev-skill.md` | आधिकारिक in-repo skill के मूल पाठ की स्थिति और अंतर-नोट (मूल फ़ाइलें `references/official-docs/packages/preset/agent-preset/skills/**` में) |
 | `references/mirror-scope-decision.md` | मिरर-स्कोप निर्णय का रिकॉर्ड: "शून्य संदर्भ" के आधार पर इसे क्यों नहीं काटा गया (पुनः चलाने योग्य मापन स्क्रिप्ट सहित) |
 | `references/*.md` | शोध रिपोर्ट: रेपो दस्तावेज़, वेबसाइट, Cordis, पेपर, सामुदायिक इकोसिस्टम, 114-रेपो संग्रह (15 गहराई से पढ़े) |
 | `scripts/` | इडेम्पोटेंट डाउनलोड स्क्रिप्ट + अखंडता जाँच + विषय-स्नैपशॉट जनरेटर + इस README का चित्र जनरेटर |
 | `bin/` · `src/cli/` · `dist/` | `dsh-plugin-dev` CLI: स्कैफ़ोल्डर, चेकर, सत्यापनकर्ता (TypeScript, tsdown-बंडल) |
 | `templates/` | TS + JS स्कैफ़ोल्ड खाँचे: अनुबंध टेम्पलेट, Config, tests, `cordis.patch.yml`, locale मेटाडेटा, आइकन, पाँच-भाषा README |
 | `downloads/` | कच्चे स्नैपशॉट — `scripts/` से बने, रेपो में नहीं |
-| `data/` | `facts.json` (स्वयं के बारे में कहे गए आँकड़ों का एकमात्र घर), `seams/index.json` (क्वेरी-योग्य seam सूची), `standards.json` |
+| `data/` | `facts.json` (स्वयं के बारे में कहे गए आँकड़ों का एकमात्र घर), `seams/index.json` (क्वेरी-योग्य seam सूची), `upgrade-guides.json` (सभी 283 आधिकारिक गाइड प्रविष्टियाँ), `standards.json` |
 
 ## CLI टूलचेन
 
@@ -162,7 +163,8 @@ bundle में शून्य रनटाइम-निर्भरता व
 dsh-plugin-dev new <name> [--lang ts|js] [--dir <path>] [--force] [--git]
 dsh-plugin-dev check [--cwd <dir>] [--json] [--strict]
 dsh-plugin-dev verify [--cwd <dir>] [--dsh <bin>] [--pnpm <bin>]
-dsh-plugin-dev seams <query> | --since <version>   # क्या यह API मेरे लक्ष्य होस्ट में है?
+dsh-plugin-dev seams <query> | --since <version> | --coverage   # versioned seam lookup / coverage
+dsh-plugin-dev compat [--cwd <dir>] [--target <version>] [--json] [--strict]
 ```
 
 | उप-कमांड | क्या करता है |
@@ -170,6 +172,8 @@ dsh-plugin-dev seams <query> | --since <version>   # क्या यह API म
 | `new <name>` | TS या JS प्लगइन रेपो का ढाँचा बनाता है: `src/index.ts` अनुबंध टेम्पलेट, Schemastery Config, tests, tsdown/vitest, टिप्पणी सहित `cordis.patch.yml`, पाँच-भाषा README। इडेम्पोटेंट; `--force` के बिना ग़ैर-ख़ाली लक्ष्य अस्वीकार करता है। |
 | `check` | स्थिर जाँच: `cordis.patch.yml` की वैधता, `package.json` मेटाडेटा (`dsh.bundle.patch` संकेत, peer निर्भरता, engines, फ़ाइल सूची), पाँच README की संगति, इंजीनियरिंग रेड-लाइन पैटर्न। CI-उपभोग्य JSON देता है। |
 | `verify` | `pnpm pack` के बाद bundle को स्वच्छ mkdtemp `DSH_HOME` प्रोफ़ाइल में इंस्टॉल/आरंभ/अनइंस्टॉल स्मोक करता है (`verify:self-contained` के अनुरूप)। विफलता पर लॉग की पूँछ और सुझाव देता है। |
+| `seams` | seam सूची से पूछता है: किसी API को खोजें, `--since` से लक्ष्य संस्करण के बाद के संरचित बदलाव, या `--coverage` से बिना index वाली आधिकारिक गाइड; कवरेज से आगे exit 3। |
+| `compat` | लक्ष्य होस्ट द्वारा हटाए गए API के token के लिए plugin स्कैन करता है; न खोजे जा सकने वाले, runtime-only और बिना-इंडेक्स अंतर अलग दिखाता है। सलाहकारी; केवल `--strict` मिलने पर विफल होता है। |
 
 ### upstream रोडमैप
 
@@ -260,7 +264,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 <details>
 <summary>क्या ज्ञान-आधार चुपचाप पुराने दस्तावेज़ परोसेगा?</summary>
 
-नहीं। मिरर अपना स्रोत कमिट, स्रोत टैग, सिंक समय और पृष्ठ-संख्या `references/official-docs/SNAPSHOT.md` में पिन करता है; `.github/workflows/docs-drift.yml` हर हफ़्ते upstream `master` के tip की उस कमिट से तुलना करता है और बदलाव होने पर बदली फ़ाइलों के नाम के साथ issue खोलता है। रीफ़्रेश मानवीय कार्य ही रहता है (`scripts/sync-official-docs.ps1`)। `data/facts.json` उन आँकड़ों का एकमात्र घर है जो यह परियोजना स्वयं के बारे में कहती है, और `check:facts` उससे मेल न खाने वाली बातों को अस्वीकार करता है।
+नहीं। मिरर अपना स्रोत कमिट, स्रोत टैग, सिंक समय और पृष्ठ-संख्या `references/official-docs/SNAPSHOT.md` में पिन करता है; `.github/workflows/docs-drift.yml` हर हफ़्ते upstream के नवीनतम release tag की पिन किए गए tag/commit से तुलना करता है और बदलाव होने पर बदली फ़ाइलों के नाम के साथ issue खोलता है। रीफ़्रेश मानवीय कार्य ही रहता है (`scripts/sync-official-docs.ps1 -Ref <tag>`)। `data/facts.json` उन आँकड़ों का एकमात्र घर है जो यह परियोजना स्वयं के बारे में कहती है, और `check:facts` उससे मेल न खाने वाली बातों को अस्वीकार करता है।
 
 </details>
 
@@ -281,7 +285,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 <details>
 <summary>पाँच README और ज्ञान-आधार के आँकड़े कैसे तालमेल में रहते हैं?</summary>
 
-CI में चार द्वार चलते हैं: `check:readmes` पाँच भाषाओं की अनुभाग-संरचना और कॉन्फ़िग कुंजियाँ तुलना करता है, `check:parity` प्रति-अनुभाग ब्लॉक-संख्या तुलना करता है, `check:facts` स्वयं कहे गए आँकड़ों को `data/facts.json` से सत्यापित करता है, और `check:ps1-bom` PowerShell स्क्रिप्ट का UTF-8 BOM बनाए रखता है। `scripts/verify-kit.ps1` महत्वपूर्ण पथ और सापेक्ष लिंक स्कैन जोड़ता है।
+CI में पाँच द्वार चलते हैं: `check:readmes` पाँच भाषाओं की अनुभाग-संरचना और कॉन्फ़िग कुंजियाँ तुलना करता है, `check:parity` प्रति-अनुभाग ब्लॉक-संख्या तुलना करता है, `check:facts` स्वयं कहे गए आँकड़ों को `data/facts.json` से सत्यापित करता है, `check:guides` अपग्रेड-गाइड manifest को मिरर के साथ तालमेल में रखता है, और `check:ps1-bom` PowerShell स्क्रिप्ट का UTF-8 BOM बनाए रखता है। `scripts/verify-kit.ps1` महत्वपूर्ण पथ और सापेक्ष लिंक स्कैन जोड़ता है।
 
 </details>
 
@@ -317,8 +321,8 @@ CI में चार द्वार चलते हैं: `check:readmes` �
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`। वर्तमान होस्ट लाइन: npm `latest` = `0.2.2-rc.5`, `next` = `0.3.0-rc.1`, `alpha` = `0.3.0-alpha.1`, नवीनतम टैग = `dsh-v0.3.0-rc.1`; **कोई स्थिर लाइन नहीं** — सभी 52 npm संस्करण और सभी 47 GitHub Release prerelease हैं। आधिकारिक-दस्तावेज़ मिरर जारी टैग `dsh-v0.3.0-rc.1` पर पिन है (`bb6cdc38…`, 2026-12-13 को सिंक, 1039 md पृष्ठ / 517 EN-ZH जोड़े)। |
-| Node | `>=24.9.0` |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`। वर्तमान होस्ट लाइन: npm `latest` = `0.3.0-rc.3`, `next` = `0.3.0-rc.3`, `alpha` = `0.3.0-alpha.1`, नवीनतम टैग = `dsh-v0.3.0-rc.3`; **कोई स्थिर लाइन नहीं** — सभी 54 npm संस्करण और सभी 49 GitHub Release prerelease हैं। आधिकारिक-दस्तावेज़ मिरर जारी टैग `dsh-v0.3.0-rc.3` पर पिन है (`181d6850…`, 2026-12-16 को सिंक, 1047 md पृष्ठ / 521 EN-ZH जोड़े)। |
+| Node | `^24.22.3 || >=26.13.1` |
 | प्लेटफ़ॉर्म | जहाँ DSH चले (शुद्ध ESM bundle; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं) |
 | मॉडल | कोई भी (मॉडल के साथ कोई अंतःक्रिया नहीं: होस्ट स्किल-भाग को संदर्भ में डालता है) |
 
@@ -367,8 +371,11 @@ pnpm run build
 pnpm run verify:artifacts        # स्व-जाँच + स्कैफ़ोल्ड स्मोक (बिना नेटवर्क)
 pnpm run verify:self-contained   # पैक + स्वच्छ प्रोफ़ाइल इंस्टॉल/आरंभ/अनइंस्टॉल स्मोक
 pnpm run check:readmes           # पाँच README एक ही अनुभाग-संरचना और कॉन्फ़िग कुंजियाँ साझा करते हैं
+pnpm run check:guides            # अपग्रेड-गाइड manifest मिरर के साथ मेल खाता है
 pnpm run check:parity            # पाँच README में प्रति-अनुभाग समान ब्लॉक-संख्या
 pnpm run check:facts             # स्वयं कहे गए आँकड़े data/facts.json से मेल खाते हैं
+pnpm run build:llms             # 25 स्रोतों से llms-full.txt फिर बनाएँ
+pnpm run check:llms             # सत्यापित करें कि llms-full.txt पुनः उत्पन्न हो सकता है
 pnpm run check:ps1-bom           # PowerShell स्क्रिप्ट अपना UTF-8 BOM बनाए रखें
 pnpm pack
 pwsh -File scripts/verify-kit.ps1   # महत्वपूर्ण पथ + लिंक स्कैन (+ -Checkout <checkout> के साथ दस्तावेज़ ड्रिफ़्ट)
@@ -383,7 +390,7 @@ README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readm
 यह परियोजना [PerryLink](https://github.com/PerryLink) के DeepSeek Harness प्लगइन परिवार का हिस्सा है (सभी Apache-2.0)। अगर यह प्लगइन आपके काम आए, तो **एक star दें** — इससे कोई सुविधा खुलती नहीं, पर अगला व्यक्ति इसे जल्दी ढूँढ लेता है।
 
 - [@PerryLink](https://github.com/PerryLink) — निर्माता और अनुरक्षक: ज्ञान-आधार की सामग्री, इंस्टॉल-योग्य bundle रूपांतरण, इकोसिस्टम सबमिशन और सामुदायिक इंजीनियरिंग।
-- [@Yisa-yi](https://github.com/Yisa-yi) — **प्रोडक्ट मैनेजर**। पूरे डिज़ाइन-चाप में भागीदार: इसे "इंस्टॉल-योग्य bundle + माँगने पर रजिस्टर होने वाली एजेंट स्किल" के रूप में देने का निर्णय, 10-अध्याय गाइड की सूचना-संरचना, "हर तथ्य अपने मूल से जुड़े" का नियम, और संज्ञानात्मक परत (`SKILL.md` + `guide/`) तथा यांत्रिक परत (`dsh-plugin-dev new / check / verify`) का अलगाव। `guide/unfixed-issues.md` का प्रमाण-मानक और `guide/when-to-retire-a-plugin.md` के फ़्रीज़/सेवानिवृत्ति मानदंड भी इन्होंने तय किए।
+- [@Yisa-yi](https://github.com/Yisa-yi) — **प्रोडक्ट मैनेजर**। पूरे डिज़ाइन-चाप में भागीदार: इसे "इंस्टॉल-योग्य bundle + माँगने पर रजिस्टर होने वाली एजेंट स्किल" के रूप में देने का निर्णय, 10-अध्याय गाइड की सूचना-संरचना, "हर तथ्य अपने मूल से जुड़े" का नियम, और संज्ञानात्मक परत (`SKILL.md` + `guide/`) तथा यांत्रिक परत (`dsh-plugin-dev new / check / verify / seams / compat`) का अलगाव। `guide/unfixed-issues.md` का प्रमाण-मानक और `guide/when-to-retire-a-plugin.md` के फ़्रीज़/सेवानिवृत्ति मानदंड भी इन्होंने तय किए।
 - दैनिक अनुरक्षण में DeepSeek Harness एजेंट सहायता करते हैं (उनका GitHub खाता नहीं है; पारदर्शिता के लिए यहाँ सूचीबद्ध, योगदानकर्ता के रूप में नहीं)।
 
 <details>
@@ -499,7 +506,7 @@ README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readm
 
 <p align="center"><sub>Apache-2.0 · सामुदायिक प्लगइन, DeepSeek से असंबद्ध।</sub></p>
 
-## टूलचेन और अपस्ट्रीम (तथ्य, 2026-11)
+## टूलचेन और अपस्ट्रीम (तथ्य, 2026-12)
 
-- यह रेपो पुराना डेवलपमेंट skill / CLI है; वर्तमान जाँचें `dsh-standards` में, गाइड `dsh-plugin-guide` में और स्कैफ़ोल्डर `dsh-plugin-start` में हैं।
+- यह रेपो संस्करण/seam लेजर, क्रॉस-वर्ज़न माइग्रेशन और पिन किए गए आधिकारिक-दस्तावेज़ मिरर (`seams` / `compat`) पर केंद्रित है; रोज़मर्रा की plugin जाँचें, गाइड और स्कैफ़ोल्डर क्रमशः `dsh-standards`, `dsh-plugin-guide` और `dsh-plugin-start` में हैं।
 - अपस्ट्रीम: `dsh-plugin-hub` main में संस्करण-जागरूक npm मेटाडेटा जाँच शामिल हो गई है ([`4f3a560`](https://github.com/dshplugin/dsh-plugin-hub/commit/4f3a560), 2026-11-09); दायरा केवल इंस्टॉल-समय npm मेटाडेटा है; यह ENTRY नहीं चलाता और कोई अनुमोदन नहीं है।

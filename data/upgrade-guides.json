@@ -1,0 +1,2020 @@
+{
+  "schema": "dsh-plugin-guide/upgrade-guides/v1",
+  "generatedFrom": {
+    "mirrorRef": "dsh-v0.3.0-rc.3",
+    "mirrorCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+    "source": "docs/upgrade-guide/**/guide.md"
+  },
+  "counts": {
+    "total": 283,
+    "byVersion": {
+      "0.1.7-rc.2": 2,
+      "0.2.0-rc.2": 6,
+      "0.2.1-alpha.1": 22,
+      "0.2.1-alpha.2": 12,
+      "0.2.1-alpha.3": 1,
+      "0.2.1-alpha.4": 3,
+      "0.2.1-rc.1": 2,
+      "0.2.1-rc.2": 33,
+      "0.2.1-rc.3": 13,
+      "0.2.1-rc.4": 3,
+      "0.2.2-alpha.2": 22,
+      "0.2.2-alpha.3": 5,
+      "0.2.2-rc.1": 24,
+      "0.2.2-rc.2": 13,
+      "0.2.2-rc.3": 22,
+      "0.2.2-rc.4": 3,
+      "0.2.2-rc.5": 14,
+      "0.2.3-alpha.1": 1,
+      "0.2.3-alpha.2": 30,
+      "0.2.3-alpha.3": 24,
+      "0.2.3-alpha.4": 22,
+      "0.3.0-alpha.1": 1,
+      "0.3.0-rc.1": 1,
+      "0.3.0-rc.2": 4
+    }
+  },
+  "entries": [
+    {
+      "doc": "docs/upgrade-guide/v0.1.7-rc.2/schedule-optional-bundle/guide.md",
+      "version": "0.1.7-rc.2",
+      "item": "schedule-optional-bundle",
+      "title": "Schedule moves into the Automation tasks optional bundle",
+      "description": "The Web composition no longer carries the Schedule rows; the Automation tasks optional bundle inserts them."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.1.7-rc.2/transcript-view-legacy-normal/guide.md",
+      "version": "0.1.7-rc.2",
+      "item": "transcript-view-legacy-normal",
+      "title": "Legacy `normal` work details display as Detailed",
+      "description": "The legacy ui-chat.transcriptView value normal, and an unset value in non-Desktop Web, now display Detailed instead of Standard."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/account-sign-in-errors/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "account-sign-in-errors",
+      "title": "Account sign-in error codes",
+      "description": "Account sign-in transport failures now report no-response instead of network."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/bundled-python-tests/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "bundled-python-tests",
+      "title": "NumPy and pandas upstream tests require a separate environment",
+      "description": "Bundled NumPy and pandas omit their upstream test suites."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/primary-runtime-python-aliases/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "primary-runtime-python-aliases",
+      "title": "Custom Python runtime aliases must target a sibling interpreter",
+      "description": "Custom primary-runtime payloads require relocatable Python interpreter aliases."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/remove-runtime-invariants/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "remove-runtime-invariants",
+      "title": "Runtime invariant plugins are removed",
+      "description": "The runtime invariant registry package and every package's `./invariant` subpath export are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/schedule-bundle-retired/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "schedule-bundle-retired",
+      "title": "Automation tasks bundle removed",
+      "description": "The Automation tasks optional bundle is removed; the Web composition mounts Schedule itself."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.0-rc.2/subpath-plugin-display-manifest/guide.md",
+      "version": "0.2.0-rc.2",
+      "item": "subpath-plugin-display-manifest",
+      "title": "Subpath plugins read `<subpath>/icon` instead of `<subpath>/package.json`",
+      "description": "Subpath plugins no longer read display text or icons from an exported <subpath>/package.json; they use locale meta and <subpath>/icon."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/deepseek-model-discovery/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "deepseek-model-discovery",
+      "title": "DeepSeek API-key model visibility",
+      "description": "DeepSeek API-key model discovery requires a configured credential."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/desktop-test-auth-popup/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "desktop-test-auth-popup",
+      "title": "Enable test update-policy authentication dialogs locally",
+      "description": "Desktop test builds require local opt-in before showing any Feishu update-policy authentication dialogs."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/experimental-package-composition/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "experimental-package-composition",
+      "title": "Explicit installation and composition for optional capabilities",
+      "description": "Explicit installation, peer dependencies, and configuration for optional hooks, webhooks, tools, and skills."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/instruction-home-override/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "instruction-home-override",
+      "title": "Instruction loading resolves one harness home",
+      "description": "The `agent-instructions` row no longer accepts `dshHome`; instruction loading always resolves the harness home from `$DSH_HOME` or `~/.dsh`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/job-id-identity/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "job-id-identity",
+      "title": "Background job ids identify one execution",
+      "description": "JobId now identifies one background execution across registry lifetimes."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/jsonl-persistence-plugin/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "jsonl-persistence-plugin",
+      "title": "Mount JSONL persistence through its plugin",
+      "description": "JSONL persistence uses a namespace plugin import; direct service-class construction and class type annotations must use the persistence service instead."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/mock-messages-events/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "mock-messages-events",
+      "title": "Read named events from the Messages mock server",
+      "description": "Messages mock streams publish named SSE events for native SDK consumers."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/native-subagent-bundle-tools/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "native-subagent-bundle-tools",
+      "title": "Native subagent bundles include global tools",
+      "description": "Claude Code and Codex bundles add global delegation tools while retaining their package and row identities."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/new-session-generations/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "new-session-generations",
+      "title": "Start a fresh Agent with New Session",
+      "description": "New Session creates a fresh Agent instead of reusing an existing empty Session."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/plugin-option-placement/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "plugin-option-placement",
+      "title": "`dsh plugin` option placement",
+      "description": "dsh plugin reads --profile only before the forwarded pnpm arguments and prints its own help."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/python-optional-resources/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "python-optional-resources",
+      "title": "Download optional Python runtime resources explicitly",
+      "description": "Python runtime wheels require explicit downloads for Office conversion and bundled authoring environments."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/python-ptc-sandbox/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "python-ptc-sandbox",
+      "title": "Python PTC applies the shared file sandbox",
+      "description": "Python PTC compositions require sandbox services, and direct Python file operations follow the resolved file policy."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/session-title-adapters/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "session-title-adapters",
+      "title": "Prepare custom title routes",
+      "description": "Custom title routes require registered adapters and reasoning efforts in increasing order."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/session-title-provider-strategy/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "session-title-provider-strategy",
+      "title": "Migrate session-title providers",
+      "description": "Session-title providers register directly, own their strategy settings, and share only prepared execution."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/ssh-helper-launch/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "ssh-helper-launch",
+      "title": "SSH helper and PTC launch configuration",
+      "description": "SSH and Node PTC configurations use explicit launch modes, and SSH clients require a matching protocol-2 helper."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/subagent-activations/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "subagent-activations",
+      "title": "Migrate delegation to managed subagent activations",
+      "description": "Managed subagent activations replace foreground and Job-backed delegation, its configuration keys, and the published in-process driver."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/subagent-preset-composition/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "subagent-preset-composition",
+      "title": "Configure subagent composition through presets",
+      "description": "Subagent persona and toolFilter configuration is replaced by Agent Preset composition."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/team-direct-inbox/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "team-direct-inbox",
+      "title": "Agent Teams messages use target inboxes",
+      "description": "Agent Teams removes its pending-message limit and stops delivering historical queued mail."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/terminal-command-labels/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "terminal-command-labels",
+      "title": "Terminal command labels",
+      "description": "Custom TerminalBlock consumers must provide localized accessible names for overflowing command lines."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/tool-presentation-mode/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "tool-presentation-mode",
+      "title": "Select native or PTC tool presentation",
+      "description": "Tool presentation accepts native or ptc; the mixed both mode is rejected."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/web-listener-trust-config/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "web-listener-trust-config",
+      "title": "Web listener and trust configuration moves to `webStartup`",
+      "description": "The Web profile replaces the `webRuntime` service and the `web-runtime` row's `trustedHosts` config with `webStartup`, and rejects a wildcard listener host."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.1/working-directory/guide.md",
+      "version": "0.2.1-alpha.1",
+      "item": "working-directory",
+      "title": "Migrate working-directory configuration and tool presentation",
+      "description": "Session working directories replace built-in cwd configuration, and tool presentation metadata also runs for nested PTC calls."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/cordis-timer-wrappers/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "cordis-timer-wrappers",
+      "title": "Timer wrapper return types and disposal",
+      "description": "Timer wrappers return void in TypeScript and ignore calls after disposal."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/deepseek-account-identity-watch/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "deepseek-account-identity-watch",
+      "title": "Explicitly subscribe to account identity changes",
+      "description": "DeepSeekAccount.watch no longer includes Platform identity changes unless explicitly requested."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/deepseek-account-model-catalog/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "deepseek-account-model-catalog",
+      "title": "DeepSeek account models come from the account listing",
+      "description": "The DeepSeek account route no longer accepts a models catalog; the account listing supplies its models and modelOverrides adjusts them."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/desktop-font-size-shortcuts/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "desktop-font-size-shortcuts",
+      "title": "Desktop font-size shortcuts reserve custom key combinations",
+      "description": "Desktop font-size shortcuts reserve key combinations previously available to custom shortcuts."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/from-default-profile-replaces-target/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "from-default-profile-replaces-target",
+      "title": "`--from-default-profile` replaces an existing profile",
+      "description": "`--from-default-profile` now replaces an existing custom profile instead of refusing it."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/operator-connect/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "operator-connect",
+      "title": "Select interaction participation for non-page clients",
+      "description": "Non-page Clients default to no forwarded interactions and use raw streams without browser recovery."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/pi-ai-azure-provider/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "pi-ai-azure-provider",
+      "title": "Azure provider route rename",
+      "description": "The pi-ai Azure provider route is renamed from azure-openai-responses to azure."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/pi-ai-model-discovery/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "pi-ai-model-discovery",
+      "title": "pi-ai model visibility without a credential",
+      "description": "pi-ai routes that name a credential hide their models until the credential is configured."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/plugin-install-over-installed/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "plugin-install-over-installed",
+      "title": "Installing over an installed plugin package is refused with HMR",
+      "description": "With HMR, installing a package that is already installed fails with already-installed; an upgrade removes the package first."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/plugin-manager-view-fields/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "plugin-manager-view-fields",
+      "title": "`viewProfilePackage` takes the fields it prints",
+      "description": "viewProfilePackage from @deepseek-ai/dsh-plugin-manager/operations requires the manifest fields it prints."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/sdk-minimal-image-compaction/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "sdk-minimal-image-compaction",
+      "title": "SDK-minimal image reading and automatic compaction",
+      "description": "The sdk-minimal default tool roster adds read_image and automatically summarizes older context."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.2/stored-credentials-precedence/guide.md",
+      "version": "0.2.1-alpha.2",
+      "item": "stored-credentials-precedence",
+      "title": "A stored key takes precedence over an exported variable",
+      "description": "Stored credentials now precede environment fallbacks when the store is mounted; the shipped headless profile omits stored authentication."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.3/plugin-engines-dsh/guide.md",
+      "version": "0.2.1-alpha.3",
+      "item": "plugin-engines-dsh",
+      "title": "Plugin compatibility reads `engines.dsh` first",
+      "description": "Plugin compatibility checks read engines.dsh before DSH peerDependencies, and refusals report requirements instead of peers."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.4/account-notification-fields/guide.md",
+      "version": "0.2.1-alpha.4",
+      "item": "account-notification-fields",
+      "title": "Update account notification consumers",
+      "description": "AccountBonusNotification exposes unvalidated optional metadata and permits notices without an expiry."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.4/model-switch-compaction/guide.md",
+      "version": "0.2.1-alpha.4",
+      "item": "model-switch-compaction",
+      "title": "Model switches check destination context pressure",
+      "description": "Automatic model switches require a valid destination pressure budget and successful compaction."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-alpha.4/session-model-selection/guide.md",
+      "version": "0.2.1-alpha.4",
+      "item": "session-model-selection",
+      "title": "Session model selection applies at the next step",
+      "description": "Session model choices are fixed at step preparation, and projection types move to their owning package."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.1/agent-instructions-chain-budgets/guide.md",
+      "version": "0.2.1-rc.1",
+      "item": "agent-instructions-chain-budgets",
+      "title": "Size `maxBytes` of `@deepseek-ai/dsh-agent-instructions` per instruction chain",
+      "description": "The maxBytes budget of @deepseek-ai/dsh-agent-instructions caps each instruction chain separately, so a baseline holding both chains can reach twice the configured size."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.1/subagent-control-tools/guide.md",
+      "version": "0.2.1-rc.1",
+      "item": "subagent-control-tools",
+      "title": "Update subagent model selection and control tools",
+      "description": "Custom subagent compositions must update model-selection settings and register discovery through main entries."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/agent-runtime-owner/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "agent-runtime-owner",
+      "title": "Agent runtime ownership uses `ownerAgent`",
+      "description": "Agent creation and resume options rename parentAgent to ownerAgent for runtime ownership."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/agent-team-subagents/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "agent-team-subagents",
+      "title": "Agent Teams uses subagents and Session ids",
+      "description": "Agent Teams uses the standard subagent tools and Session ids; Team-specific creation, messaging, listing, interruption, and their configuration keys are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/approval-projection-dependency/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "approval-projection-dependency",
+      "title": "Approval requires the Projection registry",
+      "description": "Custom ApprovalService compositions must provide sessionProjections and await service activation."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/auto-review-shutdown/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "auto-review-shutdown",
+      "title": "Reopen Auto review Sessions after shutdown",
+      "description": "Auto review Sessions retain their permission preset when the application closes and require the integration when reopened."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/auto-review-user-sources/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "auto-review-user-sources",
+      "title": "Auto review recognizes user-sourced instructions",
+      "description": "Auto review recognizes user-sourced task instructions across input transports and existing history."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/built-in-japanese/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "built-in-japanese",
+      "title": "Built-in languages replace duplicate language packs",
+      "description": "Built-in language registrations conflict with third-party language packs using the same ids."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/conditional-tools/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "conditional-tools",
+      "title": "Declare conditional tools through step admission",
+      "description": "Tool declarations come only from step-admitted registrations: `system-prompt/assemble` no longer carries tools, conditional tools need a resolved step set, and `exit_plan_mode` is declared only after a Session first enters plan mode."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/context-menu-services/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "context-menu-services",
+      "title": "Context menu services in custom Client compositions",
+      "description": "Custom Client compositions must provide the context-menu and file-action services required by GUI plugins."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/cua-consent-storage/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "cua-consent-storage",
+      "title": "Computer Use consent storage",
+      "description": "Computer Use application consent moves from profile configuration to durable profile-scoped storage."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/cua-preset-scope/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "cua-preset-scope",
+      "title": "CUA defaults to PTC session scopes",
+      "description": "Standalone native CUA compositions must explicitly select global tool registration."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/cua-relative-coordinates/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "cua-relative-coordinates",
+      "title": "CUA relative coordinates use 0–999",
+      "description": "CUA relative coordinates accept integers from 0 to 999 and reject the former endpoint 1000."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/file-drag-callbacks/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "file-drag-callbacks",
+      "title": "Supply file preparation callbacks to image views",
+      "description": "Custom image factories and Markdown image delegates must supply file preparation callbacks."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/headless-policy-composition/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "headless-policy-composition",
+      "title": "Configure policy when replacing headless startup",
+      "description": "Headless compositions that disable the command-line provider must supply their sandbox policy configuration directly."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/model-badge-package-removal/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "model-badge-package-removal",
+      "title": "The `ui-deepseek-model-label-1017` package is removed",
+      "description": "The fixed 1017 model badge package is removed; model badges come from the DeepSeek model listing."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/new-session-blank-reuse/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "new-session-blank-reuse",
+      "title": "New Session returns to its blank Session",
+      "description": "New Session reuses a blank Session in the Workspace again instead of creating a fresh Agent on every call."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/node-24/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "node-24",
+      "title": "Node.js 24 is required",
+      "description": "DSH requires Node.js 24.9 or newer and no longer supports Node.js 22."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/official-bundle-lists/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "official-bundle-lists",
+      "title": "Import bundle lists from `@deepseek-ai/dsh-official-bundles`",
+      "description": "The bundle lists and profile templates move from @deepseek-ai/dsh-app-boot to @deepseek-ai/dsh-official-bundles."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/persistent-terminal-controls/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "persistent-terminal-controls",
+      "title": "Manage persistent terminals through profile configuration",
+      "description": "Persistent-terminal bundle controls leave the Plugins page; profile configuration still enables and disables the bundle."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/pi-ai-default-capacities/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "pi-ai-default-capacities",
+      "title": "pi-ai default model capacities",
+      "description": "Undescribed pi-ai models inherit larger context and output capacities unless the provider configures explicit defaults."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/pi-ai-model-catalog/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "pi-ai-model-catalog",
+      "title": "pi-ai 1.3.0 model catalog changes",
+      "description": "The pi-ai 1.3.0 catalog removes model IDs and lowers some model capacities."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/pi-ai-protocol-replay/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "pi-ai-protocol-replay",
+      "title": "pi-ai 1.3.0 protocol and replay changes",
+      "description": "pi-ai 1.3.0 changes provider protocols, reasoning choices, history replay, and invalid tool-argument handling."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/ptc-script-format/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "ptc-script-format",
+      "title": "Handle Script programs and explicit state retention",
+      "description": "PTC programFormat includes Script syntax, and consumers read retainsState for cross-call memory."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/sdk-desktop-context/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "sdk-desktop-context",
+      "title": "SDK desktop tools and context",
+      "description": "The existing SDK profile includes native desktop tools and model context."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/sdk-minimal-checkpoints/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "sdk-minimal-checkpoints",
+      "title": "SDK-minimal requires durable checkpoints",
+      "description": "The sdk-minimal profile now stops model and tool dispatch when session persistence cannot complete a checkpoint."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/session-projection-handles/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "session-projection-handles",
+      "title": "Session projection registration handles",
+      "description": "Session projection registration resolves asynchronously to a retained reader; the callable result and registry-level state reads are deprecated."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/session-store-writes/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "session-store-writes",
+      "title": "Store-owned Session writes follow publication",
+      "description": "Store-owned Sessions reject writes before creation announcement completes and after removal."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/session-team-mode/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "session-team-mode",
+      "title": "Select Agent Teams per Session",
+      "description": "Agent Teams defaults off for new Sessions and uses a saved per-Session selection."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/subagent-activation-options/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "subagent-activation-options",
+      "title": "Subagent activation options",
+      "description": "SubagentActivationSpec accepts task options directly instead of a nested request object."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/subagent-service-methods/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "subagent-service-methods",
+      "title": "Subagent service method removal",
+      "description": "The subagent service removes drainChildren, listChildren, and list."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/subagent-user-controls/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "subagent-user-controls",
+      "title": "Subagent user controls address the target Session",
+      "description": "Subagent user controls address only the target Session, rename the interrupt endpoint, and require target Session permissions instead of global permissions."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/tool-executor-plugins/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "tool-executor-plugins",
+      "title": "Mount a tool executor",
+      "description": "Tool execution modes move from dsh-tools configuration into explicit executor plugins."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/web-fetch-private-destinations/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "web-fetch-private-destinations",
+      "title": "`web_fetch` reaches private destinations",
+      "description": "The HTTP fetch provider no longer rejects non-public destinations, and HttpFetchProvider no longer accepts an address resolver."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.2/webserver-index-peer/guide.md",
+      "version": "0.2.1-rc.2",
+      "item": "webserver-index-peer",
+      "title": "WebServer index rendering takes a Peer",
+      "description": "WebServer index rendering takes the Peer the page speaks for, and the `webserver/index-inject` event passes that Peer to listeners."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/attachment-read-access/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "attachment-read-access",
+      "title": "Image read requests carry the complete attachment reference",
+      "description": "Image read requests require a complete attachment reference and no longer check Session membership."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/computer-use-helper-permissions/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "computer-use-helper-permissions",
+      "title": "Authorize the Computer Use helper",
+      "description": "Computer Use needs permission for its own helper application instead of the terminal that launches DSH."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/cua-bundle-id-consent/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "cua-bundle-id-consent",
+      "title": "macOS Computer Use application identity",
+      "description": "macOS Computer Use grants use bundle identifiers and require renewed consent for old application identities."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/generated-worktree-names/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "generated-worktree-names",
+      "title": "Update consumers of generated worktree names",
+      "description": "Generated worktree names replace the worktree- prefix and full UUID suffix with dsh- and Session-derived names."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/inbox-only-agent-wait/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "inbox-only-agent-wait",
+      "title": "Agent waits require inbox input",
+      "description": "Task-board changes no longer end wait_agent calls; send a message to request further work."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/independent-session-forks/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "independent-session-forks",
+      "title": "Ordinary forks are independent Sessions",
+      "description": "Ordinary Session forks stop recording their source relationship and stop appearing as subagents."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/ptc-caller-cancellation/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "ptc-caller-cancellation",
+      "title": "PTC caller cancellation uses the standard tool error code",
+      "description": "Caller-cancelled run_code results use ABORTED instead of CODE_RUN_FAILED."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/session-follow-activation/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "session-follow-activation",
+      "title": "Request activation when following a Session",
+      "description": "Session follow callers must explicitly request background Agent activation."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/subagent-runtime-ownership/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "subagent-runtime-ownership",
+      "title": "Subagent runtime ownership",
+      "description": "Agent factory ownership parameters and registry tree queries are removed; subagent Activations own runtime tree membership."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/team-mode-menu/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "team-mode-menu",
+      "title": "Select Team mode from the conversation menu",
+      "description": "The Team mode slash command is removed; use the root conversation menu."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/team-projection/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "team-projection",
+      "title": "Team projection retains tasks and mode",
+      "description": "Team projection stops restoring historical teammates and mailbox state while retaining tasks and saved mode."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/web-file-downloads/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "web-file-downloads",
+      "title": "File downloads on Web",
+      "description": "Custom file-action menus must offer save-as only on Desktop and browser downloads on Web."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.3/web-search-defaults/guide.md",
+      "version": "0.2.1-rc.3",
+      "item": "web-search-defaults",
+      "title": "Web search defaults",
+      "description": "One web_search call accepts 10 queries and returns 10 sources by default, and the DeepSeek Search API provider paces its requests."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.4/model-listing-refresh/guide.md",
+      "version": "0.2.1-rc.4",
+      "item": "model-listing-refresh",
+      "title": "Model listings refresh automatically",
+      "description": "DeepSeek model listings refresh automatically after first use, and custom listing-cache owners must supply live settings and change notifications."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.4/reasoning-body-props/guide.md",
+      "version": "0.2.1-rc.4",
+      "item": "reasoning-body-props",
+      "title": "Reasoning Body Slot text fields",
+      "description": "Reasoning Body Slot text carries display-ready content, with original output in rawText."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.1-rc.4/sandbox-unsupported-policy-error/guide.md",
+      "version": "0.2.1-rc.4",
+      "item": "sandbox-unsupported-policy-error",
+      "title": "Remove SandboxUnsupportedPolicyError imports",
+      "description": "The sandbox package removes SandboxUnsupportedPolicyError; Windows processes ignore additional writable roots."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/context-menu-target/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "context-menu-target",
+      "title": "Context menu types and icons",
+      "description": "Client plugins must use the prefixed context menu types and hooks and register keyed icon components."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/cordis-loader-entry-trees/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "cordis-loader-entry-trees",
+      "title": "Loader entry tree reports and Include persistence",
+      "description": "Loader entry trees report mutations through commit(change), and Include persists them through a journal."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/css-anchored-menus/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "css-anchored-menus",
+      "title": "CSS-anchored menus",
+      "description": "Client UI consumers must replace JavaScript panel positioning and Menu rectangle callbacks with CSS anchors."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/cua-source-dev-helper/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "cua-source-dev-helper",
+      "title": "Source-built Computer Use helper identity",
+      "description": "Source-built Computer Use helpers use a separate development bundle identifier and need one new macOS permission grant."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/desktop-stable-channel/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "desktop-stable-channel",
+      "title": "Desktop stable channel name",
+      "description": "The Desktop stable update channel is named stable instead of latest."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/forge-git-permissions/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "forge-git-permissions",
+      "title": "Forge Git query permissions and content conversion",
+      "description": "Forge Git queries use Session permissions and disable configured diff helpers."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/forge-worktree-entry/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "forge-worktree-entry",
+      "title": "One plugin entry for change requests and worktrees",
+      "description": "The Plugins page replaces the standalone Git worktrees card with Change requests & worktrees."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/fs-observation-policy-default-off/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "fs-observation-policy-default-off",
+      "title": "Filesystem mutations no longer require a prior read by default",
+      "description": "The fs-observation-policy row ships disabled, so write, edit, and apply_patch no longer require a prior read, and dsh-base plus the Web standard preset gain apply_patch."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/llm-error-builtin-codes/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "llm-error-builtin-codes",
+      "title": "`new LlmError` accepts only built-in failure codes",
+      "description": "`new LlmError` accepts only built-in failure codes; other codes go through `LlmError.fromFailure`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/llm-request-purpose-declarations/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "llm-request-purpose-declarations",
+      "title": "Declare auxiliary LLM request purposes",
+      "description": "Auxiliary LLM request purposes require producer-owned type declarations instead of a shared fixed union."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/pi-ai-request-image-count/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "pi-ai-request-image-count",
+      "title": "pi-ai request image count",
+      "description": "pi-ai routes now offload the oldest history images once a request carries more than 50 retained images."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/projection-event-frames/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "projection-event-frames",
+      "title": "Projection frames list every key one event changed",
+      "description": "Live Session projection frames list every key one committed event changed instead of carrying one key each."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/projection-released-checkpoint/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "projection-released-checkpoint",
+      "title": "Released projection units stay in checkpoints",
+      "description": "`ctx.sessionProjections.checkpoint(session)` keeps a released unit's last row instead of omitting it."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/projection-snapshot-scope/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "projection-snapshot-scope",
+      "title": "Projection snapshot scope",
+      "description": "Projection snapshot reads compute only the returned units, the registry cached snapshot read is deprecated, and Session list summaries omit context pressure and breakdown."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/retained-ptc-timeout/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "retained-ptc-timeout",
+      "title": "Retained PTC timeout recovery",
+      "description": "Retained Node PTC uses cooperative stop on timeout or cancellation, with process termination when acknowledgment fails."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/schedule-agent-tools/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "schedule-agent-tools",
+      "title": "Schedule tools manage every Host task by RRULE and target",
+      "description": "The Schedule model tools become `schedule_create`, `schedule_list`, `schedule_view`, and `schedule_edit` over every Host task, and `schedule_update` and `schedule_delete` are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/schedule-remote-host-tasks/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "schedule-remote-host-tasks",
+      "title": "Schedule uses one Host-wide management API",
+      "description": "Schedule clients use one Host-wide management API and typed timing records; stored Host tasks keep the existing domain and layout."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/sdk-run-commands/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "sdk-run-commands",
+      "title": "SDK run accepts native commands",
+      "description": "SDK run recognizes native commands and returns RunResult after its input completes."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/session-header-menu/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "session-header-menu",
+      "title": "Session Header menus and export dialogs",
+      "description": "Custom Web compositions must provide context menus for Session actions, and export dialogs now remain visible across Session switches."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/subagent-explicit-reasoning/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "subagent-explicit-reasoning",
+      "title": "Subagent reasoning overrides require an explicit route",
+      "description": "Subagent reasoning overrides require an explicit provider and model, and explicit routes use model-default reasoning when effort is omitted."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/web-search-credential-modes/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "web-search-credential-modes",
+      "title": "DeepSeek web search and fetch follow the DeepSeek model route",
+      "description": "DeepSeek web search and fetch take their endpoint from the DeepSeek model route; the shared baseURL, apiKeyEnv, and apiKey fields are removed in favor of per-capability fields."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.2/web-search-default-provider/guide.md",
+      "version": "0.2.2-alpha.2",
+      "item": "web-search-default-provider",
+      "title": "Search defaults to the DeepSeek Search API; Exa and Perplexity are removed",
+      "description": "The shipped Search default moves from legacy Messages search to the DeepSeek Search API, and the optional Exa and Perplexity search packages are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.3/chat-process-activity-context/guide.md",
+      "version": "0.2.2-alpha.3",
+      "item": "chat-process-activity-context",
+      "title": "Chat `ProcessActivity` adds `context`",
+      "description": "Chat ProcessActivity gains a context category, and the running activity uses RunningProcessActivity."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.3/office-kit-package/guide.md",
+      "version": "0.2.2-alpha.3",
+      "item": "office-kit-package",
+      "title": "`@deepseek-ai/dsh-office-kit` replaces `@deepseek-ai/dsh-office-to-pdf`",
+      "description": "`@deepseek-ai/dsh-office-kit` replaces `@deepseek-ai/dsh-office-to-pdf`, renaming its service, Remote methods, exported types, and configuration row."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.3/office-operation-tools/guide.md",
+      "version": "0.2.2-alpha.3",
+      "item": "office-operation-tools",
+      "title": "Office operation skills are replaced by Office tools",
+      "description": "The `office-render`, `office-recalculate`, and `office-export-pdf` skills, the skill-office `node` and `cli` keys, and two Office CLI environment variables are removed; Office operations use skill-activated tools."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.3/office-skill-resources/guide.md",
+      "version": "0.2.2-alpha.3",
+      "item": "office-skill-resources",
+      "title": "Office skills load from the packaged assets",
+      "description": "`DSH_BUNDLED_OFFICE_SKILLS` and the `office-skills/` resource directories are removed; Office skills load from the `skill-office` package's assets."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-alpha.3/subagent-names/guide.md",
+      "version": "0.2.2-alpha.3",
+      "item": "subagent-names",
+      "title": "Subagent tools address agents by name",
+      "description": "Subagent control and Team task tools address agents by name, list_agents rows change, and subagent catalogs write payload version 3."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/account-notification-fields/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "account-notification-fields",
+      "title": "Update account notification consumers",
+      "description": "Generic account notification APIs replace bonus-specific methods and notification requests use the Harness domain."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/account-remote-provider/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "account-remote-provider",
+      "title": "Account service and Remote imports",
+      "description": "Move account plugin composition and Remote imports to the concrete deepseek-account service."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/archive-worktrees/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "archive-worktrees",
+      "title": "Worktree cleanup on archive",
+      "description": "Archiving a Session can remove its clean worktree while retaining the branch, and the Forge bundle mounts one worktree service."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/attachment-error-codes/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "attachment-error-codes",
+      "title": "Attachment failures keep their codes",
+      "description": "AttachmentError now extends HarnessError, so tool and model-request failures record attachment codes instead of losing them or reporting UNKNOWN."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/cua-ax-read-limits/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "cua-ax-read-limits",
+      "title": "macOS AX tree read limits",
+      "description": "macOS reads more AX nodes by default and accepts per-read overrides of configured traversal budgets."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/cua-hover-ax-only/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "cua-hover-ax-only",
+      "title": "macOS hover keeps the system pointer in place by default",
+      "description": "macOS mouseMove requires AX alternate UI by default and returns HOVER_UNAVAILABLE instead of moving the user's cursor."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/cua-native-platform/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "cua-native-platform",
+      "title": "Native CUA application and window API",
+      "description": "Migrate CUA scripts and custom native providers to scoped window input, string element IDs, and platform capabilities."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/dsh-doc-skill/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "dsh-doc-skill",
+      "title": "`dsh-doc` replaces the Creator mode skills",
+      "description": "Creator mode replaces its four skills with one `dsh-doc` skill, and the repository documentation skill becomes `dsh-doc-writing`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/forge-change-request-overview/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "forge-change-request-overview",
+      "title": "Forge snapshots carry the change request overview, and actions report unknown outcomes",
+      "description": "ChangeRequestSnapshot gains required overview fields, ChangeRequestCheck gains the required rerun field, and ForgeActionFailure gains the unknown code."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/forge-pinned-diff/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "forge-pinned-diff",
+      "title": "Forge diffs read one head commit",
+      "description": "ForgeProvider.diff and ctx.forge.diff take the head commit to read, ForgeFailure gains the stale code, and ChangeRequestSnapshot gains threadsTruncated."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/forge-review-reads/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "forge-review-reads",
+      "title": "Forge failures report unsupported reads",
+      "description": "ForgeFailure gains the unsupported code, which ctx.forge.readReview returns for a provider without review reads."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/package-export-cleanup/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "package-export-cleanup",
+      "title": "Replace internal plugin-root imports",
+      "description": "Internal helper values are removed from three published plugin-root entries."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/plugin-update-method/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "plugin-update-method",
+      "title": "`BundleInfo.update` replaces `BundleInfo.updatable`",
+      "description": "BundleInfo.updatable is replaced by BundleInfo.update, and ManagementError gains the unexpected-package code."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/ptc-bootstrap-protocol/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "ptc-bootstrap-protocol",
+      "title": "Node PTC bootstrap protocol version 3 and the scoped-repl format",
+      "description": "Update custom Node PTC bootstraps to protocol version 3 before running them with the upgraded Host, and handle the new scoped-repl program format."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/ptc-inspect-output/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "ptc-inspect-output",
+      "title": "Explicit output in TypeScript PTC programs",
+      "description": "TypeScript PTC programs display selected values through inspect and return ordered text and image output."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/ptc-scoped-repl-default/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "ptc-scoped-repl-default",
+      "title": "Retained Node PTC runs the scoped REPL by default",
+      "description": "Node PTC persistent-in-memory execution runs the scoped REPL unless replScoped is false."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/runtime-context-reminders/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "runtime-context-reminders",
+      "title": "Runtime-context reminder records",
+      "description": "Runtime-context log text gains reminder framing, and clear markers record empty snapshot sections."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/session-append-overloads/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "session-append-overloads",
+      "title": "Update replacements for `Session.append`",
+      "description": "Code that replaces Session.append must implement both the single-event and array overloads."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/subagent-interrupt-default/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "subagent-interrupt-default",
+      "title": "Built-in configurations disable agent interruption",
+      "description": "Built-in configurations disable interrupt_agent for subagents and Team mode."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/terminal-backend-cleanup-error/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "terminal-backend-cleanup-error",
+      "title": "`TerminalBackendCleanupError` extends `TerminalError`",
+      "description": "TerminalBackendCleanupError extends TerminalError instead of AggregateError and carries the CLEANUP_FAILED code."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/terminal-bundle-sidebar-backend/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "terminal-bundle-sidebar-backend",
+      "title": "Persistent terminals open in the Web sidebar",
+      "description": "The experimental terminal bundle opens Agent terminals in the Web sidebar and replaces its optional-terminal-bash and optional-terminal-pwsh rows with optional-terminal-panel."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/web-fetch-transport-error-codes/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "web-fetch-transport-error-codes",
+      "title": "Local HTTP fetch transport failures use classified codes",
+      "description": "Local HTTP fetch transport failures raise classified WEB_FETCH_* codes instead of WEB_PROVIDER_ERROR."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/web-search-billing/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "web-search-billing",
+      "title": "DeepSeek web search and fetch choose their credential by billing",
+      "description": "DeepSeek Search and Fetch add per-capability billing and replace provider authentication fields with ordered credential sources."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.1/window-drag-regions/guide.md",
+      "version": "0.2.2-rc.1",
+      "item": "window-drag-regions",
+      "title": "Explicit window regions for custom Client overlays",
+      "description": "Custom Client overlays that relied on global macOS no-drag exclusions must declare their window regions."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/client-module-metadata/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "client-module-metadata",
+      "title": "Client module metadata",
+      "description": "Client artifact metadata and static library manifests require rebuilding custom browser bundles and updating direct static-artifact consumers."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/connection-page-peer/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "connection-page-peer",
+      "title": "Token Provider and route admission migration",
+      "description": "WebServer routes require authentication by default, and default Token login moves to a Provider plugin."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cordis-root-and-intercept-metadata/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "cordis-root-and-intercept-metadata",
+      "title": "`ctx[Context.root]` replaces `ctx.root`, and service intercept metadata is renamed",
+      "description": "Cordis 4.0.0-rc.12 replaces ctx.root with ctx[Context.root] and renames the service intercept-metadata API."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-agents-without-preset/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "cua-agents-without-preset",
+      "title": "CUA gives Agents without a preset `cua_run_code`",
+      "description": "A native CUA provider configured with a preset id now gives Agents without an Agent preset the cua_run_code tool."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-macos-provider/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "cua-macos-provider",
+      "title": "macOS Computer Use provider name",
+      "description": "Update direct dependencies and configuration overrides for the renamed macOS Computer Use provider."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-partial-observations/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "cua-partial-observations",
+      "title": "macOS CUA isolates unavailable AX branches",
+      "description": "macOS CUA returns marked partial AX observations and distinguishes observation failures from stale input snapshots."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/deepseek-files-timeout/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "deepseek-files-timeout",
+      "title": "DeepSeek image upload timeout",
+      "description": "Keep a longer image upload deadline on slow DeepSeek gateways."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/experimental-tool-error-codes/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "experimental-tool-error-codes",
+      "title": "Experimental plugin failures carry error codes",
+      "description": "Experimental and hook plugin tool failures record error codes, NativeError, OarFailure, and StagehandDrainError become HarnessError subclasses, and browser cleanup rejects with BrowserSessionError."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/package-export-cleanup/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "package-export-cleanup",
+      "title": "Update removed package subpath imports",
+      "description": "Update removed package subpaths; retained identity constructors remain available."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/python-ptc-removal/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "python-ptc-removal",
+      "title": "Python PTC removal",
+      "description": "Python PTC runtime packages, external providers, SDK renderers and Python-specific binding APIs are removed; migrate to TypeScript PTC."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/session-status-package/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "session-status-package",
+      "title": "Session status moves to `@deepseek-ai/dsh-client-ui-session-status` and completion reminders follow Host reading records",
+      "description": "Session status types and the useSessionStatus hook move to @deepseek-ai/dsh-client-ui-session-status/client, ctx.uiSession.sessionStatus becomes an injected service, and completion reminders follow Host reading records."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shared-search-filter/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "shared-search-filter",
+      "title": "Shared search filter replaces rankByName and searchMode",
+      "description": "ui-primitives no longer exports rankByName, and popupSelect commands no longer accept searchMode."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shell-fs-tool-error-codes/guide.md",
+      "version": "0.2.2-rc.2",
+      "item": "shell-fs-tool-error-codes",
+      "title": "Shell and read_image failures use consolidated error codes",
+      "description": "bash and pwsh report unadvertised sandbox_permissions and run_in_background as ToolArgsError, JOB_BACKGROUND_DISABLED is removed, and read_image reports MODEL_DOES_NOT_SUPPORT_IMAGES instead of IMAGE_UNSUPPORTED_MODEL."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/action-card-blocks/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "action-card-blocks",
+      "title": "Action cards come from blocks in answers",
+      "description": "Personalized recommendations cards come from action-card blocks in answers; the propose_action tool, the action-cards queuedMessageLimit field and the callId card field are gone."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/client-hmr-plugin-events-stream/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "client-hmr-plugin-events-stream",
+      "title": "Plugin events stream and synced browser configuration",
+      "description": "`@deepseek-ai/dsh-client-hmr` removes `GET /plugins/events` and `EVENTS_ENDPOINT` for the authenticated `pluginEvents/follow` Remote stream, and browser plugins receive synced configuration in `apply`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/cordis-inspect-tool/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "cordis-inspect-tool",
+      "title": "Use one Cordis inspection tool",
+      "description": "The cordis_inspect tool replaces cordis_inspect_list and cordis_inspect_query."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/cordis-loader-entry-validation/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "cordis-loader-entry-validation",
+      "title": "Loader validates entry options, and Include parses YAML 1.2",
+      "description": "Cordis Loader 1.0.0-rc.9 and Include 1.2.0 parse YAML 1.2, reject malformed entries, and return PatchResult from applyEntryPatches."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/create-worktree-tool-merged/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "create-worktree-tool-merged",
+      "title": "`enter_worktree` replaces `create_worktree`",
+      "description": "The `create_worktree` model tool is removed; `enter_worktree` creates a worktree or enters an existing one of the same name."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/deepseek-file-policy/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "deepseek-file-policy",
+      "title": "Resolve the file policy for DeepSeekFileStore",
+      "description": "Direct DeepSeekFileStore callers must supply a resolved file upload policy."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/deepseek-refusal-code/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "deepseek-refusal-code",
+      "title": "DeepSeek content refusal error code",
+      "description": "The DeepSeek streamed content refusal code changes from MALFORMED_RESPONSE to CONTENT_REFUSED."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/deepseek-request-auth/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "deepseek-request-auth",
+      "title": "DeepSeek consumers authenticate through ctx.deepseekAuth",
+      "description": "DeepSeek model routes and web providers require the new dsh-deepseek-auth plugin; the llm-deepseek credential helpers, the dsh-llm API key check, the route plugins' config exports, and account Agent inspection are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/forge-command-rules/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "forge-command-rules",
+      "title": "Forge providers register the commands that bind change requests",
+      "description": "forge-session no longer recognizes gh commands by itself; forge providers register the commands that bind change requests, and existing forgeChangeRequests checkpoints fold again once."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/forge-provider-hosts/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "forge-provider-hosts",
+      "title": "Forge providers declare hosts, names, sign-in, and review decisions",
+      "description": "ForgeProvider must list its hosts and name itself, ForgeReadiness carries a sign-in command, and ForgeReviewData lists the review decisions the reader may submit."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/profile-context-overlay-paths/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "profile-context-overlay-paths",
+      "title": "Read command-line overlays from their files",
+      "description": "ProfileContext replaces parsed overlays with overlay file paths that every composition rereads."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/ptc-mcp-image-values/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "ptc-mcp-image-values",
+      "title": "Admitted MCP image blocks become PTC `Image` values",
+      "description": "Admitted MCP image blocks carry an attachment reference and reach PTC programs as Image values instead of base64 JSON."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/ptc-output-limit/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "ptc-output-limit",
+      "title": "PTC output truncation",
+      "description": "PTC display-output overflow truncates output while execution continues."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/ptc-tool-result-inspection/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "ptc-tool-result-inspection",
+      "title": "PTC tool-result inspection and bootstrap protocol 5",
+      "description": "Direct inspection of unchanged PTC object and array tool results uses tool-rendered text, and custom Node bootstraps require protocol 5."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/session-fork-source/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "session-fork-source",
+      "title": "Fork creation takes a parent source",
+      "description": "Agent factory callers create forks by naming the shared parent prefix beside the seed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/session-panel-entries/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "session-panel-entries",
+      "title": "Session header entries move into the Session panel",
+      "description": "Background jobs, subagents, and forge change requests move from the Session header and right sidebar into the Session panel, which removes the subagent footer slot and retires the forge tab type."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/session-retain-conversation-facet/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "session-retain-conversation-facet",
+      "title": "Request the `conversation` facet when rendering a Session",
+      "description": "Client plugins that render a Session's Conversation retain it with the conversation facet."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/settings-section-plugins-page/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "settings-section-plugins-page",
+      "title": "Built-in plugins section removal",
+      "description": "Settings → Built-in plugins, its two packages, and the `settings.plugins.tab` slot are removed; plugin settings pages also appear on the Plugins page."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/subagent-initial-task-source/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "subagent-initial-task-source",
+      "title": "Subagent initial tasks are agent messages",
+      "description": "In-process continuable subagents record their initial delegated task as an agent-message from the parent agent instead of a user message."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/subagent-model-selection-live-setting/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "subagent-model-selection-live-setting",
+      "title": "Read subagent model selection from the current setting",
+      "description": "Subagent model selection reads the current Host setting at each call instead of a policy recorded in each Session."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/upstream-skills-base-row/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "upstream-skills-base-row",
+      "title": "Upstream skills base row",
+      "description": "The base profile bundle gains the `upstream-skills` row, which stays pending and adds a boot warning in a composition that disables the `skill` row."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.md",
+      "version": "0.2.2-rc.3",
+      "item": "working-directory-tool-removed",
+      "title": "The `working_directory` tool and the subagent `cwd` parameter are removed",
+      "description": "The `working_directory` model tool, its package, and the `cwd` parameter of the subagent tools are removed; only Host operations move a Session's directory."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.4/forge-rate-limited-failure/guide.md",
+      "version": "0.2.2-rc.4",
+      "item": "forge-rate-limited-failure",
+      "title": "`ForgeFailure.code` gains `rate-limited`",
+      "description": "ForgeFailure.code gains rate-limited, which forge-github returns when GitHub refuses a read under its rate limit, so an exhaustive switch over the code no longer compiles."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.4/web-search-deepseek-model-default/guide.md",
+      "version": "0.2.2-rc.4",
+      "item": "web-search-deepseek-model-default",
+      "title": "Search on DeepSeek models defaults to legacy Messages search",
+      "description": "The shipped composition no longer fixes a search provider, so web search in a conversation on a DeepSeek model runs legacy Messages search instead of the DeepSeek Search API."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.4/workspace-write-boundary-follows-root/guide.md",
+      "version": "0.2.2-rc.4",
+      "item": "workspace-write-boundary-follows-root",
+      "title": "The `workspace-write` boundary follows the Session's working directory",
+      "description": "The workspace-write boundary follows the Session's working directory instead of its original project, so a Session in a worktree can no longer write its original project."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/archive-worktrees-without-sandbox-policy/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "archive-worktrees-without-sandbox-policy",
+      "title": "Archive cleanup ignores the creator's sandbox policy",
+      "description": "Archive cleanup removes a checkout whose creator's sandbox policy is read-only, and runs its Git commands outside the sandbox."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/compaction-summary-preview/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "compaction-summary-preview",
+      "title": "Compaction summary previews",
+      "description": "Read a compaction summary from its Session event."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/cua-activity-helper/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "cua-activity-helper",
+      "title": "Update an overridden macOS helper",
+      "description": "Update overridden macOS Computer Use helpers for activity lookback configuration."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/cua-held-inputs/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "cua-held-inputs",
+      "title": "CUA reports held input after programs",
+      "description": "Explicit CUA input on macOS and Windows persists across programs and turns, with system reminders after successful programs."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/cua-system-input/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "cua-system-input",
+      "title": "CUA system input",
+      "description": "CUA system input replaces the system-pointer option and approval setting."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/independent-action-cards/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "independent-action-cards",
+      "title": "Action cards stay available across turns",
+      "description": "Earlier action cards stay available when a later turn offers another card."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/list-agents-capacity/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "list-agents-capacity",
+      "title": "Read list_agents members through agents",
+      "description": "list_agents returns shared capacity and an agents array instead of a bare array."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/office-single-skill/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "office-single-skill",
+      "title": "One bundled `office` skill replaces the Office format skills",
+      "description": "The bundled office-docx, office-pptx, and office-xlsx skills are removed; the office skill now carries concise inline Word, PowerPoint, and Excel guidance, and tool-office activates only on office by default."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/personalized-recommendations-bundle-retired/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "personalized-recommendations-bundle-retired",
+      "title": "Personalized recommendations bundle removed",
+      "description": "The Personalized recommendations optional bundle is removed; the Web composition mounts its rows, on by default, behind a Settings → General switch."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/pi-image-resize-defaults/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "pi-image-resize-defaults",
+      "title": "Request-image byte limits",
+      "description": "Request-image byte limits are enforced after encoding, and DeepSeek's soft target uses imageTargetBytes."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/ptc-default-scoped-repl/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "ptc-default-scoped-repl",
+      "title": "Node PTC runs the scoped REPL by default",
+      "description": "Node PTC defaults to persistent-in-memory execution with the scoped REPL instead of per-call function bodies."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/sdk-prompt-time-zone/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "sdk-prompt-time-zone",
+      "title": "SDK prompts report the process time zone by default",
+      "description": "SDK prompts without a time zone now report the runtime process zone to the model instead of an unavailable zone."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/session-query-inspect-session-removed/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "session-query-inspect-session-removed",
+      "title": "`ctx.sessionQuery.inspectSession` is removed",
+      "description": "ctx.sessionQuery.inspectSession is removed, so a plugin that reads a cold Session through a prepared Session object no longer compiles."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/system-prompt-integrations/guide.md",
+      "version": "0.2.2-rc.5",
+      "item": "system-prompt-integrations",
+      "title": "System sections and custom integrations",
+      "description": "System-message consumers must accumulate section updates and recognize source-specific notices."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.md",
+      "version": "0.2.3-alpha.1",
+      "item": "node-24-22-3",
+      "title": "Node.js 24.22.3 or 26.13.1 is required",
+      "description": "DSH requires Node.js 24.22.3 or newer in the 24.x line, or Node.js 26.13.1 or newer; earlier Node.js 24 and 26 releases are no longer supported."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "apply-patch-default-on",
+      "title": "`apply_patch` follows `edit` by default",
+      "description": "tool-fs.applyPatch now defaults to the edit value, so every tool-fs row that keeps edit and states no applyPatch offers apply_patch."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/bundle-row-package-selection/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "bundle-row-package-selection",
+      "title": "Bundle plugin rows load their bundle's package",
+      "description": "A package installed into a profile no longer replaces the package of a plugin row that a bundle inserts under the same name."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "client-packages-dynamic-plugins",
+      "title": "Three Client packages become `immediately` dynamic plugin packages",
+      "description": "ui-slots, ui-primitives, and ui-dockkit become dynamic plugin packages with immediately: true: `<package>/client` is the recommended specifier, the package root in Node is an empty Host entry, and a full Web composition must list their rows."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/conversation-focus-kinds/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "conversation-focus-kinds",
+      "title": "Conversation View focus values",
+      "description": "Conversation View focus is now a value tagged by kind, and View Definitions list accepted kinds instead of translating ids."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/cordis-inspect-providers-host-runner/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "cordis-inspect-providers-host-runner",
+      "title": "Host inspect providers move into `cordis-host-runner`",
+      "description": "The @deepseek-ai/dsh-tool-cordis/host plugin entry is removed; cordis-host-runner registers the Host inspect providers."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/cua-macos-show/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "cua-macos-show",
+      "title": "Showing a macOS app or window",
+      "description": "macOS CUA show() distinguishes displaying an application from restoring a specific window."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/cua-windows-partial-observations/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "cua-windows-partial-observations",
+      "title": "Windows accessibility reads can return partial trees",
+      "description": "Windows getState returns a marked partial accessibility tree when a descendant disappears during a read."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/desktop-channel-convergence/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "desktop-channel-convergence",
+      "title": "Desktop update channels default to stable and require explicit unlock",
+      "description": "Desktop upgrades migrate unversioned settings.json files to version 1, reset unversioned nightly preferences to stable while hiding Update channel until unlocked, and switch packaging and publication workflows to stable defaults and explicit channel checkboxes."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/factory-content-roots/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "factory-content-roots",
+      "title": "DOM roots for Component Factories",
+      "description": "Component Factories now wrap their output and caller-selected local components in DOM elements, changing which nodes match direct-child and empty selectors."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/forge-local-changes-head/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "forge-local-changes-head",
+      "title": "The local changes reads of the Forge panel name the branch they show",
+      "description": "forgePanel.diffBases and forgePanel.localCommits take a head argument after the Session."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/forge-review-lists-host-scope/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "forge-review-lists-host-scope",
+      "title": "The review page's lists name a repository's host and a host's sign-in command",
+      "description": "forgePanel.reviewLists takes the repository's host, and ForgeReviewHost gains the required signIn."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/forge-viewer-list-rows/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "forge-viewer-list-rows",
+      "title": "Forge viewer list rows no longer carry closing issues",
+      "description": "ChangeRequestSummary loses closingIssues and closingIssuesTruncated."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/general-settings-group-slots/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "general-settings-group-slots",
+      "title": "Built-in General Settings rows use group item slots",
+      "description": "Third-party replacements of built-in General Settings rows must target the row’s group item slot instead of settings.general.item."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "headless-session-preset",
+      "title": "Resuming a Session from a custom headless profile",
+      "description": "Custom headless profiles need the agent preset registry to resume a Session by ID."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/hoc-slot-children-outlet/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "hoc-slot-children-outlet",
+      "title": "DOM selectors for hoc slot children",
+      "description": "A Web Client hoc layer's forwarded children now sit inside a DOM element, which changes direct-child and sibling selectors."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/invalid-tool-arguments-code/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "invalid-tool-arguments-code",
+      "title": "Invalid tool arguments error code",
+      "description": "Invalid completed tool arguments from pi-ai and DeepSeek Messages routes fail with INVALID_TOOL_ARGUMENTS instead of MALFORMED_RESPONSE, and the default retry policy retries them."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/list-item-roots/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "list-item-roots",
+      "title": "DOM selectors for list slot items",
+      "description": "List slot output now sits inside item roots, changing direct-child selectors, sibling relationships, and empty-state checks."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "office-tools-renamed-document",
+      "title": "`dsh-tool-office` becomes `dsh-tool-document` with `document_*` tools",
+      "description": "The dsh-tool-office package and its office_render, office_convert, and office_recalculate tools are renamed to dsh-tool-document and document_render, document_convert, and document_recalculate."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "react-19-client-runtime",
+      "title": "Client plugins run on React 19",
+      "description": "The Web and Desktop clients run React 19 instead of React 18, so client plugins receive React 19 from the browser module table and compile against React 19 types."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/responsive-standard-props/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "responsive-standard-props",
+      "title": "Responsive and document standard props",
+      "description": "Hand-built Web Client Slot props must supply the responsive and document hooks."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/sdk-cordis-inspect/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "sdk-cordis-inspect",
+      "title": "SDK runtime inspection tool",
+      "description": "The SDK profile adds the cordis_inspect runtime inspection tool."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/session-panel-indicators/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "session-panel-indicators",
+      "title": "Draw indicators on the Session panel toggle",
+      "description": "Plugins that relied on the Session panel toggle to turn their output into a dot must now style the indicator themselves."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/slot-class-name-props/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "slot-class-name-props",
+      "title": "Class names removed from the menu button and the hero brand mark",
+      "description": "The contextMenu.button Factory and the conversation.hero.brand.mark slot no longer accept a className from the caller; the menu button takes a size instead."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/sqlite-event-rows/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "sqlite-event-rows",
+      "title": "SQLite Session store with one row per event",
+      "description": "The opt-in SQLite Session store now holds one row per event: the frameEvents setting is removed, and an existing database is upgraded on first open and can no longer be opened by earlier releases."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/theme-standard-prop/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "theme-standard-prop",
+      "title": "`useTheme` standard prop",
+      "description": "Every Slot component now receives a required useTheme standard prop, so hand-built complete props need it and plugins drop their private theme sources."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/time-context-reminder/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "time-context-reminder",
+      "title": "Time-context reminder records",
+      "description": "Time-context log text gains a system-reminder frame."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "tool-registry-roots",
+      "title": "Tool executors become root tool registries",
+      "description": "Tool executor packages become root tool registries that ctx.tools routes to, and step-time tool conditions are replaced by tools that providers add for each Agent."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "voice-input-cloud-default",
+      "title": "Voice input recognizes in the cloud by default",
+      "description": "The voice input bundle's recognizer default changes from local SenseVoice to Automatic, which uses DeepSeek cloud recognition when a DeepSeek account or API key is available."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/windows-cua-identities/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "windows-cua-identities",
+      "title": "Windows application permissions",
+      "description": "Windows Computer Use shares application consent between selections that report a common AUMID or executable path, without changing application IDs."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/workspace-changes-timeout/guide.md",
+      "version": "0.2.3-alpha.2",
+      "item": "workspace-changes-timeout",
+      "title": "Workspace changes give up a git command after 3 seconds",
+      "description": "workspace-changes.timeoutMs now defaults to 3000 instead of 30000, so a turn whose git command runs longer than 3 seconds gets no changed-files card."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/chat-node-presentation-hook/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "chat-node-presentation-hook",
+      "title": "Chat node renderers receive `usePresentation` from the slot",
+      "description": "Chat node renderers receive usePresentation from the node slot, and the exported PresentationInjected type is removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-emit-error-isolation/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cordis-emit-error-isolation",
+      "title": "`ctx.emit()` isolates listener errors",
+      "description": "`ctx.emit()` now runs every listener, throws their synchronous errors as one `AggregateError`, and logs a rejected listener promise instead of letting it escape."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-listener-removal-snapshot/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cordis-listener-removal-snapshot",
+      "title": "A removed listener no longer runs in an active dispatch",
+      "description": "A listener unregistered before its turn in an active dispatch no longer runs; every dispatch mode skips it and a `waterfall` chain continues at the next listener."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cua-application-authorization/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cua-application-authorization",
+      "title": "Computer Use application authorization",
+      "description": "The macOS and Windows Computer Use helpers omit persistable from native getApp authorization records."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cua-macos-other-spaces/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cua-macos-other-spaces",
+      "title": "macOS Computer Use handles windows on other Spaces",
+      "description": "macOS Computer Use shows windows on other Spaces in place, reports activate dispatch only for a sent request, and rejects unexposed other-Space trees with WINDOW_ON_OTHER_SPACE."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cua-macos-window-obscured/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cua-macos-window-obscured",
+      "title": "macOS Computer Use reports obscured pointer targets",
+      "description": "macOS Computer Use reports system-pointer input over a covered point of the selected window as WINDOW_OBSCURED instead of FOREGROUND_REQUIRED."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cua-system-input-default/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "cua-system-input-default",
+      "title": "Explicit system input requires opt-in",
+      "description": "Computer Use profiles must now opt in before requesting system mouse or keyboard input."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/desktop-files-remote/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "desktop-files-remote",
+      "title": "Migrate native desktop file actions",
+      "description": "Desktop file actions move to the desktopFiles Remote namespace under new method names, and the nativeOpen option moves to workspace-files."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/desktop-three-channels/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "desktop-three-channels",
+      "title": "Desktop adds a public Development channel",
+      "description": "Desktop exposes Development separately from hidden Nightly and limits website installers to Stable builds."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/directory-picker-composition/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "directory-picker-composition",
+      "title": "Directory-picker surfaces are always-registered Factories",
+      "description": "The adaptive directory picker mounts only a Host backend; both browser surfaces are always-registered Component Factories, and GUI compositions no longer pin an interaction by composing package rows."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/environment-protocol-1/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "environment-protocol-1",
+      "title": "Execution environment daemons speak protocol 1.0",
+      "description": "The execution environment speaks wire protocol 1.0 and installs its SSH daemon at a path named by the protocol major, so a daemon of the integer protocol 3 is refused instead of replaced."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/liveshare-plugin-offer-waits-for-bundles/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "liveshare-plugin-offer-waits-for-bundles",
+      "title": "LiveShare plugin methods wait for the plugin manager's bundle list",
+      "description": "LiveShare offers share viewers no plugin method until the plugin manager reports its bundles, and never offers a component of a core profile bundle."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/macos-cua-foreground-input/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "macos-cua-foreground-input",
+      "title": "Handle user input during foreground actions on macOS",
+      "description": "macOS Computer Use can refuse foreground actions during user input."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/message-feedback-live-sessions/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "message-feedback-live-sessions",
+      "title": "List, rate, and retract message feedback through live Sessions",
+      "description": "Message feedback operations now need a live Session; cold feedback writes, cold reads, the feedback/committed event, and cold telemetry uploads are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/models-remote/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "models-remote",
+      "title": "Update model catalog and default-model calls",
+      "description": "Clients and access policies must use the models Remote namespace for the model catalog and login default."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/pi-ai-model-catalog/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "pi-ai-model-catalog",
+      "title": "pi-ai 1.8.0 model catalog changes",
+      "description": "The pi-ai 1.8.0 catalog removes 310 model IDs, lowers some model capacities, and moves the Qwen Token Plan endpoints."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/pi-ai-request-defaults/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "pi-ai-request-defaults",
+      "title": "pi-ai 1.8.0 request default changes",
+      "description": "pi-ai 1.8.0 changes the default system role, the empty tool list, Anthropic message threads, and HTTP 413 classification of provider requests."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/ptc-state-loss/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "ptc-state-loss",
+      "title": "State-loss notifications from persistent PTC providers",
+      "description": "Custom persistent PTC providers must report state loss to preserve the model reminder after a host reset."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-construction-data/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "session-construction-data",
+      "title": "Construct Sessions from Session data",
+      "description": "Session construction consumes writable Session data; the legacy static factories and SessionStore creation/fork overloads are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-data-package/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "session-data-package",
+      "title": "Agent sessions are created, opened, and forked through Session data",
+      "description": "Session data moves into the new `@deepseek-ai/dsh-session-data` library; sessions are created, resumed, read, and forked through `ctx.sessionData`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-empty-seed/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "session-empty-seed",
+      "title": "An empty seed creates a fresh Session",
+      "description": "Creating a Session with an explicitly empty seed and no fork lineage no longer appends `session/end-seed`; it creates the same fresh Session as omitting the seed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-panel-indicator-removed/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "session-panel-indicator-removed",
+      "title": "Report on the Session panel toggle without indicators",
+      "description": "The `conversation.session.panel.indicator` slot is removed, so marks on the Session panel toggle no longer render."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "session-store-package",
+      "title": "Mount `@deepseek-ai/dsh-session-store` to provide `ctx.sessions`",
+      "description": "`@deepseek-ai/dsh-session` is no longer a plugin: compositions mount `@deepseek-ai/dsh-session-store`, which also exports the `Session` and `SessionStore` classes and the other names that moved with them."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/tool-call-parent/guide.md",
+      "version": "0.2.3-alpha.3",
+      "item": "tool-call-parent",
+      "title": "Read the enclosing execution's token from `parent.token`",
+      "description": "ToolExecutionInput.parent is now an object holding the enclosing execution's token and target, not the token itself."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "agent-creation-registry",
+      "title": "Agent creation and launcher identities move to `ctx.agents`",
+      "description": "`@deepseek-ai/dsh-agent-loop` no longer exposes factory creation methods or the launcher-configured agent identity context value; use `ctx.agents`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/app-cast-frame-rate/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "app-cast-frame-rate",
+      "title": "Live app-cast previews refresh at 15 frames per second by default",
+      "description": "The app-cast frameRate default drops from 30 to 15, so live window previews refresh at most half as often."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/cua-macos-window-watches/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "cua-macos-window-watches",
+      "title": "macOS Computer Use window watches",
+      "description": "macOS Computer Use applies recentActivityWindowMs to one-shot window watches."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/cua-windows-user-active/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "cua-windows-user-active",
+      "title": "Windows desktop actions can return USER_ACTIVE",
+      "description": "Windows Computer Use can skip a desktop action while someone is using the PC."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "declarative-agent-config",
+      "title": "Declarative agent config is removed from `dsh-agent-loop`",
+      "description": "`@deepseek-ai/dsh-agent-loop` no longer accepts `config.agents` or emits `agent-loop/config-start-failed`; create and resume Agents through `ctx.agents`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "deepseek-chat-import-bundle-retired",
+      "title": "DeepSeek chat import bundle removed",
+      "description": "The DeepSeek chat import optional bundle is removed; the Web composition mounts its row, and the import opens from Settings → General instead of the button beside New session."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "exec-host-rename",
+      "title": "Tool execution environment renamed to execution host",
+      "description": "The tool execution environment packages, Cordis services, persisted `workspace-root/change` field, and default remote SSH daemon path are renamed to execution host (`exec-host`) and `daemon`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "exec-host-ssh-bootstrap-settings",
+      "title": "SSH ripgrep download settings move under `bootstrap`",
+      "description": "The SSH execution host's top-level ripgrep download settings move under `bootstrap`."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "exec-host-ssh-node-runtime",
+      "title": "SSH execution hosts provision Node by default",
+      "description": "SSH execution hosts provision a managed Node executable unless a destination executable is configured."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/forge-tool-missing-failure/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "forge-tool-missing-failure",
+      "title": "`ForgeFailure.code` and `ForgeReadiness.state` gain `tool-missing`",
+      "description": "ForgeFailure.code and ForgeReadiness.state gain tool-missing, which forge-github and forge-gitlab return when gh or glab is not found, so an exhaustive switch over either no longer compiles."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/forge-viewer-list-queries/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "forge-viewer-list-queries",
+      "title": "Forge viewer lists are read for one state, order, and author",
+      "description": "ForgeViewerQuery requires state, order, and author, and ChangeRequestSummary requires state and createdAt, so a Forge provider's viewer lists and every caller of listForViewer change."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "pi-ai-1-9-model-catalog",
+      "title": "pi-ai 1.9.0 model catalog changes",
+      "description": "The pi-ai 1.9.0 catalog removes 22 chat model IDs, including three on each Qwen Token Plan standard route, and lowers some OpenRouter model capacities."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "projection-cache-cached-snapshot-options",
+      "title": "`sessionProjections.getProjectionsFromCache` replaces `cachedPredecessorTitle` on the projection cache",
+      "description": "`ctx.sessionProjectionCache.cachedPredecessorTitle(header)` is removed; `ctx.sessionProjections.getProjectionsFromCache(header, keys, { acceptLowerFormatVersion: true })` reads a record written under the header's Session format version or a lower one."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/ptc-bootstrap-protocol/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "ptc-bootstrap-protocol",
+      "title": "PTC bootstrap protocol 6",
+      "description": "Custom Node PTC bootstraps configured via launch.bootstrapPath must upgrade from protocol 5 to protocol 6."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "session-data-service-binding",
+      "title": "Array Session data is constructed with the `sessionData` service it binds",
+      "description": "`ArraySessionData` and `ReadonlyArraySessionData` take the `sessionData` service that creates them as a second constructor argument; a service instance expires with its plugin, after which `create`, `open`, and the `fork` of its data refuse before storage."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "session-panel-activities-api",
+      "title": "Update Session panel activity registrations and client type imports",
+      "description": "The `sessionActivities` service is renamed to `sessionPanelActivities` with updated registration and item types, and client entry points drop internal panel and section component prop re-exports."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "session-projection-publication",
+      "title": "Projection change feeds publish per driven event",
+      "description": "Projection change feeds publish one frame per driven event, tag it with the log watermark its values reflect, and publish a client-visible unit once on its first driven event."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-projection-stopped-units/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "session-projection-stopped-units",
+      "title": "Projection reads report a stopped unit instead of throwing",
+      "description": "A projection unit whose `apply` throws stops at the events it accepted instead of failing reads and drives; `ProjectionSnapshot` reports it through new `meta` and `error` fields."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "session-state-map",
+      "title": "Session state is registered and read through `ctx.sessionData`",
+      "description": "Registered Session state moves from the projection registry into `ctx.sessionData`; `evaluateState`, the projection checkpoint methods, and the projection-cache read facades are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "subagent-continuable-provider",
+      "title": "Declare local subagent providers continuable",
+      "description": "Local subagent providers declare continuable in place of prepareContinuable(), and the subagent manager selects the parent history a child inherits."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/unrecorded-session-preset/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "unrecorded-session-preset",
+      "title": "Sessions without a recorded preset record one on their first Web turn",
+      "description": "A Session without a recorded agent preset now records one when it starts a turn in a Web or Desktop profile, and the headless one-shot runner then refuses to adopt it."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md",
+      "version": "0.2.3-alpha.4",
+      "item": "working-directory-context-plugin",
+      "title": "`Current working directory` moves to `@deepseek-ai/dsh-working-directory-context`",
+      "description": "@deepseek-ai/dsh-working-directory no longer adds the Current working directory line to model requests or checks the directory before each request; the new @deepseek-ai/dsh-working-directory-context plugin does."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.md",
+      "version": "0.3.0-alpha.1",
+      "item": "client-ui-rewind-removed",
+      "title": "`@deepseek-ai/dsh-client-ui-rewind` removed",
+      "description": "The experimental `@deepseek-ai/dsh-client-ui-rewind` bundle, its `ctx.rewind` service and `rewind` Remote, and its sent-message retract control are removed."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md",
+      "version": "0.3.0-rc.1",
+      "item": "cua-bundle-retired",
+      "title": "Computer use is a built-in plugin setting",
+      "description": "Computer use moves from an optional bundle to a built-in profile setting."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md",
+      "version": "0.3.0-rc.2",
+      "item": "chat-tools",
+      "title": "Chat mode tools and working directory context",
+      "description": "The built-in Chat preset omits the working directory line and limits tools to Web search and fetch."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/computer-use-skill/guide.md",
+      "version": "0.3.0-rc.2",
+      "item": "computer-use-skill",
+      "title": "Computer Use offers the `computer-use` skill by default",
+      "description": "Native Computer Use providers now offer the built-in computer-use skill by default, which can override a same-name skill."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md",
+      "version": "0.3.0-rc.2",
+      "item": "cua-default-enabled",
+      "title": "Computer use is on by default",
+      "description": "Computer use loads by default on macOS and Windows, so a profile that omits ui-cua.enabled now exposes its tools and window previews."
+    },
+    {
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/cua-native-cleanup/guide.md",
+      "version": "0.3.0-rc.2",
+      "item": "cua-native-cleanup",
+      "title": "Remove old CUA build output when `make clean` stops",
+      "description": "Old native build output can stop make clean after the Computer use packages move out of the experimental group."
+    }
+  ]
+}

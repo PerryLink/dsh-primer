@@ -3,9 +3,9 @@
 > **这份文件回答一个问题**：我的插件要跑在哪个 DSH 上，那个版本有什么、没有什么、
 > 哪一版开始行为变了。
 >
-> **测量时间**：2026-11-14（官方版本线 = `0.2.2-rc.3`）。**2026-12-13 更新**：npm dist-tags = `latest`=`0.2.2-rc.5`、`next`=`0.3.0-rc.1`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；52 个 npm 版本 / 47 个 GitHub Release；镜像已重同步到 `dsh-v0.3.0-rc.1`（`bb6cdc38…`，1039 md / 517 对中英）。下文 §1 的 2026-11-14 快照保留为历史测量。
+> **测量时间**：2026-12-16（官方版本线 = `0.3.0-rc.3`）。npm dist-tags = `latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`；**54 个 npm 版本 / 49 个 GitHub Release**；镜像已同步到 `dsh-v0.3.0-rc.3`（`181d6850…`，1047 md / 521 对中英）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`）。
 > **数据来源**：npm registry `@deepseek-ai/dsh` 的 dist-tags 与版本清单、GitHub REST API（tags/releases）、
-> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.1`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
+> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.3`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
 >
 > **口径**：本文件只写**有出处**的数字。取不到的一律写 `未核`，不写推测值。
 > 官方说法与社区实测冲突时分别标注。
@@ -16,42 +16,42 @@
 
 这是插件作者**第一个**要做的判断。五个数可以不相等，而 peer 范围按线分叉：
 
-| # | 说法 | 值（2026-11-14） | 怎么查 | 性质 |
+| # | 说法 | 值（2026-12-16） | 怎么查 | 性质 |
 |---|---|---|---|---|
-| 1 | npm `latest` | `0.2.2-rc.1` | `npm view @deepseek-ai/dsh dist-tags` | 默认装的就是这个；**它已不是最新** |
-| 2 | npm `next` | `0.2.2-rc.3` | 同上 | 最新发布（本机 CLI 即此版本） |
-| 3 | npm `alpha` | `0.2.2-alpha.3` | 同上 | alpha 通道最新 |
-| 4 | 最新 tag | `dsh-v0.2.2-rc.3`（`38a6a5c9…`，2026-11-13） | GitHub `/tags`、`/releases` | 源码线的名字；master 已合并 rc.3 发布 |
-| 5 | **本机实际** | `0.2.2-rc.3`（本库核验机） | `dsh --version` | **唯一真正要紧的数** |
+| 1 | npm `latest` | `0.3.0-rc.3` | `npm view @deepseek-ai/dsh dist-tags` | 默认装的就是这个；**它已是当前最新** |
+| 2 | npm `next` | `0.3.0-rc.3` | 同上 | 与 `latest` 同值（0.3.0-rc.3 重新合流） |
+| 3 | npm `alpha` | `0.3.0-alpha.1` | 同上 | alpha 通道最新 |
+| 4 | 最新 tag | `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16） | GitHub `/tags`、`/releases` | 源码线的名字；master 已合并 rc.3 发布 |
+| 5 | **本机实际** | 以 `dsh --version` 为准 | `dsh --version` | **唯一真正要紧的数** |
 
 ### 1.1 没有"稳定版"这回事
 
-- **全部 44 个 npm 版本都带 `-alpha.N` / `-rc.N` 后缀；全部 39 个 GitHub Release 都是 `prerelease: true`。** 另有 40 个 tag，比 release 多 1 个——`dsh-v0.1.5-rc.3` 有 tag 无 release。
+- **全部 54 个 npm 版本都带 `-alpha.N` / `-rc.N` 后缀；全部 49 个 GitHub Release 都是 `prerelease: true`。** 另有 50 个 tag，比 release 多 1 个——`dsh-v0.1.5-rc.3` 有 tag 无 release。
 - 所以 npm 的 `latest` 标签在这里**不代表稳定**——它只是"默认安装会拿到的那一个"。
-- 给作者的有效读法（2026-11-14）：**默认安装 = `0.2.2-rc.1`（npm `latest`）；最新发布 = `0.2.2-rc.3`（npm `next`，也是最新 tag `dsh-v0.2.2-rc.3`）；alpha 通道 = `0.2.2-alpha.3`**。注意 `latest` 与 `next` **已不再相等**：`latest` 落后 `next` 两个 prerelease（`rc.1` vs `rc.3`），0.2.1 时代两者同值。
+- 给作者的有效读法（2026-12-16）：**默认安装 = `0.3.0-rc.3`（npm `latest`）；最新发布 = `0.3.0-rc.3`（npm `next`，也是最新 tag `dsh-v0.3.0-rc.3`）；alpha 通道 = `0.3.0-alpha.1`**。`latest` 与 `next` 在 0.3.0-rc.3 重新相等；0.2.2 后期曾分离（`latest` 落后 `next`），所以不能假设它们永远相等。
 - 官方 `CONTRIBUTING.md` 明确**不接受外部 PR**，`AGENTS.md` 声明 API 处于 pre-stable。
   插件作者无法"等它稳定"，只能**钉版本 + 声明区间**。
 
 ### 1.2 ★ 陷阱：子包的 `latest` 是冻住的
 
 主包 `@deepseek-ai/dsh` 每次发版都会重发全部子包到 `alpha`/`next`，但**每个子包的 `latest`
-标签停在它第一次被设置的那个版本，永不前进**。裸装子包会装到远古版本（2026-11-14 实测）：
+标签停在它第一次被设置的那个版本，永不前进**。裸装子包会装到远古版本（2026-12-16 复核）：
 
 | 包 | `latest`（冻住的值） | `next` | `alpha` |
 |---|---|---|---|
-| `@deepseek-ai/dsh` | `0.2.2-rc.1`（主包 latest 已前进，但仍**不是最新**） | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-base` | **`0.0.1-rc.1`** | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-session` | **`0.0.1-rc.1`** | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-tools` | **`0.0.1-rc.1`** | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-subagent` | **`0.0.1-rc.1`** | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-home-paths` | `0.0.1-rc.3` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-client-ui-primitives` | **`0.0.1-rc.1`** | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-agent` | `0.1.0-rc.6` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-typert-protocol` | `0.1.0-rc.6` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-package-manifest` | `0.1.3-alpha.2` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-plugin-manager` | `0.1.6-alpha.2` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-experimental-ptc-runtime-python` | `0.1.6-alpha.1` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-otel` | `0.2.0-rc.1` | `0.2.2-rc.3` | `0.2.2-alpha.3` |
+| `@deepseek-ai/dsh` | `0.3.0-rc.3`（主包已随 0.3.0 线前进） | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-base` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-session` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-tools` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-subagent` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-home-paths` | `0.0.1-rc.3` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-client-ui-primitives` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-agent` | `0.1.0-rc.6` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-typert-protocol` | `0.1.0-rc.6` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-package-manifest` | `0.1.3-alpha.2` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-plugin-manager` | `0.1.6-alpha.2` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-experimental-ptc-runtime-python` | `0.1.6-alpha.1`（已退役，0.3.0 线不再随发） | `0.2.2-rc.5`（最后发布的 next） | `0.2.2-alpha.3` |
+| `@deepseek-ai/dsh-otel` | `0.2.0-rc.1` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
 
 **结论三条**（不变）：1) 子包 `latest` 继续冻在远古版本，绝不裸装；2) 判断宿主代次只认 `dsh --version`；3) 共享实例的 dsh 包只放 peer + dev，区间按 §4 选。
 
@@ -59,7 +59,7 @@
 
 1. 永远不要写 `"@deepseek-ai/dsh-tools": "latest"` 或裸 `pnpm add @deepseek-ai/dsh-session`。
 2. **不要依赖子包版本号判断宿主代次**——`dsh-agent` 的 `latest` 停在 `0.1.0-rc.6`，
-   而它可能正跟着 `0.2.1-alpha.2` 运行。判断代次只认 `dsh --version`。
+   而它可能正跟着 `0.3.0-rc.3` 运行。判断代次只认 `dsh --version`。
 3. 共享实例的 dsh 包一律 `peerDependencies` + `devDependencies`（**绝不 `dependencies`**），
    按 §4 选区间。
 
@@ -81,8 +81,16 @@
 | **0.2.2-alpha.2 批次** | `0.2.2-alpha.2` | `0.2.2-alpha.3` | **22 条**（`K1`–`K22`：context menu 类型、CSS 锚定菜单、loader entry tree、projection/LLM/schedule/search 等） |
 | **0.2.2-alpha.3 批次** | `0.2.2-alpha.3` | `0.2.2-rc.1` | **5 条**（`K23`–`K27`：`office-kit` 替换 `office-to-pdf`、Office 工具化、subagent 按名寻址等） |
 | **0.2.2-rc.1 批次** | `0.2.2-rc.1` | `0.2.2-rc.2` | **19 条**（`K28`–`K46`：`dsh-doc-skill`、`plugin-update-method`、`session-append-overloads`、`window-drag-regions`、`attachment-error-codes` 等） |
+| **0.2.2-rc.2 批次（旧 unreleased）** | `0.2.2-rc.2` | 多数 `0.2.3-alpha.1`；U3 `0.2.3-alpha.2`；U5 `0.3.0-rc.2` | **13 条** `U1`–`U13`：token/route admission、Cordis rc.12 元数据、CUA provider、Python PTC、搜索过滤、工具错误码等；不再算"下一版" |
+| **0.2.2-rc.3–rc.5 批次** | `0.2.2-rc.3`…`0.2.2-rc.5` | `0.2.3-alpha.1`（主） | **39 条**指南；高影响 P1–P9：`cordis_inspect` 单工具、`working_directory` 工具移除、`settings.plugins.tab` 移除、Loader/YAML 1.2 校验、system prompt sections、Node PTC 默认 scoped REPL、`inspectSession` 移除、office 单 skill 等 |
+| **0.2.3-alpha.2 批次** | `0.2.3-alpha.2` | `0.2.3-alpha.3` | **30 条**指南；高影响 P10–P15：工具注册表 root、三个 Client 包动态化、React 19、bundle row 解析、custom headless preset、office → document 改名 |
+| **0.2.3-alpha.3 批次** | `0.2.3-alpha.3` | `0.2.3-alpha.4` | **24 条**指南；高影响 P16–P19：emit 聚合错误、listener 移除快照、session-store/session-data 拆分 |
+| **0.2.3-alpha.4 批次** | `0.2.3-alpha.4` | `0.3.0-alpha.1` | **22 条**指南；高影响 P20–P26、P32–P33：session state map、projection cache、exec-host 改名、agent 创建注册表、subagent continuable、working-directory-context、declarative agent 配置、session panel activities、projection 发布 |
+| **0.3.0 线** | `0.3.0-alpha.1` → `0.3.0-rc.2` | `0.3.0-rc.1` / `rc.2` / `rc.3` | `client-ui-rewind` 移除（P27）、CUA bundle 退役（P28）、CUA 默认开启 / `computer-use` skill / Chat 工具面（P29–P31）；U5 的 macOS provider 改名也在 `0.3.0-rc.2` 落地 |
 
-**rc.3 自身没有新增迁移指南**：rc.3 tag 的 `docs/upgrade-guide` 到 `v0.2.2-rc.1` 为止，上面三批合计 46 条就是 rc.3 发布包覆盖的全部 0.2.2 线变更（逐条 ID/症状/修法见 [migration-0.2.md](migration-0.2.md) §14）。rc.3 的发布内容只有**加性**实验能力（见 §6.1）。`v0.2.2-rc.2` 的 13 条指南只存在于 rc.3 **之后**的 master，**属于下一版，不要算进 rc.3**。
+**0.3.0-rc.3 基线**：rc.3 tag 内 `docs/upgrade-guide` 共 283 条指南，**全部已对该宿主落地**；本库把 `U1`–`U13`（旧 unreleased）和 33 条高影响 `P1`–`P33` 结构化，其余 168 条仍在 `data/upgrade-guides.json`，用 `seams --coverage` 查看。逐条标题、落地版本与官方原文见 [migration-0.3.md](migration-0.3.md)；0.2.2 线及以前的 K/L 走廊仍见 [migration-0.2.md](migration-0.2.md) §13/§14。
+
+**目录名不是落地版本**：`v0.2.2-rc.3`、`v0.2.2-rc.4`、`v0.2.2-rc.5` 的指南主要落在 `0.2.3-alpha.1`（不是 `rc.4`/`rc.5`），因为 0.2.2 的 `rc.4`/`rc.5` 是补丁线；`v0.2.2-rc.2` 的 13 条更是跨到 `0.2.3-alpha.1`、`alpha.2` 和 `0.3.0-rc.2`。判断"我的版本有没有这条"用 `seams --since <版本>`，不要只看目录名。
 
 > ⚠ **两个断层不属于同一层面，别混**：`0.1.6-alpha.2` 解决"能不能热插拔"，
 > `0.1.7-rc.1` 才解决"版本不匹配时会不会被拦"。`0.1.6-alpha.2` 上的
@@ -154,7 +162,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```
 
 这是 `dsh-plugin-kit` 的 `data/peer-range.json`（`canonicalRange`）所记录的规范区间；本库上次核该文件是
-2026-09-26 的六子句版本；2026-12-14 追加第八子句 `>=0.3.0-0 <0.4.0-0`，覆盖当前 0.3.x 宿主线（0.3.0-rc.1 等预发布要求下界带 `-0`）。**本仓库 `src/cli/templates.ts` 的 `DSH_PEER_RANGE` 与本节逐字节一致**，
+2026-09-26 的六子句版本；2026-12-14 追加第八子句 `>=0.3.0-0 <0.4.0-0`，覆盖当前 0.3.x 宿主线（如 `0.3.0-rc.3`；预发布要求下界带 `-0`）。**本仓库 `src/cli/templates.ts` 的 `DSH_PEER_RANGE` 与本节逐字节一致**，
 `package.json` 的 `engines.dsh` 与 `peerDependencies` 也同步含该子句。
 
 > ⚠️ **0.2.2 线优先把范围写进 `engines.dsh`**：写了它，peers 就完全不参与判定；`engines.dsh` 里不能用 `workspace:`。
@@ -170,9 +178,10 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 用了 0.2.0 世代接口（settings 重写后） | `>=0.2.0-0` |
 | 用了 §3 里任何一条新形态（如 `webStartup`、`BundleInfo.official`） | `>=0.2.1-0` |
 | 用了 0.2.2 线（`engines.dsh` 门禁语义、`BundleInfo.update`、`dsh-doc`、Office kit、`Session.append` 双 overload、`window-drag-regions` 等，见 migration §14） | `>=0.2.2-0` |
+| 用了 0.3.0 线（Cordis 4.2.x 的 root/元数据 API、ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、sessionPanelActivities 等，见 [migration-0.3.md](migration-0.3.md)） | `>=0.3.0-0` |
 
 **不要**写开区间上界（如 `>=0.1.2-rc.1 <0.3.0`）：它跨过了整代破坏性变更，
-门禁放行但运行时会炸。**上界必须按世代切**（`<0.2.0` / `<0.3.0`）。
+门禁放行但运行时会炸。**上界必须按世代切**（`<0.2.0` / `<0.3.0` / `<0.4.0`）。
 
 ---
 
@@ -205,7 +214,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 
 ---
 
-## 6. 能力 × 版本（22 个原生能力面）
+## 6. 能力 × 版本（22 个 0.2.x 原生能力面）
 
 **这一节的"引入版本"是怎么算出来的**（决定了它能怎么用）：
 对每个能力面取"**首个包含该路径新增提交的 tag**"——`git log --diff-filter=A --reverse -- <path>`
@@ -213,6 +222,8 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 一个能力面内部的某个具体函数、配置键、服务键可能比整面晚若干版本。
 **要精确到 API 就查 `references/official-docs/docs/subsystems/*.md` 与 `docs/capability-seams.md`**，
 不要拿这张表当 API 级答案。
+
+**本表是 0.2.x 的 22 面基线（A1–A22）**；`0.3.0-rc.3` 新增或重划的面——ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、subagent continuable、sessionPanelActivities 等——不在表内。它们由 P 走廊与 [surface-atlas.md](surface-atlas.md) 负责。
 
 **口径警告（必须连带引用）**：本 checkout 里**最早的 tag 是 `dsh-v0.1.0-rc.7`（2026-08-17）**。
 更早的 `dsh-v0.0.1-rc.1` … `dsh-v0.1.0-rc.6` **只在 `docs/persistence-changes/releases/` 里有文档、没有 tag**。
@@ -257,7 +268,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 新 slot `conversation.input.permission`、`sidebar.right.tab.guide.entry` | `0.2.1-alpha.1` | 官方 slot 文档 |
 | `webStartup`（取代 `webRuntime`） | `0.2.1-alpha.2` | `upgrade-guide/v0.2.1-alpha.1/web-listener-trust-config` |
 | `BundleInfo.official` / `.availability`（**必填**） | `0.2.1-alpha.2` | `upgrade-guide/v0.2.1-alpha.1/native-subagent-bundle-tools` |
-| `working_directory` 工具、`create_worktree` | `0.2.1-alpha.2` 前 | live `docs/tool-catalog.md` |
+| `working_directory` 工具（0.2.2-rc.3 后移除，P2）、`create_worktree`（后为 `enter_worktree`/`exit_worktree`） | `0.2.1-alpha.2` 前 | 历史；当前入口 `docs/subsystems/working-directory.md` |
 | `@deepseek-ai/dsh-invariants` | ≤`0.2.0-rc.2` 存在 → `0.2.1-alpha.1` **移除** | `upgrade-guide/v0.2.0-rc.2/remove-runtime-invariants` |
 | `@deepseek-ai/dsh-experimental-schedule-bundle` | `0.2.0-rc.2` 退役 | `upgrade-guide/v0.2.0-rc.2/schedule-bundle-retired` |
 | 子路径插件读自己的 `package.json` 取展示文案 | ≤`0.2.0-rc.2` → `0.2.1-alpha.1` **不再读** | `upgrade-guide/v0.2.0-rc.2/subpath-plugin-display-manifest` |
@@ -266,9 +277,22 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 服务 seam `ctx.deepseekChatImport`（配置 `maxSessions`/`maxUploadBytes`/`maxEntryBytes`/`maxTitleBytes`）+ 实验 bundle `@deepseek-ai/dsh-deepseek-chat-import` | `0.2.2-rc.3` | `docs/capability-seams.md`、`docs/config-catalog.md`；**加性**，默认未装，无迁移指南 |
 
 > 22 面全表连同每面的**工具名、API 名、配置键与逐条出处行号**，来自一次
-> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.1` / `bb6cdc38`**，
+> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.3` / `181d6850`**，
 > 本文只摘"引入版本"一列；**要完整清单请按上文口径重跑**，或读官方
 > `docs/subsystems/*.md` + `docs/capability-seams.md` + `docs/tool-catalog.md`。
+
+### 6.2 0.3.0 线的新增 / 重划面
+
+| 面 | 落地 | 入口 |
+|---|---|---|
+| ToolRegistry / PTC roots | `0.2.3-alpha.3` | P10；`docs/subsystems/tools.md`、`ptc-runtime.md` |
+| Session data / state map / projection | `0.2.3-alpha.4`–`0.3.0-alpha.1` | P18–P21、P33；`docs/subsystems/session.md`、`session-projection.md` |
+| Client 动态包与 React 19 | `0.2.3-alpha.3` | P11、P12；`docs/subsystems/client-modules.md` |
+| Execution host | `0.3.0-alpha.1` | P22；`docs/subsystems/exec-host.md` |
+| Agent creation registry / subagent continuable | `0.3.0-alpha.1` | P23、P24 |
+| Session panel activities | `0.3.0-alpha.1` | P32 |
+| CUA 默认开启 / `computer-use` skill / Chat 工具面 | `0.3.0-rc.3` | P28–P31；`docs/subsystems/computer-use.md` |
+| 官方 `dsh-doc` / `dsh-upgrade-plugin` skill | `0.2.2-rc.2` / `0.2.3-alpha.4` | 镜像 `packages/preset/agent-preset/skills/**` |
 
 ---
 
@@ -277,13 +301,13 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```powershell
 # 五个"最新"里的前四个
 npm view @deepseek-ai/dsh dist-tags
-# { latest: '0.2.2-rc.5', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
+# { latest: '0.3.0-rc.3', next: '0.3.0-rc.3', alpha: '0.3.0-alpha.1' }
 
 # 子包 latest 是否冻结（换包名即可）
 npm view @deepseek-ai/dsh-tools dist-tags
-# { latest: '0.0.1-rc.1', next: '0.3.0-rc.1', alpha: '0.3.0-alpha.1' }
+# { latest: '0.0.1-rc.1', next: '0.3.0-rc.3', alpha: '0.3.0-alpha.1' }
 
-# 版本/Release 计数（2026-12-13：52 / 47）
+# 版本/Release 计数（2026-12-16：54 / 49）
 npm view @deepseek-ai/dsh versions --json | ConvertFrom-Json | Measure-Object | Select-Object Count
 Invoke-RestMethod -Headers @{'User-Agent'='x'} `
   'https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100' | Measure-Object | Select-Object Count
@@ -300,9 +324,9 @@ Invoke-RestMethod -Headers @{'User-Agent'='x'} `
 dsh --version
 ```
 
-**维护节奏**：0.2.2 线在 17 天内发了 5 个 prerelease（2026-10-27 `alpha.2` → 11-03 `alpha.3` → 11-04 `rc.1` → 11-12 `rc.2` → 11-13 `rc.3`，npm 发布时刻）。每次官方发版后按
+**维护节奏**：0.3.0 线在数天内连续发布（RC 之间按天计），0.2.2 线也曾 17 天发 5 个 prerelease。每次官方发版后按
 `docs/upgrade-guide/**`（**无 index、无入链，必须主动看**）+ `docs/persistence-changes/**`
-+ GitHub Releases 三处增量更新本文件与 `guide/migration-0.2.md`。
++ GitHub Releases 三处增量更新本文件与 `guide/migration-0.3.md`（旧线仍保留在 migration-0.2）。
 
 ---
 
@@ -311,7 +335,10 @@ dsh --version
 | 文件 | 回答什么 | 形态 |
 |---|---|---|
 | **本文件** | 「哪个版本有/没有什么」「我该声明什么区间」 | **速查表 + 版本锚点** |
-| `guide/migration-0.2.md` | 「从 0.1.6 升到 0.2 世代要改什么」 | **迁移叙事 + 逐条清单** |
+| `guide/migration-0.2.md` | 「从 0.1.6 升到 0.1/0.2 世代要改什么」 | **迁移叙事 + L/K 逐条清单** |
+| `guide/migration-0.3.md` | 「从 0.2.2-rc.3 升到 0.3.0-rc.3 要改什么」 | **U/P 走廊表 + 主题入口** |
+| `guide/cordis-in-dsh.md` | 「DSH 里的 Cordis 是哪一版、哪些上游文档不能照抄」 | **内核事实表** |
+| `guide/surface-atlas.md` | 「0.3.0 的扩展点在哪、官方文档怎么找」 | **路由表** |
 
 两者双向互链。**冲突时官方原文优先**（`references/official-docs/`）；官方文档与代码冲突时
 以代码/产物为准，并**显式标注分歧**。
@@ -323,6 +350,8 @@ dsh --version
 - §6 的"引入版本"是**包/路径层面**的（首含该路径的 tag），**不是 API 层面**；面内某个具体
   函数/配置键/服务键可能更晚。精确到 API 请查官方 `docs/subsystems/*.md` 与 `docs/capability-seams.md`。
 - §6 的 `≤ rc.7` 是**下限**不是引入点：本 checkout 最老的 tag 是 `dsh-v0.1.0-rc.7`，更早只有文档没有 tag。
+- 0.3.0 的 P/U `target` 取自**首个包含该指南的 release tag**，并对 U3（Cordis wrapper 4.2.0-alpha.1）、U5（`packages/computer-use/cua-macos`）、工具注册表/React 19/emit 等关键项做了 package/tree 级核对；**不是每条都做了 API 级运行验证**。查询"某版本之后什么变了"时把 `seams --since` 的结果当线索，再用对应官方指南/实际启动确认。
+- seam 索引的覆盖边界是 `dsh-v0.3.0-rc.3`；更高版本的 `--since`/`--coverage` 返回 `unknown`，`compat` 也退出 3。不要把这个未知解释成"没有变化"。
 - `0.1.2-alpha.2` 首次出现 `dsh.configTrees`，`0.1.7-alpha.1` 又移除它——**中间是否还有变更未逐版核对**。
 - 子包 `latest` 冻结的**原因**未确认（值已实测，机制未证）。
 - `0.1.0-rc.3` / `-rc.4` 在持久化档案的 tag 清单里存在，但 live tag 列表与 npm 都没有——**原因未知**。

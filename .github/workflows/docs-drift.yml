@@ -2,10 +2,10 @@ name: docs-drift-check
 
 # Periodic freshness probe: detect when the KB's verbatim official-docs mirror
 # (references/official-docs) falls behind the upstream deepseek-harness repo.
-# The probe compares the upstream branch tip SHA against the SHA pinned in
+# The probe compares the newest upstream release tag against the tag/SHA pinned in
 # references/official-docs/SNAPSHOT.md; on drift it opens an issue. It never
 # modifies the mirror content (refresh stays a human/maintainer action via
-# scripts/sync-official-docs.ps1).
+# `node scripts/sync-official-docs.mjs --ref <tag>`).
 on:
   schedule:
     # Weekly (Mon 03:17 UTC).
@@ -21,11 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          # The detail probe below needs the pinned commit present locally so it
-          # can compare two trees. Without history it can only report the SHA
-          # mismatch, which is the report nobody acts on.
-          fetch-depth: 0
 
       - name: Probe official-docs drift
         id: drift
@@ -41,16 +36,17 @@ jobs:
         if: steps.drift.outputs.drift == 'yes'
         run: |
           git clone --filter=blob:none --no-checkout --depth 1 \
+            --branch "${{ steps.drift.outputs.newest_tag }}" \
             https://github.com/deepseek-ai/deepseek-harness.git /tmp/harness
 
       - name: Name the changed files
         id: detail
         if: steps.drift.outputs.drift == 'yes'
         run: |
-          # Clone only fetches the head; fetch the pinned commit too so both trees exist.
+          # The clone fetches the tag; fetch the pinned commit too so both trees exist.
           PINNED="$(grep -oE '^\| Source commit \| `[0-9a-f]{40}`' references/official-docs/SNAPSHOT.md | grep -oE '[0-9a-f]{40}')"
           git -C /tmp/harness fetch --depth 1 origin "$PINNED"
-          node scripts/check-docs-drift-detail.mjs --checkout /tmp/harness > drift-detail.txt || true
+          node scripts/check-docs-drift-detail.mjs --checkout /tmp/harness --commit "${{ steps.drift.outputs.newest_tag }}" > drift-detail.txt || true
           {
             echo 'detail<<DRIFT_EOF'
             head -60 drift-detail.txt
@@ -64,4 +60,4 @@ jobs:
         run: |
           gh issue create \
             --title "docs drift: references/official-docs is stale" \
-            --body "$(printf 'Upstream `deepseek-ai/deepseek-harness` (`master`) has moved while the KB mirror at `references/official-docs` is pinned to an older commit.\n\n### What changed upstream\n\n```\n%s\n```\n\nRun `pwsh -File scripts/sync-official-docs.ps1 -Ref <newest tag reported above>` to refresh the mirror to that release tag; do not hand-edit the mirror.' "${{ steps.detail.outputs.detail }}")"
+            --body "$(printf 'Upstream `deepseek-ai/deepseek-harness` newest release tag `%s` is newer than the KB mirror at `references/official-docs`.\n\n### What changed upstream\n\n```\n%s\n```\n\nRun `pwsh -File scripts/sync-official-docs.ps1 -Ref %s` to refresh the mirror to that release tag; do not hand-edit the mirror.' "${{ steps.drift.outputs.newest_tag }}" "${{ steps.detail.outputs.detail }}" "${{ steps.drift.outputs.newest_tag }}")"

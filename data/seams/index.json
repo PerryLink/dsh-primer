@@ -3,17 +3,20 @@
   "generatedFrom": {
     "guide/version-matrix.md": "§2 seams, §3 the 0.2.1-alpha.2 breaking changes, §5 session formats, §6.1 create-only seams",
     "guide/migration-0.2.md": "§13 the L1–L19 corridor, §14 the K1–K46 0.2.2 line",
-    "references/official-docs/": "verbatim mirror, pinned to dsh-v0.2.2-rc.3 (tag commit 38a6a5c9) when this index was generated; the mirror has since been refreshed to dsh-v0.3.0-rc.1 (see data/facts.json)"
+    "guide/migration-0.3.md": "U1–U13 landing records and the P1–P33 post-0.2.2 corridor",
+    "references/official-docs/": "verbatim mirror, pinned to dsh-v0.3.0-rc.3 (commit 181d6850adc0aee018af2e4d66def7f42f23e3be); data/upgrade-guides.json enumerates every guide entry"
   },
-  "measuredAt": "2026-11-14",
-  "hostBaseline": "dsh-v0.2.2-rc.3",
+  "measuredAt": "2026-12-16",
+  "hostBaseline": "dsh-v0.3.0-rc.3",
   "notes": [
-    "Every `target` value names the release in which the change LANDS, not the directory it is documented under. The official upgrade-guide directory name is the version at which the break was authored: docs/upgrade-guide/v0.2.1-alpha.1/ describes what the NEXT release removes.",
-    "`confidence` is the honest state of the evidence. `documented` = stated by an official upgrade guide or a source-verified first-tag search. `inferred` = derived from a document but not stated as a rule. `unknown` = the knowledge base does not establish it; consumers MUST treat `unknown` as 'cannot answer', never as 'no'.",
+    "Every `target` value names the release in which the change LANDS, not the directory it is documented under. The official upgrade-guide directory name is the version at which the break was authored; the next release after the line is the landing release.",
+    "`confidence` is the honest state of the evidence. `documented` = stated by an official upgrade guide or a source-verified first-tag search. `inferred` = derived from a document but not stated as a rule. `unknown` = the knowledge base does not establish it; consumers MUST treat `unknown` as \"cannot answer\", never as \"no\".",
     "`targets` is the corpus a scanner must inspect to find a violation. It is a hint, not a guarantee: a scanner that cannot resolve the target must report `unknown`, not `pass`. This mirrors the verdict discipline in guide/family-toolchain.md §2.1, where an unevaluated check must never be rendered as a pass.",
     "Detectability is limited. A change that only breaks at runtime for a given configuration cannot be proven by static inspection, and a data-loss hazard cannot be detected at all. Those records carry `detectable: false` plus the reason, so no consumer can quietly upgrade them to a pass.",
-    "The 0.2.2 line is recorded as the K corridor: K1–K22 land in 0.2.2-alpha.3, K23–K27 in 0.2.2-rc.1, K28–K46 in 0.2.2-rc.2. All 46 are inside the rc.3 release tag (docs/upgrade-guide/{v0.2.2-alpha.2,v0.2.2-alpha.3,v0.2.2-rc.1}), so the rc.3 baseline includes them.",
-    "`unreleased` lists the 13 guides authored at v0.2.2-rc.2. They exist only on master after the rc.3 tag, so they are NOT rc.3 changes and carry no landing version; consumers must not count them as present in 0.2.2-rc.3."
+    "The 0.2.2 line is recorded as the K corridor: K1–K22 land in 0.2.2-alpha.3, K23–K27 in 0.2.2-rc.1, K28–K46 in 0.2.2-rc.2. All 46 are inside the rc.3 release tag, so the rc.3 baseline includes them.",
+    "U1–U13 are the thirteen guides authored under v0.2.2-rc.2. Their landing targets are now recorded (0.2.3-alpha.1 for most, 0.2.3-alpha.2 for U3 and 0.3.0-rc.2 for U5); they are no longer a separate unreleased list.",
+    "P1–P33 record the highest-impact changes authored from v0.2.2-rc.3 through v0.3.0-rc.2. The whole window, including the guides not structured here, is enumerated by data/upgrade-guides.json; run `seams --coverage` for the unindexed list.",
+    "The seam hostBaseline is dsh-v0.3.0-rc.3. The guide manifest and this index cite the same mirror commit (181d6850adc0aee018af2e4d66def7f42f23e3be)."
   ],
   "seams": [
     {
@@ -1467,6 +1470,1266 @@
         "window-drag-regions"
       ],
       "undetectableReason": "A missing window-region declaration only breaks drag behavior in the rendered macOS client; the declaration is runtime UI metadata, not a load-time contract."
+    },
+    {
+      "id": "U1",
+      "title": "Client module metadata",
+      "kind": "build-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/client-module-metadata/guide.md",
+      "removed": [],
+      "replacement": "Rebuild custom Client bundles with the matching clientBundle preset and move stylesheet text into meta descriptors.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Client artifact metadata and CSS lifecycle are build/render-time behavior; no single source token proves that a bundle was rebuilt with the new metadata.",
+      "confidence": "documented",
+      "ids": [
+        "client-module-metadata"
+      ]
+    },
+    {
+      "id": "U2",
+      "title": "Token Provider and route admission migration",
+      "kind": "api-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/connection-page-peer/guide.md",
+      "removed": [
+        "BrowserAuth",
+        "authorizeIndex",
+        "authenticatedUrl",
+        "requestRejection",
+        "ConnectionRequestRejection",
+        "createPeer.socketOwned",
+        "ConnectionAdmission",
+        "admitConnection"
+      ],
+      "replacement": "Mount @deepseek-ai/dsh-host-authentication-token, declare webServer auth policies, and use admitConnection instead of requestRejection.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "cordis.yml",
+        "cordis.patch.yml",
+        "package.json"
+      ],
+      "needles": [
+        "BrowserAuth",
+        "authorizeIndex",
+        "authenticatedUrl",
+        "requestRejection",
+        "ConnectionRequestRejection",
+        "createPeer.socketOwned",
+        "ConnectionAdmission",
+        "admitConnection"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "connection-page-peer"
+      ]
+    },
+    {
+      "id": "U3",
+      "title": "`ctx[Context.root]` replaces `ctx.root`, and service intercept metadata is renamed",
+      "kind": "api-renamed",
+      "target": "0.2.3-alpha.2",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cordis-root-and-intercept-metadata/guide.md",
+      "removed": [
+        "ctx.root",
+        "Service.config",
+        "Service.resolveConfig",
+        "Config.merge",
+        "symbols.metadata",
+        "Symbol.for(\"cordis.metadata\")"
+      ],
+      "replacement": "Use ctx[Context.root], Service.metadata, resolveIntercept(), mergeIntercept(), and symbols.decorator; set intercepts with ctx.intercept().",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "ctx.root",
+        "Service.config",
+        "Service.resolveConfig",
+        "Config.merge",
+        "Symbol.for('cordis.metadata')"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "note": "Cordis wrapper 4.2.0-alpha.1, which carries upstream 4.0.0-rc.12, first appears in dsh-v0.2.3-alpha.2. The guide was authored under v0.2.2-rc.2.",
+      "ids": [
+        "cordis-root-and-intercept-metadata"
+      ]
+    },
+    {
+      "id": "U4",
+      "title": "CUA gives Agents without a preset `cua_run_code`",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-agents-without-preset/guide.md",
+      "removed": [],
+      "replacement": "Set agentPreset:false on the provider to keep raw cua, or disable the provider or Computer Use bundle for those Agents.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Whether a composition creates Agents without a preset and which agentPreset value a provider carries is runtime composition state; no source token proves it.",
+      "confidence": "documented",
+      "ids": [
+        "cua-agents-without-preset"
+      ]
+    },
+    {
+      "id": "U5",
+      "title": "macOS Computer Use provider name",
+      "kind": "package-renamed",
+      "target": "0.3.0-rc.2",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-macos-provider/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-experimental-cua-macos",
+        "experimental-cua-macos",
+        "bundle entry id cua"
+      ],
+      "replacement": "Use @deepseek-ai/dsh-cua-macos, plugin name cua-macos, and entry id cua-macos. Keep the existing provider config.",
+      "targets": [
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml",
+        "src/**/*.ts",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-experimental-cua-macos",
+        "experimental-cua-macos",
+        "id: cua"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "note": "The guide was authored under v0.2.2-rc.2, but the renamed package @deepseek-ai/dsh-cua-macos first appears in package tree 0.3.0-rc.2.",
+      "ids": [
+        "cua-macos-provider"
+      ]
+    },
+    {
+      "id": "U6",
+      "title": "macOS CUA isolates unavailable AX branches",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-partial-observations/guide.md",
+      "removed": [],
+      "replacement": "Preserve hasUnreadableElements, display unknown branches, and handle AX_OBSERVATION_UNAVAILABLE separately from STALE_SNAPSHOT.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Partial accessibility observations and error identity are produced by the macOS provider at runtime; a source token does not prove a consumer handles them.",
+      "confidence": "documented",
+      "ids": [
+        "cua-partial-observations"
+      ]
+    },
+    {
+      "id": "U7",
+      "title": "DeepSeek image upload timeout",
+      "kind": "config-default-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/deepseek-files-timeout/guide.md",
+      "removed": [],
+      "replacement": "Set filesApiTimeoutMs:60000 on the DeepSeek provider when the previous upload deadline is required.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "A changed default timeout and upload retry cadence are runtime behavior; a missing config value is not by itself a source defect.",
+      "confidence": "documented",
+      "ids": [
+        "deepseek-files-timeout"
+      ]
+    },
+    {
+      "id": "U8",
+      "title": "Experimental plugin failures carry error codes",
+      "kind": "api-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/experimental-tool-error-codes/guide.md",
+      "removed": [
+        "NativeError extending Error",
+        "OarFailure.stage",
+        "OarFailure.category",
+        "SessionResources.dispose() rejecting with AggregateError"
+      ],
+      "replacement": "Read OarFailure codes from error.code, treat StagehandDrainError as a StagehandError, and catch BrowserSessionError for dispose failures.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "OarFailure",
+        "StagehandDrainError",
+        "BROWSER_CLEANUP_FAILED"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "experimental-tool-error-codes"
+      ]
+    },
+    {
+      "id": "U9",
+      "title": "Update removed package subpath imports",
+      "kind": "export-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/package-export-cleanup/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-commands/brand",
+        "@deepseek-ai/dsh-browser-use/brand",
+        "@deepseek-ai/dsh-computer-use/brand",
+        "@deepseek-ai/dsh-jobs/brand",
+        "@deepseek-ai/dsh-llm/brand",
+        "@deepseek-ai/dsh-tools/presentation",
+        "@deepseek-ai/dsh-file-reference-local/search"
+      ],
+      "replacement": "Import identifier types from the /types entries, use brandString from @deepseek-ai/dsh-brand for provider-name constructors, and use the fileReferences service.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-commands/brand",
+        "@deepseek-ai/dsh-browser-use/brand",
+        "@deepseek-ai/dsh-computer-use/brand",
+        "@deepseek-ai/dsh-jobs/brand",
+        "@deepseek-ai/dsh-llm/brand",
+        "@deepseek-ai/dsh-tools/presentation",
+        "@deepseek-ai/dsh-file-reference-local/search"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "package-export-cleanup"
+      ]
+    },
+    {
+      "id": "U10",
+      "title": "Python PTC removal",
+      "kind": "package-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/python-ptc-removal/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-experimental-ptc-runtime-python",
+        "jsonSchemaToPy",
+        "renderToolsSdkPy",
+        "PORTABLE_RESERVED_WORDS",
+        "DUNDER_MEMBER"
+      ],
+      "replacement": "Use @deepseek-ai/dsh-ptc-runtime-node and TypeScript PTC programs; use renderToolsSdk and RESERVED_BINDING_WORDS.",
+      "targets": [
+        "cordis.yml",
+        "cordis.patch.yml",
+        "package.json",
+        "src/**/*.ts",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-experimental-ptc-runtime-python",
+        "jsonSchemaToPy",
+        "renderToolsSdkPy",
+        "PORTABLE_RESERVED_WORDS",
+        "DUNDER_MEMBER"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "python-ptc-removal"
+      ]
+    },
+    {
+      "id": "U11",
+      "title": "Session status moves to `@deepseek-ai/dsh-client-ui-session-status`",
+      "kind": "resource-moved",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/session-status-package/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-client-ui-session/client SessionStatus exports",
+        "useSessionStatus root hook on ui-session",
+        "ctx.uiSession.sessionStatus without injection"
+      ],
+      "replacement": "Import SessionStatus and useSessionStatus from @deepseek-ai/dsh-client-ui-session-status/client and inject uiSession.sessionStatus.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-client-ui-session/client",
+        "ctx.uiSession.sessionStatus",
+        "useSessionStatus"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "session-status-package"
+      ]
+    },
+    {
+      "id": "U12",
+      "title": "Shared search filter replaces rankByName and searchMode",
+      "kind": "api-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shared-search-filter/guide.md",
+      "removed": [
+        "rankByName",
+        "PopupSearchMode",
+        "searchMode"
+      ],
+      "replacement": "Use TextSearchIndex from @deepseek-ai/dsh-util-text-search and remove searchMode from popupSelect specs.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "rankByName",
+        "PopupSearchMode",
+        "searchMode"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "shared-search-filter"
+      ]
+    },
+    {
+      "id": "U13",
+      "title": "Shell and read_image failures use consolidated error codes",
+      "kind": "api-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.2",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shell-fs-tool-error-codes/guide.md",
+      "removed": [
+        "JOB_BACKGROUND_DISABLED",
+        "IMAGE_UNSUPPORTED_MODEL",
+        "SANDBOX_ESCALATION_UNAVAILABLE for unadvertised shell arguments",
+        "SANDBOX_ESCALATION_INVALID_ARGUMENT"
+      ],
+      "replacement": "Expect ToolArgsError / INVALID_ARGS for unadvertised shell arguments and MODEL_DOES_NOT_SUPPORT_IMAGES for unsupported image routes; remove JOB_BACKGROUND_DISABLED.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "JOB_BACKGROUND_DISABLED",
+        "IMAGE_UNSUPPORTED_MODEL",
+        "SANDBOX_ESCALATION_UNAVAILABLE",
+        "SANDBOX_ESCALATION_INVALID_ARGUMENT"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "shell-fs-tool-error-codes"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "One Cordis inspection tool replaces the list/query pair",
+      "kind": "tool-renamed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.3",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/cordis-inspect-tool/guide.md",
+      "removed": [
+        "tool cordis_inspect_list",
+        "tool cordis_inspect_query"
+      ],
+      "replacement": "Call cordis_inspect({}) for the provider directory and cordis_inspect({ query: {...} }) for one provider method.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "**/*.md"
+      ],
+      "needles": [
+        "cordis_inspect_list",
+        "cordis_inspect_query"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "cordis-inspect-tool"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "The working_directory tool and subagent cwd are removed",
+      "kind": "tool-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.3",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/working-directory-tool-removed/guide.md",
+      "removed": [
+        "model tool working_directory",
+        "package @deepseek-ai/dsh-tool-working-directory",
+        "row tool-working-directory",
+        "subagent parameter cwd"
+      ],
+      "replacement": "Use relative or absolute paths and bash/pwsh workdir; use enter_worktree/exit_worktree for worktrees; Host code can pass cwd to ctx.subagents.start().",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "**/*.md",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "tool-working-directory",
+        "@deepseek-ai/dsh-tool-working-directory",
+        "working_directory"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "working-directory-tool-removed"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Settings → Built-in plugins section and settings.plugins.tab slot are removed",
+      "kind": "ui-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.3",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/settings-section-plugins-page/guide.md",
+      "removed": [
+        "settings.plugins.tab slot",
+        "SettingsPluginsTabOwnerProps",
+        "@deepseek-ai/dsh-client-ui-settings-plugins",
+        "@deepseek-ai/dsh-client-ui-settings-plugin-inventory"
+      ],
+      "replacement": "Move settings contributions to settings.section pages or Plugins page slots such as plugins.bundle.config; use the Plugins page instead of the removed section.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "settings.plugins.tab",
+        "SettingsPluginsTabOwnerProps",
+        "@deepseek-ai/dsh-client-ui-settings-plugins",
+        "@deepseek-ai/dsh-client-ui-settings-plugin-inventory"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "settings-section-plugins-page"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "The base profile bundle gains an upstream-skills row that stays pending when the skill row is disabled",
+      "kind": "bundle-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.3",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/upstream-skills-base-row/guide.md",
+      "removed": [],
+      "replacement": "Disable the new upstream-skills row beside any composition that disables the skill row.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The problem appears only when a particular composition disables the skill row while leaving the new step enabled; that is composition inspection, not a source token.",
+      "confidence": "documented",
+      "ids": [
+        "upstream-skills-base-row"
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "Loader validates entry options and Include parses YAML 1.2",
+      "kind": "validation-added",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.3",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.3/cordis-loader-entry-validation/guide.md",
+      "removed": [
+        "js-yaml JSON-schema parsing for Include",
+        "applyEntryPatches returning the entry list",
+        "js-yaml YAMLException from parseEntryYaml"
+      ],
+      "replacement": "Write binary integers in decimal or hexadecimal, add config:[] to group:true rows, read applyEntryPatches(...).data, and catch yaml YAMLError.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.js",
+        "cordis.yml",
+        "cordis.patch.yml",
+        "package.json"
+      ],
+      "needles": [
+        "applyEntryPatches",
+        "YAMLException",
+        "js-yaml"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "cordis-loader-entry-validation"
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "System sections and custom integrations require accumulating section updates",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.5",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/system-prompt-integrations/guide.md",
+      "removed": [
+        "complete system/message prompts as the only system input",
+        "custom loops calling systemMessages directly"
+      ],
+      "replacement": "Accumulate section updates, consume PromptAssembly.systemUpdates(retry), and keep section names stable while their instructions apply.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Prompt assembly and section retirement are runtime transcript behavior; an unchanged source can still send a different sequence because of composition or compaction.",
+      "confidence": "documented",
+      "ids": [
+        "system-prompt-integrations"
+      ]
+    },
+    {
+      "id": "P7",
+      "title": "Node PTC runs the scoped REPL by default",
+      "kind": "default-changed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.5",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/ptc-default-scoped-repl/guide.md",
+      "removed": [
+        "executionMode default per-call",
+        "top-level return in run_code programs"
+      ],
+      "replacement": "Set executionMode: per-call to keep fresh-process function bodies, or write scoped-REPL programs with a final expression and await import().",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The default execution mode and the syntax accepted by generated programs are runtime properties; a plugin without an explicit setting looks the same in source.",
+      "confidence": "documented",
+      "ids": [
+        "ptc-default-scoped-repl"
+      ]
+    },
+    {
+      "id": "P8",
+      "title": "`ctx.sessionQuery.inspectSession` is removed",
+      "kind": "api-removed",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.5",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/session-query-inspect-session-removed/guide.md",
+      "removed": [
+        "ctx.sessionQuery.inspectSession()"
+      ],
+      "replacement": "Use ctx.sessionQuery.observeSession() and read observation.projections.values[key].",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "inspectSession"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "session-query-inspect-session-removed"
+      ]
+    },
+    {
+      "id": "P9",
+      "title": "One bundled `office` skill replaces the Office format skills",
+      "kind": "resource-moved",
+      "target": "0.2.3-alpha.1",
+      "authoredIn": "0.2.2-rc.5",
+      "doc": "docs/upgrade-guide/v0.2.2-rc.5/office-single-skill/guide.md",
+      "removed": [
+        "office-docx skill",
+        "office-pptx skill",
+        "office-xlsx skill",
+        "office-docx activation default"
+      ],
+      "replacement": "Use the office skill; define a skill named office to override it and list any custom activation skill in the tool-office row.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.md",
+        "**/*.md",
+        "cordis.yml",
+        "cordis.patch.yml",
+        "package.json"
+      ],
+      "needles": [
+        "office-docx",
+        "office-pptx",
+        "office-xlsx"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "office-single-skill"
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "Tool executors become root tool registries",
+      "kind": "api-changed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.md",
+      "removed": [
+        "setExecutor()",
+        "ToolExecutor",
+        "TOOL_EXECUTOR_UNAVAILABLE",
+        "createRunCodeTool()",
+        "RunCodeConfig",
+        "tool-executor-native",
+        "tool-executor-ptc",
+        "ToolDefinition.guidance without a registry root"
+      ],
+      "replacement": "Use setRoot(registry), ToolRegistry (register/include/get/getAll), native-tool-registry / ptc-tool-registry rows, and ToolDefinition.guidance.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "setExecutor",
+        "TOOL_EXECUTOR_UNAVAILABLE",
+        "createRunCodeTool",
+        "RunCodeConfig",
+        "@deepseek-ai/dsh-tool-executor-native",
+        "@deepseek-ai/dsh-tool-executor-ptc",
+        "tool-executor-native",
+        "tool-executor-ptc"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "tool-registry-roots"
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "Three Client packages become immediately dynamic plugin packages",
+      "kind": "mechanism-changed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins/guide.md",
+      "removed": [
+        "static linking of ui-slots, ui-primitives and ui-dockkit",
+        "package-root browser ESM with __$dsh_client_module_manifest"
+      ],
+      "replacement": "Use <package>/client for values, types and declare module; list the three rows before ui-renderer in a full Web composition.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Package-root browser imports keep a compatibility commitment; the hard breaks are composition rows and Node-side test/module assumptions, which need composition inspection rather than a token.",
+      "confidence": "documented",
+      "ids": [
+        "client-packages-dynamic-plugins"
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "Client plugins run on React 19",
+      "kind": "dependency-changed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/react-19-client-runtime/guide.md",
+      "removed": [
+        "React 18 runtime",
+        "ReactDOM.render",
+        "findDOMNode",
+        "unmountComponentAtNode",
+        "react-dom/test-utils",
+        "global JSX namespace"
+      ],
+      "replacement": "Use React 19: createRoot, act from react, refs from props, and react/react-dom ^19.3.1 with @types/react ~19.3.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json"
+      ],
+      "needles": [
+        "ReactDOM.render",
+        "findDOMNode",
+        "unmountComponentAtNode",
+        "react-dom/test-utils",
+        "\"react\": \"^18",
+        "\"@types/react\": \"~18"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "react-19-client-runtime"
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "Bundle plugin rows load their bundle package",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/bundle-row-package-selection/guide.md",
+      "removed": [
+        "a profile node_modules copy replacing a bundle row package"
+      ],
+      "replacement": "Declare the package in the bundle dependencies to select that copy, or disable the row and insert a path-named row in the profile patch.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Resolution depends on which bundle is first in dsh.profile.bundles and where its dependency is installed; the same source can resolve differently after an install.",
+      "confidence": "documented",
+      "ids": [
+        "bundle-row-package-selection"
+      ]
+    },
+    {
+      "id": "P14",
+      "title": "Resuming a Session from a custom headless profile needs the agent preset registry",
+      "kind": "config-changed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/headless-session-preset/guide.md",
+      "removed": [
+        "--session-id resume without the agentPresets service"
+      ],
+      "replacement": "Enable the agent-preset-registry row in the profile or add @deepseek-ai/dsh-agent-preset-registry to its dependencies.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The failure only occurs when a custom profile resumes by --session-id; the plugin source looks unchanged and the composition decides whether the registry row exists.",
+      "confidence": "documented",
+      "ids": [
+        "headless-session-preset"
+      ]
+    },
+    {
+      "id": "P15",
+      "title": "dsh-tool-office becomes dsh-tool-document with document_* tools",
+      "kind": "tool-renamed",
+      "target": "0.2.3-alpha.3",
+      "authoredIn": "0.2.3-alpha.2",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.2/office-tools-renamed-document/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-tool-office",
+        "row tool-office",
+        "office_render",
+        "office_convert",
+        "office_recalculate"
+      ],
+      "replacement": "Use @deepseek-ai/dsh-tool-document, row id tool-document, and document_render / document_convert / document_recalculate.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-tool-office",
+        "tool-office",
+        "office_render",
+        "office_convert",
+        "office_recalculate"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "office-tools-renamed-document"
+      ]
+    },
+    {
+      "id": "P16",
+      "title": "ctx.emit() isolates listener errors",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.4",
+      "authoredIn": "0.2.3-alpha.3",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-emit-error-isolation/guide.md",
+      "removed": [
+        "first throwing emit listener aborting later listeners",
+        "raw listener error as the emit failure"
+      ],
+      "replacement": "Catch AggregateError and read error.errors; do not rely on a failing listener stopping the remaining listeners.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The change is in event dispatch semantics at runtime; whether a plugin relied on the old first-failure behavior is not visible in a token scan.",
+      "confidence": "documented",
+      "ids": [
+        "cordis-emit-error-isolation"
+      ]
+    },
+    {
+      "id": "P17",
+      "title": "A removed listener no longer runs in an active dispatch",
+      "kind": "behavior-changed",
+      "target": "0.2.3-alpha.4",
+      "authoredIn": "0.2.3-alpha.3",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/cordis-listener-removal-snapshot/guide.md",
+      "removed": [
+        "removed listener still running in the current dispatch"
+      ],
+      "replacement": "Do work before disposing a listener if it must happen in the same dispatch; do not rely on removed waterfall listeners.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Listener removal during an active dispatch is an event-ordering property; a static token cannot prove whether a particular runtime removal precedes its turn.",
+      "confidence": "documented",
+      "ids": [
+        "cordis-listener-removal-snapshot"
+      ]
+    },
+    {
+      "id": "P18",
+      "title": "Mount @deepseek-ai/dsh-session-store to provide ctx.sessions",
+      "kind": "mechanism-changed",
+      "target": "0.2.3-alpha.4",
+      "authoredIn": "0.2.3-alpha.3",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-session as a plugin row",
+        "/surface, /fork and /locale/*.json package entries"
+      ],
+      "replacement": "Name @deepseek-ai/dsh-session-store in the session row; import Session and SessionStore values from it.",
+      "targets": [
+        "cordis.yml",
+        "cordis.patch.yml",
+        "**/*.yml",
+        "**/*.yaml"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-session"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "session-store-package"
+      ]
+    },
+    {
+      "id": "P19",
+      "title": "Agent sessions are created, opened and forked through Session data",
+      "kind": "api-changed",
+      "target": "0.2.3-alpha.4",
+      "authoredIn": "0.2.3-alpha.3",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.3/session-data-package/guide.md",
+      "removed": [
+        "AgentLoop without a sessionData provider",
+        "AgentFactory without createFromData"
+      ],
+      "replacement": "Mount @deepseek-ai/dsh-session-data-persisted, use ctx.sessionData, and implement createFromData and observation data on custom factories.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The break appears when a custom composition omits the new provider or implements a factory interface; whether the interface is satisfied is a type/runtime property, not a token.",
+      "confidence": "documented",
+      "ids": [
+        "session-data-package"
+      ]
+    },
+    {
+      "id": "P20",
+      "title": "Session state is registered and read through ctx.sessionData",
+      "kind": "api-changed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.md",
+      "removed": [
+        "data.evaluateState(definition)",
+        "sessionProjections.checkpoint()",
+        "sessionProjectionCache.cachedSnapshot()",
+        "sessionProjections.hydrate()",
+        "registry.hydrate()",
+        "ProjectionCheckpoint",
+        "ProjectionCheckpointRow"
+      ],
+      "replacement": "Mount a sessionData provider, register with ctx.sessionData.register(definition), read stateOf()/getState(), and use getProjectionsFromCache() for cached reads.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "evaluateState",
+        "cachedSnapshot",
+        "viewCheckpoint",
+        "restoreFloor",
+        "hydratePrepared"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "session-state-map"
+      ]
+    },
+    {
+      "id": "P21",
+      "title": "getProjectionsFromCache replaces cachedPredecessorTitle on the projection cache",
+      "kind": "api-removed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md",
+      "removed": [
+        "ctx.sessionProjectionCache.cachedPredecessorTitle(header)"
+      ],
+      "replacement": "Use ctx.sessionProjections.getProjectionsFromCache(header, ['title'], { acceptLowerFormatVersion: true }).",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "cachedPredecessorTitle"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "projection-cache-cached-snapshot-options"
+      ]
+    },
+    {
+      "id": "P22",
+      "title": "Tool execution environment renamed to execution host",
+      "kind": "package-renamed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-environment",
+        "@deepseek-ai/dsh-environment-local",
+        "@deepseek-ai/dsh-environment-ssh",
+        "@deepseek-ai/dsh-environment-ssh-config",
+        "@deepseek-ai/dsh-tool-environment",
+        "@deepseek-ai/dsh-client-ui-environment",
+        "@deepseek-ai/dsh-fs-env",
+        "ctx.environments",
+        "workingDirectoryEnvironment projection",
+        "toolEnvironment projection"
+      ],
+      "replacement": "Use the exec-host packages, ctx.execHosts, tool-exec-host, ctx.toolExecHosts, ctx.execHostOption, and the workingDirectoryHost / toolExecHost projections.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-environment",
+        "@deepseek-ai/dsh-environment-local",
+        "@deepseek-ai/dsh-environment-ssh",
+        "@deepseek-ai/dsh-environment-ssh-config",
+        "@deepseek-ai/dsh-tool-environment",
+        "@deepseek-ai/dsh-client-ui-environment",
+        "@deepseek-ai/dsh-fs-env",
+        "ctx.environments",
+        "workingDirectoryEnvironment",
+        "toolEnvironment"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "exec-host-rename"
+      ]
+    },
+    {
+      "id": "P23",
+      "title": "Agent creation and launcher identities move to ctx.agents",
+      "kind": "api-changed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.md",
+      "removed": [
+        "AgentLoop.createAgent()",
+        "AgentLoop.resume()",
+        "AgentLoop.createFromData()",
+        "CONFIGURED_AGENT_IDENTITIES_KEY",
+        "LauncherAgentIdentity",
+        "ConfiguredAgentIdentities",
+        "ctx.configuredAgentIdentities"
+      ],
+      "replacement": "Call ownerCtx.agents.create()/resume()/createFromData() and remove the configured-agent identity mechanism.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "ctx.agentLoop.createAgent",
+        "ctx.agentLoop.resume",
+        "ctx.agentLoop.createFromData",
+        "CONFIGURED_AGENT_IDENTITIES_KEY",
+        "ConfiguredAgentIdentities",
+        "configuredAgentIdentities",
+        "LauncherAgentIdentity"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "agent-creation-registry"
+      ]
+    },
+    {
+      "id": "P24",
+      "title": "Local subagent providers declare continuable",
+      "kind": "api-changed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider/guide.md",
+      "removed": [
+        "SubagentProvider.prepareContinuable()",
+        "ContinuableCreateRequest",
+        "ContinuableCreateSpec",
+        "childSessionMeta isSeeded argument"
+      ],
+      "replacement": "Set continuable = true, set inheritsParentContext explicitly, drop the isSeeded argument, and let the manager create children.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "prepareContinuable",
+        "ContinuableCreateRequest",
+        "ContinuableCreateSpec"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "subagent-continuable-provider"
+      ]
+    },
+    {
+      "id": "P25",
+      "title": "Current working directory moves to @deepseek-ai/dsh-working-directory-context",
+      "kind": "mechanism-changed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md",
+      "removed": [],
+      "replacement": "Mount @deepseek-ai/dsh-working-directory-context after working-directory and system-prompt in custom compositions.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The missing prompt line and directory check appear only when a custom composition omits the new plugin; a source scan cannot see a row that should be present.",
+      "confidence": "documented",
+      "ids": [
+        "working-directory-context-plugin"
+      ]
+    },
+    {
+      "id": "P26",
+      "title": "Declarative agent config is removed from dsh-agent-loop",
+      "kind": "config-key-removed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config/guide.md",
+      "removed": [
+        "agent-loop config.agents array",
+        "agent-loop/config-start-failed event"
+      ],
+      "replacement": "Remove agents: from agent-loop rows, create and resume Agents through ctx.agents, and handle the create/resume rejection in the owning plugin.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "agent-loop/config-start-failed"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "declarative-agent-config"
+      ]
+    },
+    {
+      "id": "P27",
+      "title": "@deepseek-ai/dsh-client-ui-rewind removed",
+      "kind": "package-removed",
+      "target": "0.3.0-rc.1",
+      "authoredIn": "0.3.0-alpha.1",
+      "doc": "docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-client-ui-rewind",
+        "ctx.rewind",
+        "rewind Remote",
+        "rewind bundle row"
+      ],
+      "replacement": "Remove the bundle from dsh.profile.bundles and any rewind row or import; origin rewind Sessions remain readable.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-client-ui-rewind",
+        "ctx.rewind",
+        "rewind.rewind"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "client-ui-rewind-removed"
+      ]
+    },
+    {
+      "id": "P28",
+      "title": "Computer use is a built-in plugin setting",
+      "kind": "bundle-retired",
+      "target": "0.3.0-rc.2",
+      "authoredIn": "0.3.0-rc.1",
+      "doc": "docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md",
+      "removed": [
+        "@deepseek-ai/dsh-cua-bundle",
+        "cua-bundle patch"
+      ],
+      "replacement": "Use the ui-cua built-in setting (ui-cua.enabled) or @deepseek-ai/dsh-web-app/cua.patch.yml.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js",
+        "package.json",
+        "cordis.yml",
+        "cordis.patch.yml"
+      ],
+      "needles": [
+        "@deepseek-ai/dsh-cua-bundle",
+        "cua-bundle"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "cua-bundle-retired"
+      ]
+    },
+    {
+      "id": "P29",
+      "title": "Computer use is on by default",
+      "kind": "config-default-changed",
+      "target": "0.3.0-rc.3",
+      "authoredIn": "0.3.0-rc.2",
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md",
+      "removed": [
+        "ui-cua.enabled default false"
+      ],
+      "replacement": "Set ui-cua.enabled: false in the profile patch or use the Computer use switch in built-in plugin settings.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The change is a default value in the built-in profile composition; a profile patch that omits the field looks the same before and after.",
+      "confidence": "documented",
+      "ids": [
+        "cua-default-enabled"
+      ]
+    },
+    {
+      "id": "P30",
+      "title": "Computer Use offers the computer-use skill by default",
+      "kind": "default-changed",
+      "target": "0.3.0-rc.3",
+      "authoredIn": "0.3.0-rc.2",
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/computer-use-skill/guide.md",
+      "removed": [
+        "offerSkill default false"
+      ],
+      "replacement": "Set offerSkill:false on the provider to keep the previous behavior, or keep a project-level computer-use skill to override the bundled one.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Skill precedence and the provider default are resolved at runtime; a skill with the same name may come from the user, a project, or the bundled provider.",
+      "confidence": "documented",
+      "ids": [
+        "computer-use-skill"
+      ]
+    },
+    {
+      "id": "P31",
+      "title": "Chat mode tools and working directory context",
+      "kind": "behavior-changed",
+      "target": "0.3.0-rc.3",
+      "authoredIn": "0.3.0-rc.2",
+      "doc": "docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md",
+      "removed": [
+        "Chat mode exposing plugin tools",
+        "Chat current working directory line"
+      ],
+      "replacement": "Use Standard mode for other tools, and update preset-chat.config.plugins if a profile replaces the built-in list.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "The tool list is assembled from the current composition and the active preset; a static scan cannot see which tools Chat offers in a given profile.",
+      "confidence": "documented",
+      "ids": [
+        "chat-tools"
+      ]
+    },
+    {
+      "id": "P32",
+      "title": "Session panel activity registrations use sessionPanelActivities",
+      "kind": "api-renamed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md",
+      "removed": [
+        "ctx.sessionActivities",
+        "SessionActivities.registerSource",
+        "SessionActivitySource",
+        "SessionActivityStatus",
+        "SessionPanelProps and related component type re-exports"
+      ],
+      "replacement": "Use ctx.sessionPanelActivities and SessionPanelActivity types; use SessionPanelSectionOwnerProps and the SessionPanelActivityItem* owner props.",
+      "targets": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.js"
+      ],
+      "needles": [
+        "sessionActivities",
+        "SessionActivities",
+        "SessionActivitySource",
+        "SessionActivityStatus"
+      ],
+      "detectable": true,
+      "confidence": "documented",
+      "ids": [
+        "session-panel-activities-api"
+      ]
+    },
+    {
+      "id": "P33",
+      "title": "Projection change feeds publish per driven event",
+      "kind": "behavior-changed",
+      "target": "0.3.0-alpha.1",
+      "authoredIn": "0.2.3-alpha.4",
+      "doc": "docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.md",
+      "removed": [
+        "one frame per appended event",
+        "prior read suppressing an event frame"
+      ],
+      "replacement": "Treat frame seq as the watermark, read final values from one frame per batch, and accept one initial frame per client-visible unit.",
+      "targets": [],
+      "detectable": false,
+      "undetectableReason": "Frame counts and watermarks are runtime behaviour of the projection registry; the same subscriber source can see different frames after an upgrade.",
+      "confidence": "documented",
+      "ids": [
+        "session-projection-publication"
+      ]
     }
   ],
   "capabilities": [
@@ -1701,125 +2964,6 @@
       "introducedIn": "removed in dsh-v0.2.1-alpha.1",
       "anchor": "S4",
       "confidence": "documented"
-    }
-  ],
-  "unreleased": [
-    {
-      "id": "U1",
-      "title": "Client module metadata",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/client-module-metadata/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U2",
-      "title": "Token Provider and route admission migration",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/connection-page-peer/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U3",
-      "title": "`ctx[Context.root]` replaces `ctx.root`, and service intercept metadata is renamed",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cordis-root-and-intercept-metadata/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U4",
-      "title": "CUA gives Agents without a preset `cua_run_code`",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-agents-without-preset/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U5",
-      "title": "macOS Computer Use provider name",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-macos-provider/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U6",
-      "title": "macOS CUA isolates unavailable AX branches",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/cua-partial-observations/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U7",
-      "title": "DeepSeek image upload timeout",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/deepseek-files-timeout/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U8",
-      "title": "Experimental plugin failures carry error codes",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/experimental-tool-error-codes/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U9",
-      "title": "Update removed package subpath imports",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/package-export-cleanup/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U10",
-      "title": "Python PTC removal",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/python-ptc-removal/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U11",
-      "title": "Session status moves to `@deepseek-ai/dsh-client-ui-session-status` and completion reminders follow Host reading records",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/session-status-package/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U12",
-      "title": "Shared search filter replaces rankByName and searchMode",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shared-search-filter/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
-    },
-    {
-      "id": "U13",
-      "title": "Shell and read_image failures use consolidated error codes",
-      "authoredIn": "0.2.2-rc.2",
-      "landing": "after 0.2.2-rc.3 (not part of the rc.3 release tag; next release)",
-      "doc": "docs/upgrade-guide/v0.2.2-rc.2/shell-fs-tool-error-codes/guide.md",
-      "confidence": "documented",
-      "note": "Authored at v0.2.2-rc.2 and merged to master after the rc.3 tag. Do not count it as an rc.3 change."
     }
   ]
 }

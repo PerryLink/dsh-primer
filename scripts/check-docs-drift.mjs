@@ -35,9 +35,12 @@ const failOnDrift = argv.includes('--fail-on-drift')
 const repo = flag('--repo', 'https://github.com/deepseek-ai/deepseek-harness.git')
 const snapshotPath = join(root, flag('--snapshot', 'references/official-docs/SNAPSHOT.md'))
 
-const emit = (driftState) => {
+const emit = (driftState, newestTag = '') => {
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `drift=${driftState}\n`)
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `drift=${driftState}\n${newestTag ? `newest_tag=${newestTag}\n` : ''}`,
+    )
   }
 }
 
@@ -106,7 +109,7 @@ if (result.state === 'fresh') {
     console.log(`pinned (SNAPSHOT.md): ${result.pinnedRef} @ ${result.pinnedCommit}`)
     console.log('FRESH: references/official-docs is pinned to the newest official release tag')
   }
-  emit('no')
+  emit('no', result.upstreamRef)
   process.exit(0)
 }
 
@@ -117,5 +120,5 @@ else {
   console.log(`DRIFT: ${result.message ?? 'a newer official release tag exists than the one mirrored'}`)
   console.log(`Action: run  node scripts/sync-official-docs.mjs --ref ${result.upstreamRef}  to refresh the mirror (do not hand-edit it; the pwsh script is the Windows equivalent).`)
 }
-emit('yes')
+emit('yes', result.upstreamRef)
 process.exit(failOnDrift ? 1 : 0)

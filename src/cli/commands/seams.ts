@@ -8,7 +8,14 @@
 // state: a record the knowledge base does not establish reports `unknown`, and a
 // change that only breaks at runtime reports `detectable: false` with its reason.
 // A consumer must never read either as a pass.
-import { lookupSeam, seamsAfter, type SeamIndex } from '../lib/seams'
+import {
+  coverage,
+  loadUpgradeGuideIndex,
+  lookupSeam,
+  seamsSince,
+  type SeamIndex,
+  type UpgradeGuideIndex,
+} from '../lib/seams'
 
 /** Render one seam record as human-readable text. */
 function renderSeam(s: SeamIndex['seams'][number], out: string[]): void {
@@ -40,6 +47,10 @@ export interface SeamsOptions {
   query?: string
   /** List changes landing after this version. */
   since?: string
+  /** Report how many authored guides have a structured seam record. */
+  coverage?: boolean
+  /** Host version for the coverage report; defaults to the index's hostBaseline. */
+  target?: string
   /** Emit JSON. */
   json: boolean
 }
@@ -49,23 +60,72 @@ export interface SeamsOptions {
  *
  * @param index - parsed seam index.
  * @param options - query, since, json.
+ * @param guides - parsed upgrade-guide manifest (loaded lazily for --coverage).
  * @returns exit code: 0 when answered, 2 for a usage problem, 3 for unknown.
  */
-export function runSeams(index: SeamIndex, options: SeamsOptions): number {
-  if (options.since !== undefined) {
-    const hits = seamsAfter(index, options.since)
+export function runSeams(
+  index: SeamIndex,
+  options: SeamsOptions,
+  guides?: UpgradeGuideIndex,
+): number {
+  if (options.coverage && options.since !== undefined) {
+    process.stderr.write('seams: --coverage and --since are separate queries; pass one at a time\n')
+    return 2
+  }
+  if (options.coverage) {
+    const target = options.target ?? index.hostBaseline
+    const report = coverage(index, guides ?? loadUpgradeGuideIndex(), target)
     if (options.json) {
-      process.stdout.write(`${JSON.stringify({ since: options.since, count: hits.length, seams: hits }, null, 2)}\n`)
-      return 0
+      process.stdout.write(`${JSON.stringify({ command: 'coverage', ...report }, null, 2)}\n`)
+      return report.state === 'unknown' ? 3 : 0
     }
-    if (hits.length === 0) {
+    if (report.state === 'unknown') {
+      process.stdout.write(`${report.reason}\n`)
+      return 3
+    }
+    const out: string[] = [
+      `coverage at ${target}: ${report.landed} authored guide(s), ${report.indexed} with a structured seam record, ${report.unindexed} without.`,
+      '',
+      'version                 landed  indexed  unindexed',
+    ]
+    for (const row of report.byVersion) {
+      out.push(`${row.version.padEnd(23)} ${String(row.landed).padStart(6)} ${String(row.indexed).padStart(8)} ${String(row.unindexed).padStart(10)}`)
+    }
+    if (report.unindexedEntries.length) {
+      out.push('', 'Guides with no structured seam record (they are in the mirror; run `seams --since` for the structured subset):')
+      for (const entry of report.unindexedEntries) {
+        out.push(`  ${entry.version}  ${entry.doc.replace(/^docs\/upgrade-guide\//, '')}  — ${entry.title}`)
+      }
+    }
+    process.stdout.write(`${out.join('\n')}\n`)
+    return 0
+  }
+  if (options.since !== undefined) {
+    const result = seamsSince(index, options.since)
+    if (options.json) {
+      process.stdout.write(`${JSON.stringify({
+        since: options.since,
+        state: result.state,
+        count: result.seams.length,
+        seams: result.seams,
+        hostBaseline: index.hostBaseline,
+        ...(result.reason ? { reason: result.reason } : {}),
+      }, null, 2)}\n`)
+      return result.state === 'unknown' ? 3 : 0
+    }
+    if (result.state === 'unknown') {
+      process.stdout.write(`${result.reason}\n`)
+      return 3
+    }
+    if (result.state === 'none') {
       process.stdout.write(
-        `No recorded change lands after ${options.since}.\n`
-        + `That is bounded by this index's coverage (${index.seams.length} records, measured ${index.measuredAt}, `
-        + `baseline ${index.hostBaseline}) — not a guarantee about releases newer than the baseline.\n`,
+        `No structured seam record lands after ${options.since}.\n`
+        + `The index covers through ${index.hostBaseline} (${index.seams.length} records, measured ${index.measuredAt}); `
+        + `"no structured record" is not "no change": run \`seams --coverage\` to see authored guides that are not indexed yet.\n`,
       )
       return 0
     }
+    const hits = result.seams
     const out: string[] = [`${hits.length} change(s) land after ${options.since}:`, '']
     for (const s of hits) renderSeam(s, out)
     const undetectable = hits.filter((s) => !s.detectable).length

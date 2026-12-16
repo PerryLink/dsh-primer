@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-light.webp" width="100%" alt="dsh-primer：先问版本，再写插件——知识库以 agent 技能按需加载，会话目录只常驻 name + description，触发后读 SKILL.md，引用时再取 guide/ 与 references/；另附 dsh-plugin-dev new / check / verify CLI">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-light.webp" width="100%" alt="dsh-primer：先问版本，再写插件——知识库以 agent 技能按需加载，会话目录只常驻 name + description，触发后读 SKILL.md，引用时再取 guide/ 与 references/；另附 dsh-plugin-dev new / check / verify / seams / compat CLI">
 </picture>
 
 # dsh-primer
 
-当前版本 `0.4.15`。
+当前版本 `0.5.0`。
 
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
-面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify` 脚手架与检查 CLI。
+面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify / seams / compat` 脚手架与检查 CLI。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.3`（2026-12-16）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -43,7 +43,7 @@ dsh plugin --profile <name> add dsh-primer
 
 *示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
-`dsh-primer` 把 DSH 插件开发所需的东西打成一个可安装 bundle：一部分是知识库，注册成 `dsh-primer` agent 技能（每个会话的技能目录里可见，按需把工作流步骤、官方文档与社区深读加载进上下文）；另一部分是零运行时依赖的 `dsh-plugin-dev` CLI，在知识库之上提供三个机械层。
+`dsh-primer` 把 DSH 插件开发所需的东西打成一个可安装 bundle：一部分是知识库，注册成 `dsh-primer` agent 技能（每个会话的技能目录里可见，按需把工作流步骤、官方文档与社区深读加载进上下文）；另一部分是零运行时依赖的 `dsh-plugin-dev` CLI，在知识库之上提供五个机械子命令（new / check / verify / seams / compat）。
 
 社区维护，**非** DeepSeek 官方产品。DeepSeek Harness 处于开发者预览期并持续发布破坏性变更；有疑问时以 `references/official-docs/` 里的官方文档为准。
 
@@ -52,12 +52,12 @@ dsh plugin --profile <name> add dsh-primer
 | 缺口 | 本插件补什么 |
 |---|---|
 | **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、破坏性变更断层，以及 `peerDependencies` 区间怎么选。**不存在稳定版**。 |
-| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更。 |
-| **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
+| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊。 |
+| **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify / seams / compat`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer 双通道结构：同一个只读 bundle 分成认知层（技能注册 → 目录常驻 1 条 → 按需取页）与机械层（new / check / verify / seams），两条通道汇成同一个结论">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-light.svg" width="100%" alt="dsh-primer 双通道结构：同一个只读 bundle 分成认知层（技能注册 → 目录常驻 1 条 → 按需取页）与机械层（new / check / verify / seams / compat），两条通道汇成同一个结论">
 </picture>
 
 ## 三步上手
@@ -107,17 +107,17 @@ dsh plugin --profile <name> add dsh-primer
 
 ## 核心能力
 
-`dsh-primer` 是 DSH 插件开发知识库加 CLI 工具链，打包为一个可安装 bundle。知识库注册为 `dsh-primer` agent 技能（在每个会话目录可见，按需加载工作流步骤、官方文档与社区深读）；`dsh-plugin-dev` CLI 在其之上提供三个机械层。
+`dsh-primer` 是 DSH 插件开发知识库加 CLI 工具链，打包为一个可安装 bundle。知识库注册为 `dsh-primer` agent 技能（在每个会话目录可见，按需加载工作流步骤、官方文档与社区深读）；`dsh-plugin-dev` CLI 在其之上提供五个机械子命令（new / check / verify / seams / compat）。
 
 - **插件契约与红线** —— effect/disposer、waterfall 必调 `next()`、宿主自有会话事件、模型可见 ⟺ 已记录、Schemastery 配置、UI 与性能规则。
 - **官方文档逐字镜像** —— `references/official-docs/`：官方仓库文档（英 + 中）逐字副本，在最近核验快照处与上游逐字节一致，含从不进文档站的页面。
-- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：五个"最新"的区别、子包 `latest` 冻结陷阱、四条破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系，以及 `0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条破坏性变更（`K1`–`K46`，见 migration §14）。
-- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)：`0.1.6-alpha.2` → `0.2.1-alpha.1` 的每条破坏性变更（会话格式 V4、settings 重建、不变量移除、`readBytes`、新 slot、退役的 `plugin` 消息源），每条附官方出处与 12 项检查清单。
-- **Cordis 入门与官方技能要点** —— Cordis 的五个概念与机制时间线；[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 提炼官方 `cordis-plugin-development` 的禁则、展示元数据清单与 UI/性能规则。
+- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
+- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊与主题入口）。
+- **Cordis 入门、内核版本与官方技能原文** —— Cordis 的五个概念、DSH 内核（wrapper 4.2.1 / 上游 4.0.0-rc.12）与 fork 差异；官方 `dsh-doc` / `dsh-upgrade-plugin` 原文已入镜像，[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 做定位，[guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) 记录内核事实。
 - **来源可核验的 bug 索引** —— [guide/unfixed-issues.md](guide/unfixed-issues.md)：22 条未修 + 11 条新验证条目，每条带 `path:line`、规避法与修复提交，另有"设计取舍 vs 真 bug"对照表与明确的"无法复现"小节。
 - **30+ 个实战踩坑** —— 附根因 + 修法（cordis 双副本、tsconfig 三件套、多帧 zstd 会话、Windows junction、过期 npm `latest`、`file:` 安装加载副本、实时 patch 写入…）。
 - **社区深读** —— 归档 114 个社区仓库（15 个深读），每条事实都链回出处的完整来源索引。
-- **CLI 工具链** —— `dsh-plugin-dev new / check / verify`：脚手架、静态检查（含展示元数据与多 patch 清单）、打包验证 DSH 插件；每个检查项都链回它强制执行的技能章节。
+- **CLI 工具链** —— `dsh-plugin-dev new / check / verify / seams / compat`：脚手架、静态检查（含展示元数据与多 patch 清单）、打包验证、版本/覆盖查询与移除 API 扫描；每个检查项都链回它强制执行的技能章节。
 - **家族工具链路由与镜像范围决策** —— [guide/family-toolchain.md](guide/family-toolchain.md) 说明哪个工具负责哪个问题、`dsh-plugin-doctor` 33 项检查全表与本库 16 项检查的交叉对照；[references/mirror-scope-decision.md](references/mirror-scope-decision.md) 记录为什么"删掉零引用内容以省 80% 体积"经复测不成立。
 - **采用分级（非官方）** —— [guide/standards.md](guide/standards.md)：DSH-ENTRY / DSH-FLOW / DSH-BOOST 三层模型、"采用深度 × 证据状态"两轴表、每层**不**声称什么，以及升级路径。GB / GB-T / GB-Z 仅为类比，认证 A–D 与三层正交。
 
@@ -126,7 +126,7 @@ dsh plugin --profile <name> add dsh-primer
 | 表面 | 类型 | 说明 |
 |---|---|---|
 | `dsh-primer` | skill | 经 `ctx.skills` 注册；按需加载 `SKILL.md` + `./guide/` + `./references/` |
-| `dsh-plugin-dev` | bin（CLI） | `new` / `check` / `verify` 子命令；不是 DSH 插件行 |
+| `dsh-plugin-dev` | bin（CLI） | `new` / `check` / `verify` / `seams` / `compat` 子命令；不是 DSH 插件行 |
 
 ## 知识库地图
 
@@ -135,8 +135,9 @@ dsh plugin --profile <name> add dsh-primer
 | `SKILL.md` | `dsh-primer` agent 技能：红线 + 按任务类型的开发路径 |
 | `package.json` · `cordis.patch.yml` · `index.js` · `locale/` · `icon.svg` | 可安装 DSH bundle：`dsh.bundle.patch` 清单、注册技能的入口，以及 Plugin Manager 读取的展示元数据 |
 | `guide/plugin-dev-guide.md` | 完整开发指南（10 章） |
-| `guide/version-matrix.md` | 版本适配矩阵：五个"最新"的区别、子包 `latest` 冻结、破坏性变更断层、peer 区间选择、会话格式谱系、`0.2.1-alpha.2` 的 19 条与 0.2.2 线的 46 条变更 |
-| `guide/migration-0.2.md` | 0.2 世代破坏性变更迁移指南（§0–§12 覆盖到 `0.2.1-alpha.1`，§13 覆盖 `0.2.1-alpha.2` 的 19 个 seam，§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`），并单列下一版 13 条） |
+| `guide/version-matrix.md` | 版本适配矩阵：几个"最新"的区别、子包 `latest` 冻结、各代破坏性变更断层、peer 区间选择、会话格式谱系、0.2.1/0.2.2 线的 L/K 走廊与 0.3.0 的 U/P 走廊 |
+| `guide/migration-0.2.md` | 0.2 世代破坏性变更迁移指南（§0–§12 覆盖到 `0.2.1-alpha.1`，§13 覆盖 `0.2.1-alpha.2` 的 19 个 seam，§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）） |
+| `guide/migration-0.3.md` · `guide/cordis-in-dsh.md` · `guide/surface-atlas.md` | 0.3.0 线 U/P 迁移、Cordis 内核事实与扩展面地图 |
 | `guide/unfixed-issues.md` | 来源可核验的 bug 索引 + 已修清单 + 设计 vs bug 对照表 |
 | `guide/quick-reference.md` | 一页速查表（5 语言） |
 | `guide/links.md` | 精选 URL 索引：官方开发文档（站点 ↔ 本地副本）+ 社区文档链接 + 仅仓库内页面 |
@@ -145,14 +146,14 @@ dsh plugin --profile <name> add dsh-primer
 | `guide/family-toolchain.md` | 家族工具链路由：问题 → 所有者 → 可引用产物；`dsh-plugin-doctor` 33 项检查全表，与本库 16 项检查交叉对照 |
 | `guide/standards.md` | 采用分级（非官方）：DSH-ENTRY / DSH-FLOW / DSH-BOOST 三层与两轴表（中英双语） |
 | `references/official-docs/` | 官方仓库文档逐字副本（英 + 中），新鲜度戳见 `SNAPSHOT.md` |
-| `references/official-plugin-dev-skill.md` | 官方自带插件开发技能的提炼 |
+| `references/official-plugin-dev-skill.md` | 官方内置技能原文的位置与差异说明（原文在 `references/official-docs/packages/preset/agent-preset/skills/**`） |
 | `references/mirror-scope-decision.md` | 镜像范围决策记录：为什么不按"零引用"裁剪（附可复跑的测量脚本） |
 | `references/*.md` | 调研报告：仓库文档、网站、Cordis、论文、社区生态、114 仓库归档（15 个深读） |
 | `scripts/` | 幂等下载脚本 + 完整性检查器 + 话题快照生成器 + 本 README 的配图生成脚本 |
 | `bin/` · `src/cli/` · `dist/` | `dsh-plugin-dev` CLI：脚手架、检查器、验证器（TypeScript，tsdown 打包） |
 | `templates/` | TS + JS 脚手架骨架：契约模板、Config、tests、`cordis.patch.yml`、locale 元数据、图标、五语 README |
 | `downloads/` | 原始快照 —— 由 `scripts/` 生成、不入库 |
-| `data/` | `facts.json`（自述数字的唯一出处）、`seams/index.json`（可查询的 seam 索引）、`standards.json` |
+| `data/` | `facts.json`（自述数字的唯一出处）、`seams/index.json`（可查询的 seam 索引）、`upgrade-guides.json`（283 条官方指南清单）、`standards.json` |
 
 ## CLI 工具链
 
@@ -162,7 +163,8 @@ bundle 附带零运行时依赖的 `dsh-plugin-dev` CLI（`bin/` → tsdown 打�
 dsh-plugin-dev new <name> [--lang ts|js] [--dir <path>] [--force] [--git]
 dsh-plugin-dev check [--cwd <dir>] [--json] [--strict]
 dsh-plugin-dev verify [--cwd <dir>] [--dsh <bin>] [--pnpm <bin>]
-dsh-plugin-dev seams <query> | --since <version>   # 这个 API 在我目标宿主里存在吗？
+dsh-plugin-dev seams <query> | --since <version> | --coverage   # versioned seam lookup / coverage
+dsh-plugin-dev compat [--cwd <dir>] [--target <version>] [--json] [--strict]
 ```
 
 | 子命令 | 作用 |
@@ -170,6 +172,8 @@ dsh-plugin-dev seams <query> | --since <version>   # 这个 API 在我目标宿�
 | `new <name>` | 脚手架生成 TS 或 JS 插件仓库：`src/index.ts` 契约模板、Schemastery Config、tests、tsdown/vitest、注释齐全的 `cordis.patch.yml`、五语 README。幂等；无 `--force` 时拒绝覆盖非空目录。 |
 | `check` | 静态检查：`cordis.patch.yml` 合法性、`package.json` 元数据（`dsh.bundle.patch` 指向、peer 依赖、engines、files 白名单）、五语 README 一致性、工程红线模式。输出 CI 可消费的 JSON。 |
 | `verify` | `pnpm pack` 后装入干净 mkdtemp `DSH_HOME` profile 做安装/启动/卸载冒烟（对齐 `verify:self-contained`）。失败给出日志尾部与建议。 |
+| `seams` | 查询 seam 索引：按 id/词查 API，`--since` 列出目标版本之后的结构化变更，`--coverage` 列出尚未结构化的官方指南；高于覆盖时退出 3。 |
+| `compat` | 用已落地 seam 扫描插件里的旧 API token，并单列不可搜/运行时/未建账三类缺口；咨询式，`--strict` 才因命中失败。 |
 
 ### 上游路线图
 
@@ -260,7 +264,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 <details>
 <summary>知识库会不会把过期文档当成最新？</summary>
 
-不会静默过期。官方文档镜像的源提交、源 tag、同步时间与页数都钉在 `references/official-docs/SNAPSHOT.md`；`.github/workflows/docs-drift.yml` 每周把上游 `master` 的 tip 与钉住的提交比对，一旦漂移就开 issue 并列出改动的文件，刷新动作留给人跑 `scripts/sync-official-docs.ps1`。`data/facts.json` 是自述数字的唯一出处，`check:facts` 会拦住与它不一致的表述。
+不会静默过期。官方文档镜像的源提交、源 tag、同步时间与页数都钉在 `references/official-docs/SNAPSHOT.md`；`.github/workflows/docs-drift.yml` 每周把上游**最新 release tag** 与镜像钉住的 tag/提交比对，一旦漂移就开 issue 并列出改动的文件，刷新动作留给人跑 `scripts/sync-official-docs.ps1 -Ref <tag>`。`data/facts.json` 是自述数字的唯一出处，`check:facts` 会拦住与它不一致的表述。
 
 </details>
 
@@ -281,7 +285,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 <details>
 <summary>五语 README 与知识库数字怎么保证不漂？</summary>
 
-四道门禁在 CI 里跑：`check:readmes` 对齐五语章节结构与配置键，`check:parity` 比较逐节块数，`check:facts` 校验自述数字与 `data/facts.json` 一致，`check:ps1-bom` 保证 PowerShell 脚本保留 UTF-8 BOM；`scripts/verify-kit.ps1` 另做关键路径与相对链接扫描。
+五道门禁在 CI 里跑：`check:readmes` 对齐五语章节结构与配置键，`check:parity` 比较逐节块数，`check:facts` 校验自述数字与 `data/facts.json` 一致，`check:guides` 保证升级指南清单与镜像一致，`check:ps1-bom` 保证 PowerShell 脚本保留 UTF-8 BOM；`scripts/verify-kit.ps1` 另做关键路径与相对链接扫描。
 
 </details>
 
@@ -298,7 +302,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 ## 已知限制
 
-- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.1` / `bb6cdc38`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
+- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.3` / `181d6850`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
 - **`downloads/` 由脚本生成、不入库。** 原始快照（社区仓库归档、Discussions、文章）使用前需用 `scripts/download-*.ps1` 生成。
 - **`awesome-dsh-plugins` 内容仅本地。** 其上游声明内部使用约束，故不随仓库再分发。
 
@@ -317,8 +321,8 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.2.2-rc.5`、`next` = `0.3.0-rc.1`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.1`；**不存在稳定版**——52 个 npm 版本与 47 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.1`（`bb6cdc38…`，2026-12-13 同步，1039 篇 md / 517 对中英双语）。 |
-| Node | `>=24.9.0` |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.3.0-rc.3`、`next` = `0.3.0-rc.3`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`；**不存在稳定版**——54 个 npm 版本与 49 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16 同步，1047 篇 md / 521 对中英双语）。 |
+| Node | `^24.22.3 || >=26.13.1` |
 | 平台 | 任何 DSH 可运行处（纯 ESM bundle；无原生代码、无网络） |
 | 模型 | 任意（不调用模型：技能正文由宿主注入上下文） |
 
@@ -367,8 +371,11 @@ pnpm run build
 pnpm run verify:artifacts        # 自检 + 脚手架冒烟（无网络）
 pnpm run verify:self-contained   # 打包 + 干净 profile 安装/启动/卸载冒烟
 pnpm run check:readmes           # 五语 README 章节结构与配置键一致
+pnpm run check:guides            # 升级指南清单与镜像一致
 pnpm run check:parity            # 五语 README 逐节块数一致
 pnpm run check:facts             # 自述数字与 data/facts.json 一致
+pnpm run build:llms             # 从 25 个来源重建 llms-full.txt
+pnpm run check:llms             # 验证 llms-full.txt 可复现
 pnpm run check:ps1-bom           # PowerShell 脚本保留 UTF-8 BOM
 pnpm pack
 pwsh -File scripts/verify-kit.ps1   # 关键路径 + 链接扫描（加 -Checkout <checkout> 做文档漂移）
@@ -383,7 +390,7 @@ Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plug
 本项目是 [PerryLink](https://github.com/PerryLink) 维护的 DeepSeek Harness 插件家族成员（全部 Apache-2.0）。如果这个插件帮到了你，**给个 star**——它不解锁任何功能，但会让下一个人更容易找到它。
 
 - [@PerryLink](https://github.com/PerryLink) —— 创建者与维护者：知识库内容、可安装 bundle 改造、生态提交与社区工程。
-- [@Yisa-yi](https://github.com/Yisa-yi) —— **产品经理**。全流程参与设计：确定以「可安装 bundle + 按需注册 agent skill」的形态交付、10 章开发指南的信息架构、「每条事实必须链接出处」的纪律，以及把认知层（`SKILL.md` + `guide/`）与机械层（`dsh-plugin-dev new / check / verify`）分开的分层设计；也定了 `guide/unfixed-issues.md` 的证据标准与 `guide/when-to-retire-a-plugin.md` 的冻结/退役判据。
+- [@Yisa-yi](https://github.com/Yisa-yi) —— **产品经理**。全流程参与设计：确定以「可安装 bundle + 按需注册 agent skill」的形态交付、10 章开发指南的信息架构、「每条事实必须链接出处」的纪律，以及把认知层（`SKILL.md` + `guide/`）与机械层（`dsh-plugin-dev new / check / verify / seams / compat`）分开的分层设计；也定了 `guide/unfixed-issues.md` 的证据标准与 `guide/when-to-retire-a-plugin.md` 的冻结/退役判据。
 - 日常维护由 DeepSeek Harness agents 辅助（它们无 GitHub 账号，为透明起见列于此，不作贡献者）。
 
 <details>
@@ -499,7 +506,7 @@ Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plug
 
 <p align="center"><sub>Apache-2.0 · 社区插件，与 DeepSeek 无关。</sub></p>
 
-## 工具链与上游（事实，2026-11）
+## 工具链与上游（事实，2026-12）
 
-- 本仓是旧版开发 skill / CLI；现役检查在 `dsh-standards`，指南在 `dsh-plugin-guide`，生成器在 `dsh-plugin-start`。
+- 本仓聚焦版本档案、跨版本迁移与官方文档镜像（`seams` / `compat`）；日常的插件检查、指南与生成器分别在 `dsh-standards`、`dsh-plugin-guide`、`dsh-plugin-start`。
 - 上游：`dsh-plugin-hub` main 已合入版本感知的 npm 元数据校验（[`4f3a560`](https://github.com/dshplugin/dsh-plugin-hub/commit/4f3a560)，2026-11-09）；范围仅安装侧 npm 元数据，不运行 ENTRY，也不构成背书。

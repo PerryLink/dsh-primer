@@ -9,7 +9,15 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { loadSeamIndex, lookupSeam, seamsAfter } from '../src/cli/lib/seams'
+import {
+  coverage,
+  loadSeamIndex,
+  loadUpgradeGuideIndex,
+  lookupSeam,
+  seamsAfter,
+  seamsLandedBy,
+  seamsSince,
+} from '../src/cli/lib/seams'
 
 const index = loadSeamIndex()
 
@@ -58,6 +66,17 @@ describe('seam index integrity', () => {
 
   it('carries the documented capability areas', () => {
     expect(index.capabilities.filter((c) => /^A\d+$/.test(c.id)).length).toBe(22)
+  })
+
+  it('carries the promoted U corridor and the post-0.2.2 P corridor', () => {
+    expect(index.seams.filter((s) => /^U\d+$/.test(s.id))).toHaveLength(13)
+    expect(index.seams.filter((s) => /^P\d+$/.test(s.id))).toHaveLength(33)
+    expect(index.unreleased).toBeUndefined()
+    expect(index.hostBaseline).toBe('dsh-v0.3.0-rc.3')
+    // A record whose guide was authored early but whose implementation landed
+    // much later keeps the landing version, not the authored directory.
+    expect(index.seams.find((s) => s.id === 'U5')?.target).toBe('0.3.0-rc.2')
+    expect(index.seams.find((s) => s.id === 'U3')?.target).toBe('0.2.3-alpha.2')
   })
 })
 
@@ -122,5 +141,41 @@ describe('seamsAfter', () => {
     // The corridor includes at least one data-loss hazard that is not detectable.
     expect(undetectable.length).toBeGreaterThan(0)
     expect(undetectable.map((s) => s.id)).toContain('L8')
+  })
+})
+
+describe('third state and guide coverage', () => {
+  const guides = loadUpgradeGuideIndex()
+
+  it('answers a window at or below the index baseline', () => {
+    expect(seamsSince(index, '0.3.0-rc.3').state).toBe('none')
+    expect(seamsSince(index, '0.2.2-rc.5').state).toBe('found')
+    expect(seamsSince(index, '0.2.2-rc.5').seams.map((s) => s.id)).toContain('P1')
+  })
+
+  it('refuses to answer for a version newer than its coverage', () => {
+    const result = seamsSince(index, '0.3.0-rc.4')
+    expect(result.state).toBe('unknown')
+    expect(result.seams).toEqual([])
+    expect(result.reason).toMatch(/covers changes through/i)
+    expect(seamsSince(index, 'not-a-version').state).toBe('unknown')
+  })
+
+  it('joins the guide manifest with the structured seam docs', () => {
+    const report = coverage(index, guides, '0.3.0-rc.3')
+    expect(report.state).toBe('covered')
+    expect(report.landed).toBe(283)
+    expect(report.indexed).toBe(115)
+    expect(report.unindexed).toBe(168)
+    expect(report.unindexedEntries).toHaveLength(168)
+    expect(report.unindexedEntries.every((e) => !index.seams.some((s) => s.doc === e.doc))).toBe(true)
+    // The index's declared boundary is the same host the guide manifest covers.
+    expect(coverage(index, guides, '0.3.0-rc.4').state).toBe('unknown')
+  })
+
+  it('only returns seams whose landing version is at or before the host', () => {
+    expect(seamsLandedBy(index, '0.2.2-rc.5').some((s) => s.id === 'U3')).toBe(false)
+    expect(seamsLandedBy(index, '0.3.0-rc.3').some((s) => s.id === 'U3')).toBe(true)
+    expect(seamsLandedBy(index, '0.3.0-rc.3').some((s) => s.id === 'P27')).toBe(true)
   })
 })

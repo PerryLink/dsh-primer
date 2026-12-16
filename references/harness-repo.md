@@ -517,7 +517,7 @@ skill 目录结构：`packages/skill/` 下有 `skill`（registry/Service Definit
 ### 4.4 双语文档
 
 - 人类文档须中英双语，`.zh.md` 配对；契约在 `docs/i18n/README.md`（pairing contract）。routine 双语工作按 `docs/AGENTS.md`；`dsh-translate-docs` 只在用户显式调用时运行。
-- 文档分层（tier taxonomy，`docs/AGENTS.md` L15–L34）：一个事实一个 home。生成的英文源（`cordis-surface` 区域、`tool-catalog`、`config-catalog`、`persistence-catalog`、`module-graph`）从源生成且 freshness-gated；中文对照经 pairing workflow。
+- 文档分层（tier taxonomy，`docs/AGENTS.md` L15–L34）：一个事实一个 home。生成的英文源（`cordis-surface` 区域、`tool-catalog`、`config-catalog`、`persistence-catalog`；`module-graph` 已在上游 0.3.0-rc.2 删除）从源生成且 freshness-gated；中文对照经 pairing workflow。
 - `doc-sync` 聚合所有文档门禁：`verify-md-links`（死链/死锚点）、`verify-type-equiv`（`ts type-equiv`/`ts public-api` 粘贴不漂移）、`verify-doc-budgets`（词数上限）、`verify-agent-note-format`、`verify-archived-agent-notes`、`verify-config-catalog`、`doc-typecheck`（fenced `ts` block 必须编译）等。leaf 列表在 `scripts/run-gates.ts`。
 
 ### 4.5 测试与快照门禁

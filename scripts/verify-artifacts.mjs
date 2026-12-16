@@ -43,6 +43,7 @@ check(existsSync(join(root, 'templates', 'js')), 'templates/js exists')
   const declared = (p) => pkg.files.some((f) => f === p || f.startsWith(`${p}/`) || f === `${p}`)
   const runtimeInputs = [
     ['data', 'data/seams/index.json read by `seams`'],
+    ['data', 'data/upgrade-guides.json read by `seams --coverage`'],
     ['data', 'data/facts.json read by check-facts'],
     ['SKILL.md', 'SKILL.md registered as the agent skill'],
   ]
@@ -67,11 +68,19 @@ check(existsSync(join(root, 'templates', 'js')), 'templates/js exists')
   let u = null
   try { u = JSON.parse(unknown.stdout) } catch { u = null }
   check(unknown.status === 3 && u?.state === 'unknown', `bundled \`seams\` reports unknown with exit 3 (exit ${unknown.status})`)
+
+  const coverage = runNode(['dist/dsh-plugin-dev.js', 'seams', '--coverage', '--json'], { stdio: ['ignore', 'pipe', 'pipe'] })
+  let c = null
+  try { c = JSON.parse(coverage.stdout) } catch { c = null }
+  check(coverage.status === 0 && c?.state === 'covered' && c?.landed === 283, `bundled \`seams --coverage\` reads the guide manifest (exit ${coverage.status})`)
 }
 
 // 2. Version + dogfood self-check.
 const version = runNode(['dist/dsh-plugin-dev.js', '--version'])
 check(version.status === 0 && /\d+\.\d+\.\d+/.test(version.stdout.trim()), `--version prints a semver (${version.stdout.trim()})`)
+
+const llms = runNode(['scripts/build-llms-full.mjs', '--check'], { stdio: ['ignore', 'pipe', 'pipe'] })
+check(llms.status === 0, `llms-full.txt is reproducible from its sources (exit ${llms.status})`)
 
 const selfCheck = runNode(['dist/dsh-plugin-dev.js', 'check', '--json'], { stdio: ['ignore', 'pipe', 'pipe'] })
 let ok = false

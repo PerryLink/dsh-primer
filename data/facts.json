@@ -1,30 +1,28 @@
 {
   "schema": "dsh-plugin-guide/facts/v1",
-  "measuredAt": "2026-12-13",
+  "measuredAt": "2026-12-16",
   "notes": [
     "One home per fact. Prose, tables and badges must agree with these numbers; `scripts/check-facts.mjs` enforces the ones a machine can check.",
-    "These are the counts that caused real defects when they drifted: the family roster was stated four different ways, the pitfall list was '30+' in one language and '20+' in another, and the mirror page count was '215' long after it reached 429.",
-    "Recounted 2026-11-01 after adding guide/standards.md and guide/standards.zh-CN.md: guideDocuments 19, whatYouGetEntries 11 (the standards bullet was added to all five READMEs).",
-    "Mirror recounted 2026-11-13 after re-syncing references/official-docs to deepseek-harness e8f7b93 (dsh-v0.2.2-rc.2): 717 md pages, 356 .zh.md pairs.",
-    "Recounted 2026-11-14: the official-docs mirror is re-synced from the release tag `dsh-v0.2.2-rc.3` (`38a6a5c9…`), not from master HEAD. The previous pin `e8f7b93` was a master sync commit 17 minutes after the rc.2 tag, never the rc.2 tag itself (tag commit `ddac9676…`), and it carried 4 master-only `v0.2.2-rc.1` guides: 717 md / 356 .zh.md pairs. The tag snapshot is 709 md / 352 .zh.md pairs.",
-    "Host facts recounted 2026-11-14 against the npm registry and the GitHub API: 44 npm versions, 39 GitHub Releases (all prereleases), dist-tags latest=0.2.2-rc.1 / next=0.2.2-rc.3 / alpha=0.2.2-alpha.3, newest tag dsh-v0.2.2-rc.3. The rc.3 tag ships 46 upgrade guides for the 0.2.2 line (22 authored at v0.2.2-alpha.2, 5 at v0.2.2-alpha.3, 19 at v0.2.2-rc.1); the 13 guides authored at v0.2.2-rc.2 are master-only next-version content and are NOT counted.",
-    "Mirror recounted 2026-12-13 (issue #9): references/official-docs is re-synced from the newest release tag dsh-v0.3.0-rc.1 (tag commit bb6cdc38…, also the current master tip). The previous pin was dsh-v0.2.2-rc.3 (38a6a5c9…, 709 md / 352 .zh.md pairs); the issue named master commit da0d9842…, which is the older tag dsh-v0.2.3-alpha.4 and is contained in this snapshot. 1039 md / 517 .zh.md pairs; 523 files added, 398 existing pages refreshed, SNAPSHOT.md regenerated, 0 removed.",
-    "Host facts recounted 2026-12-13 against the npm registry and the GitHub API: 52 npm versions, 47 GitHub Releases (all prereleases), dist-tags latest=0.2.2-rc.5 / next=0.3.0-rc.1 / alpha=0.3.0-alpha.1, newest tag dsh-v0.3.0-rc.1. The 13 v0.2.2-rc.2 guides that were master-only at the rc.3 pin are now inside the mirror baseline; they are still not part of the rc.3 tag 46 0.2.2-line guides."
+    "Mirror recounted 2026-12-16: `references/official-docs` is re-synced from the release tag `dsh-v0.3.0-rc.3` (`181d6850…`), 1047 md pages / 521 `.zh.md` pairs. The scope now also carries `packages/preset/agent-preset/skills/**` (the official `dsh-doc` and `dsh-upgrade-plugin` skills) verbatim.",
+    "Host facts recounted 2026-12-16 against the npm registry and the GitHub API: 54 npm versions, 49 GitHub Releases (all prereleases), dist-tags `latest` = `next` = `0.3.0-rc.3`, `alpha` = `0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`. The host requires Node `^24.22.3 || >=26.13.1` and vendors `@deepseek-ai/cordis` wrapper `4.2.1` over upstream Cordis `4.0.0-rc.12`.",
+    "Seam coverage recounted 2026-12-16: the mirror has 283 `guide.md` entries under `docs/upgrade-guide`; 115 are cited by a structured seam record and 168 are not. The window authored after the old 0.2.2-rc.3 baseline and before 0.3.0-rc.3 has 122 entries, 33 of them structured. The full list lives in `data/upgrade-guides.json`; `seams --coverage` prints the unindexed subset.",
+    "The thirteen guides authored under `v0.2.2-rc.2` (U1–U13) are promoted out of the old `unreleased` list and carry landing targets. The post-0.2.2 corridor is P1–P33; it records the highest-impact API changes, not every guide in the mirror.",
+    "The previous release-line measurements (0.2.2-rc.3, 0.3.0-rc.1, 0.3.0-rc.2) are historical records in CHANGELOG.md. The numbers in this file are the current 0.3.0-rc.3 line."
   ],
   "mirror": {
-    "mdPages": 1039,
-    "zhPairs": 517,
-    "pinnedCommit": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
-    "pinnedTag": "dsh-v0.3.0-rc.1",
-    "syncedAt": "2026-12-13"
+    "mdPages": 1047,
+    "zhPairs": 521,
+    "pinnedCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+    "pinnedTag": "dsh-v0.3.0-rc.3",
+    "syncedAt": "2026-12-16"
   },
   "readme": {
-    "sections": 24,
+    "sections": 20,
     "whatYouGetEntries": 11,
-    "knowledgeBaseRows": 17
+    "knowledgeBaseRows": 22
   },
   "knowledgeBase": {
-    "guideDocuments": 19,
+    "guideDocuments": 22,
     "referenceDocuments": 11
   },
   "cli": {
@@ -37,7 +35,11 @@
     "corridorK": 46,
     "corridorKDetectable": 32,
     "corridorKAdvisory": 14,
-    "unreleased": 13,
+    "corridorU": 13,
+    "corridorP": 33,
+    "corridorPDetectable": 19,
+    "corridorPAdvisory": 14,
+    "unreleased": 0,
     "capabilityAreas": 22,
     "staticallyDetectable": 10,
     "advisoryOnly": 9,
@@ -53,33 +55,35 @@
       "L14",
       "L15"
     ],
-    "note": "L1–L19 are the 0.2.1-alpha.2 corridor (10 statically detectable / 9 advisory). K1–K46 are the 0.2.2 line covered by the rc.3 release tag (32 detectable / 14 advisory; each advisory record says why). `unreleased` holds the 13 guides authored at v0.2.2-rc.2 that are master-only next-version content. The audit figure 14/5 for L was never verified; these are the counted values, and scripts/check-facts.mjs asserts all of them against the index. The K corridor was derived from the 0.2.2 line inside the rc.3 tag, so the seam index keeps its own hostBaseline (dsh-v0.2.2-rc.3); the mirror pin is tracked separately in mirror.pinnedTag and has moved ahead of it to dsh-v0.3.0-rc.1. Seams for the 0.3.0 line are not indexed yet.",
-    "hostBaseline": "dsh-v0.2.2-rc.3"
+    "guideEntries": 283,
+    "guideEntriesLanded": 283,
+    "guideEntriesIndexed": 115,
+    "guideEntriesUnindexed": 168,
+    "windowStart": "0.2.2-rc.3",
+    "windowEntries": 122,
+    "windowIndexed": 33,
+    "windowUnindexed": 89,
+    "note": "L1–L19 are the 0.2.1-alpha.2 corridor (10 statically detectable / 9 advisory). K1–K46 are the 0.2.2 line inside the rc.3 release tag (32 detectable / 14 advisory). U1–U13 are the thirteen guides authored at v0.2.2-rc.2 with their landing targets recorded. P1–P33 are the highest-impact changes authored from v0.2.2-rc.3 through v0.3.0-rc.2 (19 detectable / 14 advisory); the remaining guides in the window are enumerated by data/upgrade-guides.json. The seam index and the guide manifest share the dsh-v0.3.0-rc.3 host baseline.",
+    "hostBaseline": "dsh-v0.3.0-rc.3"
   },
   "host": {
-    "npmLatest": "0.2.2-rc.5",
-    "npmNext": "0.3.0-rc.1",
+    "npmLatest": "0.3.0-rc.3",
+    "npmNext": "0.3.0-rc.3",
     "npmAlpha": "0.3.0-alpha.1",
-    "newestTag": "dsh-v0.3.0-rc.1",
-    "npmVersionCount": 52,
-    "githubReleaseCount": 47,
+    "newestTag": "dsh-v0.3.0-rc.3",
+    "npmVersionCount": 54,
+    "githubReleaseCount": 49,
     "stableLines": 0,
-    "node": ">=24.9.0",
-    "cordisWrapper": "4.1.0",
-    "cordisUpstream": "4.0.0-rc.11",
+    "node": "^24.22.3 || >=26.13.1",
+    "cordisWrapper": "4.2.1",
+    "cordisUpstream": "4.0.0-rc.12",
     "rc3GuideCounts": {
       "measuredOn": "dsh-v0.2.2-rc.3 tag",
-      "note": "Historical rc.3 measurement: the 0.2.2 line's 46 guides, 13 of the rc.2-authored guides excluded. Kept as prose support (migration-0.2.md §14 and data/seams K corridor); the dsh-v0.3.0-rc.1 mirror has more directories under v0.2.2-rc.1 because upstream keeps adding guides to released version folders, so check-facts no longer asserts these counts against the mirror.",
+      "note": "Historical measurement of the 0.2.2 line's 46 guides. Kept as prose support for migration-0.2.md §14 and the K corridor; the current mirror includes later releases and is no longer used to assert this count.",
       "0.2.2-alpha.2": 22,
       "0.2.2-alpha.3": 5,
       "0.2.2-rc.1": 19,
       "total": 46
-    },
-    "nextVersion": {
-      "authoredAt": "0.2.2-rc.2",
-      "count": 13,
-      "inMirror": true,
-      "note": "The 13 guides authored at v0.2.2-rc.2 were master-only when the mirror was pinned to the rc.3 tag; the dsh-v0.3.0-rc.1 baseline includes the releases they landed in, so they are now present in the mirror and still not counted in rc3GuideCounts."
     }
   },
   "family": {

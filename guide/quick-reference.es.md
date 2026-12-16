@@ -154,7 +154,7 @@ Protocolo de chunks: `block-start` → `text-delta*` → `block-end` (bloque com
 - Junctions de Windows con PowerShell `New-Item -ItemType Junction`; la letra de unidad de vitest en mayúscula `C:/`.
 - `DSH_PERMISSION_MODE=danger-full-access` es de alto riesgo (sin backend de sandbox en Windows, aprobaciones desactivadas); `DSH_*` en `~/.dsh/.env` rompe el arranque.
 - Los archivos de sesión son zstd multiframe: usa `scanZstdFrames`/`createZstdFrameDecoder` (`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`).
-- npm: `dsh` sin alcance es el proyecto ajeno node-dsh (un shell) — instala `@deepseek-ai/dsh` (`latest`=`0.2.2-rc.1`, `next`=`0.2.2-rc.3`, `alpha`=`0.2.2-alpha.3`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` y `@deepseek-ai/dsh-session-persistence-jsonl` aún publican un `latest` obsoleto (0.0.1-rc.1), fija `next` (`0.2.2-rc.3`) o `alpha` (`0.2.2-alpha.3`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.1.0 (el wrapper que vendoriza DSH 0.2.2-rc.3; base upstream 4.0.0-rc.11); dsh-core/dsh-sdk siguen sin publicarse (verificado 2026-11-14).
+- npm: `dsh` sin alcance es el proyecto ajeno node-dsh (un shell) — instala `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` y `@deepseek-ai/dsh-session-persistence-jsonl` aún publican un `latest` obsoleto (0.0.1-rc.1), fija `next` (`0.3.0-rc.3`) o `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (el wrapper que vendoriza DSH 0.3.0-rc.3; base upstream 4.0.0-rc.12); dsh-core/dsh-sdk siguen sin publicarse (verificado 2026-12-16).
 - Haz `resolve()` en ambos lados antes de comparar rutas (trampa de barras invertidas de Windows).
 
 ## Enlaces de documentación
@@ -172,7 +172,7 @@ Documentación comunitaria de desarrollo — plantillas/tutoriales/errores, list
 
 ## Índice de fuentes clave
 
-- Documentación oficial textual: `references/official-docs/docs/**` (1039 páginas, incluye 517 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.3.0-rc.1`, commit `bb6cdc38…`)
+- Documentación oficial textual: `references/official-docs/docs/**` (1047 páginas, incluye 521 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.3.0-rc.3`, commit `181d6850…`)
 - Restricciones raíz del repo: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; estado de sincronización en `references/official-docs/SNAPSHOT.md`
 - HTML del sitio: `downloads/web/site/**` (sitio completo EN+ZH) + `downloads/manifest.tsv`
 - Cordis upstream: `downloads/github/cordis/**` + investigación `references/upstream-cordis.md`

@@ -1,5 +1,7 @@
 # Cordis 框架调研
 
+> **2026-12-16 现状提示（先读）**：DSH `0.3.0-rc.3` vendors `@deepseek-ai/cordis` **4.2.1**，上游 core pin 是 **4.0.0-rc.12**。本报告主体采集于 2026-08（当时 wrapper 上游 pin 为 4.0.0-rc.7），只作为 Cordis v4 API 的基础调研；**不要从本报告里的版本号推断当前宿主**。当前 wrapper 的 B1–B8、U1–U4 与 Cordis 相关 P 变更、以及"不是上游"的边界，见 [guide/cordis-in-dsh.md](../guide/cordis-in-dsh.md)。
+
 > **归档更正（2026-08-13 下载复核）**：本报告撰写时子代理沙箱禁网，未验证 cordis.io。知识库下载脚本实测：`https://cordis.io/` 返回 **308 永久重定向到自身**（curl 跟随即死循环；`www.`/`http` 变体亦不可达）——该站点当前无法访问或已改址。上游权威以 **GitHub 仓库**（`downloads/github/cordis/`：README、package.json、仓库树、全部 md 文档）+ **DSH vendored 源码**（`vendor/cordis/src/*`）为准；cordis.js.org 是否 301 至 cordis.io 仍标 [unverified]。
 
 > 目标读者：DeepSeek Harness 插件开发者。本文为 Cordis 插件框架（https://github.com/cordiverse/cordis）的基础知识调研，作为 DSH 插件开发的知识底座。

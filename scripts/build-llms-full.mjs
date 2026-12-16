@@ -8,7 +8,7 @@
 // Idempotent: re-running rewrites the file with identical bytes when the
 // sources are unchanged. Run it after editing any file in SOURCES.
 //
-//   node scripts/build-llms-full.mjs
+//   node scripts/build-llms-full.mjs [--check]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,13 +26,16 @@ const SOURCES = [
   ['guide/standards.md', 'Adoption levels: DSH-ENTRY / DSH-FLOW / DSH-BOOST (non-official)'],
   ['guide/quick-reference.md', 'Quick reference'],
   ['guide/migration-0.2.md', 'Migration to the 0.2 generation (breaking changes)'],
+  ['guide/migration-0.3.md', 'Migration to the 0.3 generation (U/P corridor)'],
+  ['guide/cordis-in-dsh.md', 'Cordis inside DSH: wrapper, upstream pin and fork differences'],
+  ['guide/surface-atlas.md', '0.3.0 surface atlas: where each extension point lives'],
   ['guide/family-toolchain.md', 'Family toolchain router (check catalogs and crosswalk)'],
   ['guide/when-to-retire-a-plugin.md', 'When to retire or freeze a plugin'],
   ['guide/choosing-a-plugin.md', 'Choosing a plugin: who leads each capability surface'],
   ['guide/release-engineering.md', 'Release engineering'],
   ['guide/unfixed-issues.md', 'Unfixed upstream issues (source-verified)'],
   ['guide/links.md', 'Curated links'],
-  ['references/official-plugin-dev-skill.md', 'Distilled official in-repo plugin-development skill'],
+  ['references/official-plugin-dev-skill.md', 'Official in-repo skills: locator and differences'],
   ['references/dev-resource-landscape.md', 'Competing and adjacent plugin-development resources'],
   ['references/harness-repo.md', 'Harness repository reference'],
   ['references/upstream-cordis.md', 'Upstream Cordis reference'],
@@ -51,7 +54,7 @@ if (missing.length > 0) {
 }
 
 const header = [
-  '# dsh-plugin-guide — full knowledge base',
+  '# dsh-primer — full knowledge base',
   '',
   '> DeepSeek Harness (dsh) plugin development knowledge base, in reading order.',
   '> One document per section, each preceded by its source path so a citation can',
@@ -69,5 +72,15 @@ for (const [rel, title] of SOURCES) {
 }
 
 const out = parts.join('')
-writeFileSync(path.join(root, 'llms-full.txt'), out, 'utf8')
-console.log(`llms-full.txt written: ${Buffer.byteLength(out)} bytes from ${SOURCES.length} sources`)
+const target = path.join(root, 'llms-full.txt')
+if (process.argv.includes('--check')) {
+  const existing = existsSync(target) ? readFileSync(target, 'utf8') : ''
+  if (existing !== out) {
+    console.error('llms-full.txt is stale; run `pnpm run build:llms`.')
+    process.exit(1)
+  }
+  console.log(`llms-full.txt fresh: ${Buffer.byteLength(out)} bytes from ${SOURCES.length} sources`)
+} else {
+  writeFileSync(target, out, 'utf8')
+  console.log(`llms-full.txt written: ${Buffer.byteLength(out)} bytes from ${SOURCES.length} sources`)
+}

@@ -2,10 +2,10 @@
 
 > **适用对象**：所有针对 DeepSeek Harness `0.1.6-alpha.2` 及更早版本开发的第三方插件（bundle / 纯 cordis 插件 / UI 插件 / MCP 配置包）。
 > **基线 1（0.1.6→0.2.1 线）**：本文件对照 `d743267388641bc76f17c45ce8b4c231aed1d32c`（tag `dsh-v0.2.1-alpha.2`，2026-10-09）核验；区间起点为 `ddefc45fbc7f8e46dd73185e68295696d1297887`（tag `dsh-v0.1.6-alpha.2`，2026-09-17）。
-> **基线 2（当前线）**：官方文档镜像已重同步到发布 tag `dsh-v0.3.0-rc.1`（`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`，2026-12-13）；本文件 §14 的 0.2.2 线分析仍以 rc.3（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`。
+> **基线 2（0.2.2 线）**：本文件 §14 的 0.2.2 线分析仍以 `0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`；当前镜像已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16）。`0.2.2-rc.3` 之后的 U/P 走廊见 [migration-0.3.md](migration-0.3.md)。
 > **覆盖范围**：§0–§12 覆盖 `0.1.6-alpha.2` → `0.2.1-alpha.1`；
 > **§13 覆盖 `0.2.1-alpha.1` → `0.2.1-alpha.2`（19 个 seam，`L1`–`L19`）**；
-> **§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**，并单列 `v0.2.2-rc.2` 的 13 条**下一版**指南（不属于 rc.3）。
+> **§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**；原先单列的 `v0.2.2-rc.2` 13 条现在已在 [migration-0.3.md](migration-0.3.md) 中补齐落地 target（U1–U13），不再算"下一版"。
 > 三段跨度都已有稳定 ID，可被扫描器引用（`dsh-plugin-upgrade` 的走廊目前只到 `legC`）。
 > **权威优先级**：官方 `docs/upgrade-guide/**`（原文副本 `references/official-docs/docs/upgrade-guide/`）> 本文件 > 社区文章。官方每一条"next release removes X"都对应本文件的一节。
 > 事实核实方式：源码 `path:line` + 提交号，全部可在 `D:\deepseek-harness`（或你的 checkout）复核；无法核实的项已标注 `UNVERIFIED`。
@@ -17,6 +17,8 @@
 3. **按下面的表逐项对照**。破坏性变更集中在四块：会话格式 V4、settings 重写、invariants 删除、客户端 slot / Remote API 改名。
 
 ## 1. 版本与发布线（先认清"最新"是哪一个）
+
+> **这是 0.2.2 线的历史测量（2026-10-09）**；当前 0.3.0-rc.3 的 npm/Node/Cordis 与镜像数字见 [version-matrix.md](version-matrix.md) 与 `data/facts.json`，本节保留为 0.2 世代的证据链。
 
 | 问题 | 答案（**2026-10-09 复核**；完整谱系见 [version-matrix.md](version-matrix.md)） |
 |---|---|
@@ -177,24 +179,21 @@ agent.inject({ content, source: { kind: 'my-plugin' } })
 | 圆角规范（`docs/ui-radius.md`） | 按组件角色/尺寸取统一圆角的样式契约 | 无代码缝，UI 插件照做 |
 | 反向代理部署（`docs/user/guide/public-deployments.md`） | `dsh --profile web --public-url … --trusted-host …` | 不是插件挂点，但决定客户端插件里的 URL 怎么写 |
 
-## 10. 官方新增的"插件开发"一等公民资料（务必先读）
+## 10. 官方新增的"插件开发"一等公民资料（先读原文）
 
-DSH 自带的 preset 里有一整套**官方插件开发技能**，这是本世代最重要的新增资料：
+DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.0-rc.3）有两个技能，镜像已逐字保存：
 
 | 文件 | 内容 |
 |---|---|
-| `packages/preset/agent-preset/skills/cordis-plugin-development/SKILL.md` | 官方权威流程：在工作区写 bundle → `plugin_manager` `install_bundle`（传绝对目录）→ 用 `cordis_inspect_query` 查精确 API。**明确禁止**手写 profile 的 `package.json`/`cordis.patch.yml`、禁止在 profile 目录里跑 pnpm |
-| `.../references/host-plugin.md` | bundle 清单、展示元数据与图标清单、Host 导出形态、安装/启用/观察 |
-| `.../references/ui-plugin.md` | `dsh.client`（`platform`/`immediately`/`inject`）、客户端懒工厂、slot 注册、主题与本地化 |
-| `.../references/practices.md` | **插件实践总纲**：会话日志唯一真源、注册即 effect 的所有权、扩展点"用最弱的机制"排序、稳定性、性能（session projections）、UI 规则 |
-| `.../references/mcp-bundle.md` | 纯配置 bundle 接 MCP server（`streamable-http` / `stdio`，`failOnStartupError: true`） |
-| `.../references/user-actions.md` | 同一操作双调用方（UI 动作 + agent 工具）；授权类动作必须**仅限用户** |
-| `.../references/verification.md` | 无浏览器控制时的页面/面板设计核查 |
-| `.../templates/{decoration,mcp}/**` | 可直接复制的 UI 插件与 MCP bundle 模板（含 locale 与 icon） |
-| `.../skills/cordis-composition-reference/SKILL.md` | Loader patch 方言 + 可安装插件包清单 |
-| `.../skills/editing-cordis-compositions/SKILL.md` | agent preset 组合的编辑流程 |
+| `dsh-doc/SKILL.md` | 当前官方技能入口：先 `cordis_inspect`，再查已装文档/包源码，拿不准就声明未核实；要改宿主只先读不改。**明确禁止**手写 profile 的 `package.json`/`cordis.patch.yml`、禁止在 profile 目录里跑 pnpm |
+| `dsh-doc/references/plugin-development.md` | 主流程：工作区写 bundle → `plugin_manager` `install_bundle`（绝对目录）→ `cordis_inspect` 核对 |
+| `dsh-doc/references/{host-plugin,plugin-details,configuration,ui-plugin,mcp-bundle,practices,user-actions,verification,artwork,compositions,composition-reference,packages,tool-design,dsh-version,locate-docs,upgrading}.md` | 17 份分面参考（含 0.2.3 后新增的 preset 组合、版本声明与运行时 inspection） |
+| `dsh-doc/templates/{decoration,mcp}/**` | 可直接复制的 UI 插件与 MCP bundle 模板（含 locale 与 icon） |
+| `dsh-upgrade-plugin/SKILL.md` | 升级后 profile/插件被拒绝加载时的处理顺序与 release delta（0.2.3-alpha.4 起） |
 
-会话内可直接用 `cordis_inspect_list` / `cordis_inspect_query` 查**精确**服务方法、事件 `@mode`、已挂插件的 `Config` JSON Schema、可用 Tool、实时 Client Slot 树与主题 token——比读文档更权威。
+> 0.2.2-rc.1 之前，Creator mode 有四个技能（`cordis-plugin-development`、`editing-cordis-compositions`、`cordis-composition-reference`、`agent-experience`）；0.2.2-rc.1 合并为 `dsh-doc`，别再按旧路径找。当前官方原文在镜像 `references/official-docs/packages/preset/agent-preset/skills/**`。
+
+会话内可直接用 `cordis_inspect` 查**精确**服务方法、事件 `@mode`、已挂插件的 `Config` JSON Schema、可用 Tool、实时 Client Slot 树与主题 token——比读文档更权威；`cordis_inspect_list` / `cordis_inspect_query` 已在 0.2.3-alpha.1 被替代。
 
 ## 11. 升级检查单
 
@@ -269,15 +268,14 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**，这是本世�
 
 > **本节解决 0.2.2 线的缺口**：rc.3 发布包的 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`（22+5+19=46 条），
 > 但本文件此前只覆盖到 0.2.1 线。本节把 46 条整理成可引用 seam（`K1`–`K46`）、带症状与修法，并标注每条
-> 是否**静态可扫**；数据同步落在 `data/seams/index.json`（`seams` 的 K 记录 + `unreleased` 的 13 条）。
+> 是否**静态可扫**；数据同步落在 `data/seams/index.json`（K 记录；U1–U13 的落地版本见 migration-0.3）。
 >
 > **口径（与 §2/§13 相同）**：官方 `docs/upgrade-guide/v<X>/` 的目录名 `X` 是**变更被写下的版本**，
 > 描述的是**从 X 升到下一个 release** 的行为；表里 `landed` 列才是**变更落地**的版本。
 > 因此 `K1`–`K22` 落 `0.2.2-alpha.3`、`K23`–`K27` 落 `0.2.2-rc.1`、`K28`–`K46` 落 `0.2.2-rc.2`，
-> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.1`（`bb6cdc38…`），这 46 条的官方原文都在其范围内。
+> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`），这 46 条的官方原文都在其范围内。
 >
-> **不要混淆下一版**：`v0.2.2-rc.2/` 的 13 条只存在于 rc.3 tag **之后**的 master，**不属于 rc.3**，
-> 单列在本节末尾与 `data/seams/index.json` 的 `unreleased` 中。
+> **不要混淆下一版**：`v0.2.2-rc.2/` 的 13 条在 rc.3 tag 之后才进入发布线，已统一迁到 [migration-0.3.md](migration-0.3.md) 的 U1–U13，并补齐了 `0.2.3-alpha.1` / `0.2.3-alpha.2` / `0.3.0-rc.2` 的落地 target。
 
 | ID | 官方项 | authored 于 | landed | 标题 | 破坏/移除面 | 修法 | 静态可判 |
 |---|---|---|---|---|---|---|---|
@@ -346,8 +344,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**，这是本世�
 | U12 | `guide.md` | Shared search filter replaces rankByName and searchMode |
 | U13 | `guide.md` | Shell and read_image failures use consolidated error codes |
 
-> 这 13 条描述的是 rc.3 之后的下一次升级（其中 `cordis-root-and-intercept-metadata` 对应 Cordis 上游 rc.12，
-> rc.3 的 vendor 仍是上游 rc.11）。下一次审计以它们为输入，同时先核对目标发布包是否已包含它们。
+> 这 13 条已经落地：多数为 `0.2.3-alpha.1`，U3（`cordis-root-and-intercept-metadata`，Cordis 上游 rc.12）为 `0.2.3-alpha.2`，U5（macOS CUA provider 改名）为 `0.3.0-rc.2`。当前 0.3.0-rc.3 宿主 vendor 的 Cordis wrapper 是 4.2.1（上游 core 仍为 4.0.0-rc.12）。
 
 ---
 
@@ -363,4 +360,4 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**，这是本世�
 
 ---
 
-*维护：官方每次发版后重跑 `pwsh -File scripts/sync-official-docs.ps1 -Ref dsh-v<X>`（钉发布 tag，不取 master HEAD；当前 tag 见 `references/official-docs/SNAPSHOT.md`），再按 `references/official-docs/docs/upgrade-guide/**` 与 `docs/persistence-changes/**` 增量更新本文件；行号与提交号引用 `references/official-docs/SNAPSHOT.md` 的基线。*
+*维护：官方每次发版后重跑 `pwsh -File scripts/sync-official-docs.ps1 -Ref dsh-v<X>`（钉发布 tag，不取 master HEAD；当前 tag 见 `references/official-docs/SNAPSHOT.md`），再按 `references/official-docs/docs/upgrade-guide/**` 与 `docs/persistence-changes/**` 增量更新本文件与 migration-0.3；行号与提交号引用 `references/official-docs/SNAPSHOT.md` 的基线。*

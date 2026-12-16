@@ -7,6 +7,8 @@
 > 机械检查交给工具；发现重复时**链接**而不是**复述**。
 >
 > **测量时间**：2026-10-13。
+>
+> **2026-12-16 注**：家族当前另行维护 `dsh-standards`（检查与证据）、`dsh-plugin-guide`（指南）与 `dsh-plugin-start`（生成器）；下面的 `dsh-plugin-doctor` 33 项是此前一代机械层的测量，仍在本书作参考。新问题先看各仓 README 与 `guide/standards.md`，不要把这里的旧测量当成当前位置。
 
 ---
 
@@ -105,8 +107,7 @@ K1–K9 回答"这个插件自身正确吗"；**K10–K14 回答"它会不会干
 被豁免的冲突算 `pass`。工作区里少于两个插件仓时降级为 `skip`——
 所以随包发布的 CI workflow（不传 `--workspace`）不会因此挂构建。
 
-K10/K11/K13 的参照数据取自上游 `docs/event-producer-consumer.md` 的 `@mode` 列、
-工具目录各节，以及基线 DSH `0.2.0-rc.2` 的 `packages/bundle/base/cordis.patch.yml` 顶层 id。
+K10/K11/K13 的参照数据当时取自上游 `docs/event-producer-consumer.md` 的 `@mode` 列、工具目录各节，以及基线 DSH `0.2.0-rc.2` 的 `packages/bundle/base/cordis.patch.yml` 顶层 id。`event-producer-consumer.md` 已在 0.3.0-rc.2 删除；当前事件签名改看 `docs/cordis-api/events.md` 与 `docs/user/develop/framework/events.md`。
 
 ### 2.4 D 组 —— 动态 · 沙箱冒烟（D0–D3, D9）
 

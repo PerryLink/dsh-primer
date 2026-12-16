@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- **DSH `0.3.0-rc.3` baseline.** The official-docs mirror is pinned to `dsh-v0.3.0-rc.3` (`181d6850…`): **1047 md / 521 zh pairs**, including both official preset skills (`dsh-doc`, `dsh-upgrade-plugin`, 45 files) and 24 upgrade-guide directories with 283 guides. README, SKILL, version matrix, quick references, templates, `llms.txt`/`llms-full.txt` and `data/facts.json` now state the current npm line (`latest`=`next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`, 54 versions / 49 releases), host Node `^24.22.3 || >=26.13.1` and Cordis wrapper `4.2.1` (upstream core `4.0.0-rc.12`).
+- **Seam ledger:** U1–U13 promoted out of "unreleased" with landed targets, and 33 high-impact P seams added (118 total: L19, B1, S6, K46, U13, P33). `data/upgrade-guides.json` lists all 283 official guides; `seams --coverage [--target]` and the new `compat` command report coverage and scan plugins for removed-API tokens. Tests cover the three-state behavior and the compatibility report.
+- **New reference docs:** `guide/migration-0.3.md` (U/P corridor), `guide/cordis-in-dsh.md` (wrapper/upstream facts, B/U/P changes) and `guide/surface-atlas.md` (0.3.0 extension-surface routing). `guide/plugin-dev-guide.md`, `guide/links.md`, `guide/unfixed-issues.md` and `references/official-plugin-dev-skill.md` now route through the mirrored official skills and the 0.3.0 surfaces.
+- **CI:** the compat matrix runs `0.2.2-rc.5` and `0.3.0-rc.3`; `verify` checks the guide manifest; `verify:artifacts` checks the bundled coverage query and reproduces `llms-full.txt`; the drift probe compares the newest release tag and names tag-to-tag file changes.
+
+### Changed
+
+- README knowledge map and all five language variants add the 0.3.0 guides, the CLI `seams`/`compat` rows and the new five-command surface; block parity, README sync and fact assertions were extended to cover the knowledge-map row count.
+- The package requires Node `^24.22.3 || >=26.13.1` (host floor) and CI runs Node 24. Templates keep their wider generated-package Node range.
+- `llms-full.txt` now contains the three new guides and 25 sources; `llms.txt` and the generated corpus were refreshed for the current repo name and host line.
+
+### Fixed
+
+- `scripts/sync-official-docs.ps1` and `scripts/verify-kit.ps1` retain their UTF-8 BOM after the 0.3.0 changes.
+- The docs-drift detail probe now compares the target release tag (not `origin/master`) and the workflow fetches that tag.
+
+### Verified
+
+- `pnpm run typecheck`; `pnpm test` **91/91**; `pnpm run build`; `pnpm run verify:artifacts`; `check:readmes`, `check:parity`, `check:facts`, `check:guides`, `check:ps1-bom`, `check:llms`; `node scripts/check-docs-drift.mjs` reports FRESH.
+
 ## [0.4.15] - 2026-12-15
 
 ### Fixed

@@ -91,7 +91,8 @@ let pruned = 0
 
 // Sync scope: docs/, root AGENTS.md/BENCHMARK.md/CLAUDE.md/CONTRIBUTING.*/README.zh.md/
 // README.i18n.yaml/THIRD_PARTY_NOTICES.md/LICENSE, packages/AGENTS.md, packages/README.md,
-// vendor/README.md, website/docs.ts.
+// packages/preset/agent-preset/skills/** (the official plugin-development and upgrade
+// skills), vendor/README.md, website/docs.ts.
 // Upstream root README.md is out of scope: official-docs/README.md is the KB-owned index.
 // Every pathspec uses the :(top) anchor so git's basename-wide matching cannot sweep in
 // same-named symlinks (e.g. the various CLAUDE.md files).
@@ -108,6 +109,7 @@ const paths = [
   ':(top)LICENSE',
   ':(top)packages/AGENTS.md',
   ':(top)packages/README.md',
+  ':(top)packages/preset/agent-preset/skills',
   ':(top)vendor/README.md',
   ':(top)website/docs.ts',
 ]
@@ -202,7 +204,7 @@ if (gitOk) {
   }
   const subKeep = {
     examples: new Set(['AGENTS.md']),
-    packages: new Set(['AGENTS.md', 'README.md']),
+    packages: new Set(['AGENTS.md', 'README.md', 'preset']),
     vendor: new Set(['README.md']),
   }
   for (const [sub, keep] of Object.entries(subKeep)) {
@@ -210,8 +212,10 @@ if (gitOk) {
     if (!existsSync(subDir)) continue
     for (const entry of readdirSync(subDir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        rmSync(path.join(subDir, entry.name), { recursive: true, force: true })
-        pruned++
+        if (!keep.has(entry.name)) {
+          rmSync(path.join(subDir, entry.name), { recursive: true, force: true })
+          pruned++
+        }
       } else if (!keep.has(entry.name)) {
         rmSync(path.join(subDir, entry.name), { force: true })
         pruned++
@@ -288,7 +292,7 @@ const lines = [
   `| Source ref | \`${ref}\` |`,
   `| Source commit | \`${sha}\` |`,
   `| Synced at (UTC) | ${utc} |`,
-  '| Scope | tracked files at the ref: `docs/`, root `AGENTS.md`, `BENCHMARK.md`, `CLAUDE.md` (symlink target text), `CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`, `README.zh.md`/`.i18n.yaml` (the upstream English `README.md` is not in this dir; its snapshot lives in `downloads/github/harness/README.md`), `THIRD_PARTY_NOTICES.md`, `LICENSE`, `packages/AGENTS.md`, `packages/README.md`, `vendor/README.md`, `website/docs.ts` |',
+  '| Scope | tracked files at the ref: `docs/`, root `AGENTS.md`, `BENCHMARK.md`, `CLAUDE.md` (symlink target text), `CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`, `README.zh.md`/`.i18n.yaml` (the upstream English `README.md` is not in this dir; its snapshot lives in `downloads/github/harness/README.md`), `THIRD_PARTY_NOTICES.md`, `LICENSE`, `packages/AGENTS.md`, `packages/README.md`, `packages/preset/agent-preset/skills/**`, `vendor/README.md`, `website/docs.ts` |',
   `| File counts | docs/: ${mdCount} md files (${zhCount} .zh.md pairs) |`,
   `| Pruned this run | ${pruned} out-of-scope/upstream-deleted entries |`,
   '',
