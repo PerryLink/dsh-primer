@@ -1,5 +1,10 @@
 - [Overview](README.md)
 - **Guide**
+  - [Version adaptivity matrix](guide/version-matrix.md)
+  - [Migration to the 0.2 generation](guide/migration-0.2.md)
+  - [Migration to the 0.3 generation](guide/migration-0.3.md)
+  - [Cordis inside DSH](guide/cordis-in-dsh.md)
+  - [0.3.0 surface atlas](guide/surface-atlas.md)
   - [Plugin development (10 chapters)](guide/plugin-dev-guide.md)
   - [Adoption levels (ENTRY / FLOW / BOOST)](guide/standards.md)
   - [Quick reference](guide/quick-reference.md)
@@ -11,6 +16,8 @@
   - [Unfixed upstream issues](guide/unfixed-issues.md)
   - [Curated links](guide/links.md)
 - **Reference**
+  - [Official in-repo skills](references/official-plugin-dev-skill.md)
+  - [Compatibility declaration](docs/compatibility.md)
   - [Harness repository](references/harness-repo.md)
   - [Upstream Cordis](references/upstream-cordis.md)
   - [Cordis paper and community](references/cordis-paper-and-community.md)

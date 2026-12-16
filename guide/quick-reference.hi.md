@@ -182,4 +182,4 @@ Consumer (`dsh-tool-my-cap`): `inject = ['tools','myCap']`, `ctx.tools.register(
 - समुदाय/पारिस्थितिकी: `references/community-ecosystem.md` + `references/community-repo-deep-dive.md`
 - सभी स्रोत URL: `references/sources.md`
 - [संस्करण मैट्रिक्स](version-matrix.md) — चार "latest" मान, जमे हुए `latest` टैग, संगतता-भंग बिंदु और peer रेंज का चयन।
-- [माइग्रेशन सूची](migration-0.2.md) — §0–§12 `0.1.6-alpha.2` → `0.2.1-alpha.1` के सभी असंगत बदलाव, §13 `0.2.1-alpha.2` के 19 उद्धरण-योग्य seam (`L1`–`L19`), और §14 rc.3 टैग में शामिल 0.2.2 लाइन के 46 seam (`K1`–`K46`) तथा अगली पीढ़ी के 13 अलग से।
+- [माइग्रेशन सूचियाँ](migration-0.2.md) — §0–§12 `0.1.6-alpha.2` → `0.2.1-alpha.1` के सभी असंगत बदलाव, §13 `0.2.1-alpha.2` के 19 उद्धरण-योग्य seam (`L1`–`L19`), और §14 rc.3 टैग में शामिल 0.2.2 लाइन के 46 seam (`K1`–`K46`)। [migration-0.3.md](migration-0.3.md) 0.2.2-rc.3 → 0.3.0-rc.3 कॉरिडोर के U1–U13 और P1–P33 जोड़ता है।

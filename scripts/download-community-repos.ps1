@@ -1,5 +1,5 @@
 ﻿# 社区插件开发相关仓库全量下载(tarball)脚本
-# 输出: dsh-plugin-guide/downloads/community-repos/<repo>/
+# 输出: dsh-primer/downloads/community-repos/<repo>/
 # 刷新策略: codeload HEAD 请求的 ETag 对比（内容变更即重新下载）；记录在 downloads/community-repos/_heads.tsv。
 # 传输: 纯 curl + codeload（main -> master -> HEAD 分支回退），不消耗 GitHub API 配额，也不依赖 git 进程。
 # 参数: -Force 忽略 ETag 对比,强制全部重下; -Slice <n> -Slices <m> 只处理第 n/m 段(1-based),

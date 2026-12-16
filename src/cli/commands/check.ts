@@ -311,12 +311,13 @@ function checkManifestEngines(_root: string, pkg?: PackageJson): CheckResult {
   }
   const has22 = /\b22\b/.test(node)
   const has24 = /\b24\b/.test(node)
-  // 2026-11-03: dsh 0.2.2-alpha.3 raised the host floor to Node 24.9. A package
-  // that follows that floor may drop Node 22, as long as the range starts at 24
-  // (a bare ">=24.0.0" or "^24.x" is fine). Ranges that also cover 22 still pass.
+  // 2026-12-16: DSH 0.3.0-rc.3 raises the host floor to Node 24.22.3. A package
+  // that follows the current floor may drop Node 22, as long as the range starts
+  // at 24 (a bare ">=24.0.0" or "^24.x" is fine). Ranges that also cover 22,
+  // including older host lines, still pass.
   const modernOnly = /^(>=\s*|\^|~)?\s*24(\.|$|\s)/.test(node.trim())
   if (!has24 || (!has22 && !modernOnly)) {
-    return { id: 'manifest-engines', severity: 'error', kind: 'deterministic', status: 'fail', message: `engines.node "${node}" must cover Node 24; drop Node 22 only with a range that starts at 24 (e.g. ">=24.9.0")`, skillRef: ref }
+    return { id: 'manifest-engines', severity: 'error', kind: 'deterministic', status: 'fail', message: `engines.node "${node}" must cover Node 24; a Node-24-only range must start at 24 (current host floor e.g. "^24.22.3 || >=26.13.1")`, skillRef: ref }
   }
   return { id: 'manifest-engines', severity: 'error', kind: 'deterministic', status: 'pass', message: `engines.node "${node}" covers Node 22 and 24`, skillRef: ref }
 }

@@ -182,4 +182,4 @@ Documentação comunitária de desenvolvimento — modelos/tutoriais/armadilhas,
 - Comunidade/ecossistema: `references/community-ecosystem.md` + `references/community-repo-deep-dive.md`
 - Todas as URLs de fontes: `references/sources.md`
 - [Matriz de versões](version-matrix.md) — os quatro valores "latest", tags `latest` congeladas, falhas de compatibilidade e seleção de intervalo de peers.
-- [Lista de migração](migration-0.2.md) — §0–§12 cobrem as mudanças incompatíveis de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cobre `0.2.1-alpha.2` como 19 seams citáveis (`L1`–`L19`) e §14 cobre os 46 seams da linha 0.2.2 incluídos na tag rc.3 (`K1`–`K46`) mais os 13 da próxima versão em separado.
+- [Listas de migração](migration-0.2.md) — §0–§12 cobrem as mudanças incompatíveis de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cobre `0.2.1-alpha.2` como 19 seams citáveis (`L1`–`L19`) e §14 cobre os 46 seams da linha 0.2.2 incluídos na tag rc.3 (`K1`–`K46`). [migration-0.3.md](migration-0.3.md) acrescenta U1–U13 e P1–P33 para o corredor 0.2.2-rc.3 → 0.3.0-rc.3.

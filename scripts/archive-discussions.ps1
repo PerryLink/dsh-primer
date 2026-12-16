@@ -1,4 +1,4 @@
-﻿# dsh-plugin-guide 官方 GitHub Discussions 归档脚本（可复跑，幂等）
+﻿# dsh-primer 官方 GitHub Discussions 归档脚本（可复跑，幂等）
 # 输出: downloads/github/harness/discussions/
 #   list.json          全部讨论（title/body/category/answers/labels 等，正文即文档）
 #   comments-<n>.json  精选线程的全部评论（选择规则见下）
@@ -22,7 +22,7 @@ $ProgressPreference = 'SilentlyContinue'
 if (-not $OutDir) { $OutDir = Join-Path (Split-Path $PSScriptRoot -Parent) 'downloads\github\harness\discussions' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
-$headers = @{ 'User-Agent' = 'dsh-plugin-guide-research'; 'Accept' = 'application/vnd.github+json' }
+$headers = @{ 'User-Agent' = 'dsh-primer-research'; 'Accept' = 'application/vnd.github+json' }
 if ($Token) { $headers['Authorization'] = "Bearer $Token" }
 
 function Get-Api([string]$url) {

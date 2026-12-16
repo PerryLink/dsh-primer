@@ -368,7 +368,7 @@ pnpm install --frozen-lockfile
 pnpm run typecheck && pnpm run typecheck:ci
 pnpm test
 pnpm run build
-pnpm run verify:artifacts        # 自检 + 脚手架冒烟（无网络）
+pnpm run verify:artifacts        # 自检 + seam 覆盖 + llms 复现 + 脚手架冒烟（无网络）
 pnpm run verify:self-contained   # 打包 + 干净 profile 安装/启动/卸载冒烟
 pnpm run check:readmes           # 五语 README 章节结构与配置键一致
 pnpm run check:guides            # 升级指南清单与镜像一致
@@ -381,7 +381,7 @@ pnpm pack
 pwsh -File scripts/verify-kit.ps1   # 关键路径 + 链接扫描（加 -Checkout <checkout> 做文档漂移）
 ```
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero、手写 SVG 画结构图），可重复执行、幂等覆盖 `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-primer-flow-v5-{light,dark}.svg`。
+配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero 与示意终端动图、手写 SVG 画结构图），可重复执行、幂等覆盖 `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp`、`docs/assets/dsh-primer-flow-v5-{light,dark}.svg` 与 `docs/assets/dsh-primer-demo.gif`。
 
 Topics：`dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plugin-development`, `knowledge-base`, `cli`, `scaffold`, `checker`
 

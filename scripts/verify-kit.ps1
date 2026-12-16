@@ -1,4 +1,4 @@
-﻿# dsh-plugin-guide 完整性检查器
+﻿# dsh-primer 完整性检查器
 # 用法: pwsh -File scripts/verify-kit.ps1 -Root <路径>
 # 校验范围: 本知识库自有文档(SKILL/README/NOTICE/guide/references 顶层);
 # 官方文档副本(references/official-docs)是逐字副本,其内部链接指向 deepseek-harness checkout,不在校验范围。
@@ -17,7 +17,9 @@ $critical = @(
   'CONTRIBUTING.md','SECURITY.md','.github/ISSUE_TEMPLATE/bug_report.yml','.github/ISSUE_TEMPLATE/feature_request.yml','.github/PULL_REQUEST_TEMPLATE.md',
   'guide/plugin-dev-guide.md','guide/quick-reference.md','guide/links.md','guide/quick-reference.zh-CN.md','guide/quick-reference.es.md','guide/quick-reference.pt.md','guide/quick-reference.hi.md',
   # 2026-10-13: 补齐 gated 文件——这些曾被漏掉，导致陈旧内容能存活到发布
-  'guide/version-matrix.md','guide/family-toolchain.md','guide/migration-0.2.md','guide/unfixed-issues.md',
+  'guide/version-matrix.md','guide/family-toolchain.md','guide/migration-0.2.md','guide/migration-0.3.md','guide/cordis-in-dsh.md','guide/surface-atlas.md','guide/unfixed-issues.md',
+  'docs/compatibility.md','locale/en.json','locale/zh.json','index.html','_sidebar.md','screenshots.json','capture.json',
+  'data/upgrade-guides.json','scripts/gen-upgrade-guides.mjs','src/cli/commands/compat.ts','tests/compat.test.ts',
   'guide/release-engineering.md','guide/release-engineering.zh-CN.md',
   'guide/when-to-retire-a-plugin.md','guide/when-to-retire-a-plugin.zh-CN.md',
   'guide/choosing-a-plugin.md','guide/choosing-a-plugin.zh-CN.md',
@@ -75,7 +77,15 @@ Assert-FirstLine 'references/official-docs/packages/AGENTS.md' '# AGENTS.md*Harn
 # 只检查 markdown 链接目标(读者会点击的);代码块/行内码里的裸词不参与,
 # 避免把 name、ctx、- 等片段误判为路径。链接按"相对所在文件目录"解析;
 # downloads/ 引用允许,指向 checkout 的逃逸链接(../../、../packages/ 等)跳过。
-$scopeFiles = @((Join-Path $Root 'SKILL.md'), (Join-Path $Root 'README.md'), (Join-Path $Root 'NOTICE.md'))
+$scopeFiles = @(
+  (Join-Path $Root 'SKILL.md'),
+  (Join-Path $Root 'README.md'),
+  (Join-Path $Root 'README-en.md'),
+  (Join-Path $Root 'README-es.md'),
+  (Join-Path $Root 'README-pt.md'),
+  (Join-Path $Root 'README-hi.md'),
+  (Join-Path $Root 'NOTICE.md')
+)
 $scopeFiles += Get-ChildItem (Join-Path $Root 'guide') -Filter *.md -File
 $scopeFiles += Get-ChildItem (Join-Path $Root 'references') -Filter *.md -File   # 仅顶层,不含 official-docs 子树
 $missing = 0; $downloadsRefs = 0; $repoRelRefs = 0; $absRefs = 0
@@ -120,7 +130,7 @@ foreach ($f in @('SKILL.md','README.md','guide/plugin-dev-guide.md','guide/quick
 }
 
 # ---- 4) 官方文档副本与 checkout 漂移校验(可选: -Checkout <deepseek-harness 路径>) ----
-# 把副本与 ref(origin/master, 回退 HEAD)的 git blob 逐一对比: 与工作树/本地未推送提交无关, 只回答"副本与上游是否一致"。
+# 把副本与 SNAPSHOT.md 的 pinned Source commit 的 git blob 逐一对比: 与工作树/本地未推送提交无关, 只回答"副本与该 pin 是否一致"。
 if ($Checkout -and (Test-Path $Checkout)) {
   $kbDocs = Join-Path $Root 'references\official-docs'
   $driftCount = 0; $kbExtra = 0; $missingKb = 0; $checkedDrift = 0
@@ -128,7 +138,20 @@ if ($Checkout -and (Test-Path $Checkout)) {
   if (-not $gitOk) {
     $info.Add("checkout-drift: $Checkout 不是 git 仓库, 跳过(使用 scripts/sync-official-docs.ps1 的非 git 模式同步)")
   } else {
-    $ref = if ((& git -C $Checkout rev-parse --verify -q origin/master 2>$null)) { 'origin/master' } else { 'HEAD' }
+    $snapshotPath = Join-Path $kbDocs 'SNAPSHOT.md'
+    $ref = $null
+    if (Test-Path $snapshotPath) {
+      foreach ($line in Get-Content $snapshotPath -Encoding UTF8) {
+        if ($line -match '^\|\s*Source commit\s*\|\s*`([0-9a-f]{40})`\s*\|') { $ref = $Matches[1]; break }
+      }
+    }
+    if (-not $ref) {
+      $issues.Add("CHECKOUT-PIN-MISSING: 无法从 SNAPSHOT.md 读出 Source commit, 跳过 checkout 漂移校验")
+    } elseif (-not (& git -C $Checkout rev-parse --verify -q "$ref^{commit}" 2>$null)) {
+      $issues.Add("CHECKOUT-PIN-ABSENT: checkout 缺少镜像 pin 的 commit $ref; 先 git fetch --tags, 跳过 checkout 漂移校验")
+      $ref = $null
+    }
+    if ($ref) {
     $map = @{
       'docs'                   = 'docs';
       'AGENTS.md'              = 'AGENTS.md';
@@ -188,6 +211,7 @@ if ($Checkout -and (Test-Path $Checkout)) {
     }
     $info.Add("checkout-drift: ref=$ref 比较 $checkedDrift 个 blob; 内容漂移 $driftCount, KB 缺失 $missingKb, KB 多余 $kbExtra")
     if ($Strict -and ($driftCount -gt 0 -or $missingKb -gt 0 -or $kbExtra -gt 0)) { $issues.Add("CHECKOUT-DRIFT-STRICT: -Strict 下漂移视为失败") }
+    }
   }
 } elseif ($Checkout) {
   $issues.Add("CHECKOUT-MISSING: -Checkout 指定的路径不存在: $Checkout")

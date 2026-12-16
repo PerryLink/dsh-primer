@@ -1,4 +1,4 @@
-﻿# dsh-plugin-guide 话题快照生成脚本
+﻿# dsh-primer 话题快照生成脚本
 # 用途: 抓取 GitHub topic:dsh-plugin 全量仓库清单,产出与 sources.md §D.2 记录一致的快照目录
 #   <OutDir>/raw-github-api-page-<n>.json + repos.tsv + README.md(全量表)
 # 用法: pwsh -File scripts/gen-topic-snapshot.ps1 -OutDir <路径> [-PerPage 100] [-MaxPages 10] [-DelaySeconds 6]
@@ -17,7 +17,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
-$headers = @{ 'User-Agent' = 'dsh-plugin-guide-research'; 'Accept' = 'application/vnd.github+json' }
+$headers = @{ 'User-Agent' = 'dsh-primer-research'; 'Accept' = 'application/vnd.github+json' }
 if ($Token) { $headers['Authorization'] = "Bearer $Token" }
 
 $all = @()

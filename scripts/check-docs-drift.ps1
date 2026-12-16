@@ -1,4 +1,4 @@
-﻿# dsh-plugin-guide official-docs freshness probe (LEGACY branch-tip probe).
+﻿# dsh-primer official-docs freshness probe (LEGACY branch-tip probe).
 # NOTE: since 0.4.6 the mirror is pinned to a release tag (`Source ref` in SNAPSHOT.md);
 # comparing the master tip is then always "drift". Use `node scripts/check-docs-drift.mjs`
 # (also what CI runs) for tag pinning; keep this script for a branch-pinned snapshot.

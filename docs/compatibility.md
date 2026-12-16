@@ -6,7 +6,7 @@ This file keeps no separate version matrix of its own.
 ## Host (`@deepseek-ai/dsh`) and Node
 
 - `engines.dsh`: `>=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`
-- `engines.node`: `>=24.9.0`
+- `engines.node`: `^24.22.3 || >=26.13.1` (the DSH `0.3.0-rc.3` host floor; the generated plugin templates keep a wider range for older hosts)
 - `peerDependencies` for DSH packages (grouped by identical range):
   - `>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` — `@deepseek-ai/dsh`
 - Other peers (not DSH releases): none declared.
@@ -26,9 +26,10 @@ This file keeps no separate version matrix of its own.
 - `pnpm install`
 - `pnpm run check` — aggregate gate, declared in `package.json`.
 - `pnpm test` — `vitest run`
+- `.github/workflows/compat.yml` — packs the tarball, installs it into a scratch `DSH_HOME` profile alongside `dsh-base` and `dsh-headless`, asserts the bundle row mounts, runs a keyless headless smoke, and checks uninstall for `0.2.2-rc.5` and `0.3.0-rc.3`.
 
 ## Known limitations
 
-- Manifest declarations only: no DSH release was installed, upgraded or downgraded
-  and run against this plugin in this pass.
-- No CI matrix tests every release admitted by the declared ranges.
+- The local unit suite checks manifests, commands and artifacts; live host behavior is covered by the Compat workflow, not by those unit tests.
+- The Compat matrix tests representative hosts (`0.2.2-rc.5`, `0.3.0-rc.3`), not every release admitted by the declared ranges.
+- Historical evidence and dated measurements are not rewritten when the current line moves.

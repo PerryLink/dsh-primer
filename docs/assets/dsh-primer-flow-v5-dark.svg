@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="figtitle figdesc">
 <title id="figtitle">dsh-primer 双通道汇流结构图</title>
-<desc id="figdesc">只读 bundle 分成两条通道。认知层：cordis.patch.yml 插一行、index.js 的 apply 调 ctx.skills.register 注册技能，会话技能目录常驻 name + description，SKILL.md 正文与 guide/、references/ 按需读取。机械层：dsh-plugin-dev 的 new 生成脚手架，check 跑 16 项静态检查（每项带 skillRef），verify 打包后在干净 profile 冒烟，seams 查询 26 条破坏性变更。两条通道汇成同一个结论：插件对目标宿主成立。</desc>
+<desc id="figdesc">只读 bundle 分成两条通道。认知层：cordis.patch.yml 插一行、index.js 的 apply 调 ctx.skills.register 注册技能，会话技能目录常驻 name + description，SKILL.md 正文与 guide/、references/ 按需读取。机械层：dsh-plugin-dev 的 new 生成脚手架，check 跑 16 项静态检查（每项带 skillRef），verify 打包后在干净 profile 冒烟，seams 查询 118 条破坏性变更，compat 扫描已移除 API 的 token。两条通道汇成同一个结论：插件对目标宿主成立。</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0.28" y2="1">
     <stop offset="0" stop-color="#131a2a"/><stop offset="1" stop-color="#0c1016"/>
@@ -35,11 +35,11 @@
 <g><rect x="531" y="126" width="84" height="32" rx="9" fill="#202839" stroke="#2e374b"/>
 <text x="573.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">SKILL.md</text></g>
 <g><rect x="624" y="126" width="104" height="32" rx="9" fill="#202839" stroke="#2e374b"/>
-<text x="676.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">guide/ · 19</text></g>
+<text x="676.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">guide/ · 22</text></g>
 <g><rect x="737" y="126" width="152" height="32" rx="9" fill="#202839" stroke="#2e374b"/>
-<text x="813.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">official-docs · 481</text></g>
+<text x="813.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">official-docs · 1047</text></g>
 <g><rect x="898" y="126" width="134" height="32" rx="9" fill="#202839" stroke="#2e374b"/>
-<text x="965.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">data/seams · 26</text></g>
+<text x="965.0" y="147" text-anchor="middle" fill="#a8b1c4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">data/seams · 118</text></g>
 
 <!-- split -->
 <path d="M550 182 V192" fill="none" stroke="#8496f5" stroke-width="1.6"/>
@@ -65,7 +65,7 @@
   <text x="80" y="350.5" text-anchor="middle" fill="#8496f5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">2</text>
   <text x="104" y="344" fill="#f0f3f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700">description → 会话技能目录</text>
   <text x="104" y="367" fill="#a8b1c4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">description 决定宿主何时把技能放进上下文</text>
-  <text x="104" y="384" fill="#7c8598" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">agent 自行判断是否加载，正文 116 行</text>
+  <text x="104" y="384" fill="#7c8598" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">agent 自行判断是否加载，正文 120 行</text>
 </g>
 
 <g>
@@ -73,7 +73,7 @@
   <circle cx="80" cy="436" r="13" fill="#242d42"/>
   <text x="80" y="440.5" text-anchor="middle" fill="#8496f5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">3</text>
   <text x="104" y="434" fill="#f0f3f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700">resourceBase → 按需取页</text>
-  <text x="104" y="457" fill="#a8b1c4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">guide/ 19 篇 · version-matrix.md · migration-0.2.md</text>
+  <text x="104" y="457" fill="#a8b1c4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">guide/ 22 篇 · version-matrix.md · migration-0.3.md</text>
   <text x="104" y="474" fill="#7c8598" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">仅引用时读取，无网络、无写入、无模型调用</text>
 </g>
 
@@ -101,7 +101,7 @@
   <text x="626" y="440.5" text-anchor="middle" fill="#8496f5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">3</text>
   <text x="650" y="434" fill="#f0f3f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700">verify → pack → 干净 profile</text>
   <text x="650" y="457" fill="#a8b1c4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">临时 DSH_HOME：安装 / 启动 / 卸载冒烟</text>
-  <text x="650" y="474" fill="#7c8598" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">seams：26 条记录，未知即退出码 3</text>
+  <text x="650" y="474" fill="#7c8598" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">seams 118 条 · compat 扫旧 API</text>
 </g>
 
 <!-- skillRef: check item -> skill section -->
@@ -119,5 +119,5 @@
 
 <!-- footer -->
 <text x="48" y="622" fill="#7c8598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">只读 · 无网络 · 无模型调用 · filesystem:read · 卸载即撤销</text>
-<text x="1052" y="622" text-anchor="end" fill="#7c8598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">26 条 seam（19 L · 6 S · 1 B）· 16 项检查</text>
+<text x="1052" y="622" text-anchor="end" fill="#7c8598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">118 条 seam（19 L · 46 K · 13 U · 33 P · 6 S · 1 B）· 16 项检查</text>
 </svg>

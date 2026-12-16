@@ -182,4 +182,4 @@ Documentación comunitaria de desarrollo — plantillas/tutoriales/errores, list
 - Comunidad/ecosistema: `references/community-ecosystem.md` + `references/community-repo-deep-dive.md`
 - Todas las URLs de fuentes: `references/sources.md`
 - [Matriz de versiones](version-matrix.md) — los cuatro valores «latest», etiquetas `latest` congeladas, fallas de compatibilidad y selección de rango de peers.
-- [Lista de migración](migration-0.2.md) — §0–§12 cubren todos los cambios incompatibles de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cubre `0.2.1-alpha.2` como 19 seams citables (`L1`–`L19`) y §14 cubre los 46 seams de la línea 0.2.2 incluidos en la etiqueta rc.3 (`K1`–`K46`) más los 13 de la próxima versión aparte.
+- [Listas de migración](migration-0.2.md) — §0–§12 cubren todos los cambios incompatibles de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cubre `0.2.1-alpha.2` como 19 seams citables (`L1`–`L19`) y §14 cubre los 46 seams de la línea 0.2.2 incluidos en la etiqueta rc.3 (`K1`–`K46`). [migration-0.3.md](migration-0.3.md) añade U1–U13 y P1–P33 para el corredor 0.2.2-rc.3 → 0.3.0-rc.3.

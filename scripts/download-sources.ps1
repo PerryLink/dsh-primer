@@ -1,5 +1,5 @@
 ﻿# DeepSeek Harness 插件开发资料全量下载脚本
-# 输出: dsh-plugin-guide/downloads/{web,github,community} + manifest.tsv
+# 输出: dsh-primer/downloads/{web,github,community} + manifest.tsv
 # 参数: -DocRoot <路径> 官方 checkout 的 docs 目录(Phase D 站点路由来源),默认本机 checkout。
 param([string]$DocRoot = 'D:\deepseek-harness\docs')
 $ErrorActionPreference = 'Continue'
@@ -45,7 +45,7 @@ function Get-DefaultBranch([string]$metaFile, [string]$fallback) {
   return $fallback
 }
 
-$ua = @('-H','User-Agent: dsh-plugin-guide-research')
+$ua = @('-H','User-Agent: dsh-primer-research')
 
 # ---------- Phase A: 固定 URL ----------
 Download @('https://raw.githubusercontent.com/cordiverse/cordis/HEAD/README.md',

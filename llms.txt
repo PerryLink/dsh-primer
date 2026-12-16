@@ -11,7 +11,7 @@ The same material ships as an installable DSH bundle so an agent can consult it 
 dsh plugin --profile web add dsh-primer
 ```
 
-Current host line: npm `latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`; 54 npm versions and 49 GitHub releases (all prerelease). The official-docs mirror is pinned to `dsh-v0.3.0-rc.3` (`181d6850…`, 1047 md / 521 zh pairs).
+Current host line: npm `latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`; 54 npm versions and 49 GitHub releases (all prerelease); host Node `^24.22.3 || >=26.13.1`. The official-docs mirror is pinned to `dsh-v0.3.0-rc.3` (`181d6850…`, 1047 md / 521 zh pairs).
 
 ## Start here
 

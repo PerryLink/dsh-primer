@@ -368,7 +368,7 @@ pnpm install --frozen-lockfile
 pnpm run typecheck && pnpm run typecheck:ci
 pnpm test
 pnpm run build
-pnpm run verify:artifacts        # स्व-जाँच + स्कैफ़ोल्ड स्मोक (बिना नेटवर्क)
+pnpm run verify:artifacts        # स्व-जाँच + seam कवरेज + llms पुनरुत्पादन + स्कैफ़ोल्ड स्मोक (बिना नेटवर्क)
 pnpm run verify:self-contained   # पैक + स्वच्छ प्रोफ़ाइल इंस्टॉल/आरंभ/अनइंस्टॉल स्मोक
 pnpm run check:readmes           # पाँच README एक ही अनुभाग-संरचना और कॉन्फ़िग कुंजियाँ साझा करते हैं
 pnpm run check:guides            # अपग्रेड-गाइड manifest मिरर के साथ मेल खाता है
@@ -381,7 +381,7 @@ pnpm pack
 pwsh -File scripts/verify-kit.ps1   # महत्वपूर्ण पथ + लिंक स्कैन (+ -Checkout <checkout> के साथ दस्तावेज़ ड्रिफ़्ट)
 ```
 
-README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (hero के लिए Pillow, आरेख के लिए हाथ से लिखा SVG); यह इडेम्पोटेंट है और `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp` तथा `docs/assets/dsh-primer-flow-v5-{light,dark}.svg` फिर से लिखता है।
+README के चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (hero और इलस्ट्रेटिव टर्मिनल GIF के लिए Pillow, आरेख के लिए हाथ से लिखा SVG); यह इडेम्पोटेंट है और `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp`, `docs/assets/dsh-primer-flow-v5-{light,dark}.svg` तथा `docs/assets/dsh-primer-demo.gif` फिर से लिखता है।
 
 विषय: `dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plugin-development`, `knowledge-base`, `cli`, `scaffold`, `checker`
 

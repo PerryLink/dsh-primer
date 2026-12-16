@@ -1,18 +1,18 @@
 {
   "schema": "dsh-capture/v1",
-  "repository": "dsh-plugin-guide",
+  "repository": "dsh-primer",
   "storyboard": [
     "$ pnpm test"
   ],
   "commands": [
     "pnpm test"
   ],
-  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
+  "renderer": "scripts/gen-readme-assets.py",
   "size": {
-    "hero": "1280x720",
+    "hero": "1440x576",
     "gif": "960x540",
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images are illustrative mockups rendered from real command output and package data, not screenshots."
 }

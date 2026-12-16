@@ -368,7 +368,7 @@ pnpm install --frozen-lockfile
 pnpm run typecheck && pnpm run typecheck:ci
 pnpm test
 pnpm run build
-pnpm run verify:artifacts        # autocomprobación + humo de andamiaje (sin red)
+pnpm run verify:artifacts        # autocomprobación + cobertura + reproducibilidad de llms + humo de andamiaje (sin red)
 pnpm run verify:self-contained   # empaquetado + humo de instalación/arranque/desinstalación en perfil limpio
 pnpm run check:readmes           # los cinco READMEs comparten estructura de secciones y claves
 pnpm run check:guides            # el manifiesto de guías coincide con el espejo
@@ -381,7 +381,7 @@ pnpm pack
 pwsh -File scripts/verify-kit.ps1   # rutas críticas + escaneo de enlaces (+ deriva de docs con -Checkout <checkout>)
 ```
 
-Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero, SVG escrito a mano para el diagrama); es idempotente y reescribe `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-primer-flow-v5-{light,dark}.svg`.
+Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero y el GIF de terminal ilustrativo, SVG escrito a mano para el diagrama); es idempotente y reescribe `docs/assets/dsh-primer-hero-{zh,en}-{light,dark}.webp`, `docs/assets/dsh-primer-flow-v5-{light,dark}.svg` y `docs/assets/dsh-primer-demo.gif`.
 
 Temas: `dsh`, `deepseek-harness`, `dsh-plugin`, `cordis`, `agent-skill`, `plugin-development`, `knowledge-base`, `cli`, `scaffold`, `checker`
 

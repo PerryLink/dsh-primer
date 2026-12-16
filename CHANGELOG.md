@@ -16,15 +16,21 @@
 - README knowledge map and all five language variants add the 0.3.0 guides, the CLI `seams`/`compat` rows and the new five-command surface; block parity, README sync and fact assertions were extended to cover the knowledge-map row count.
 - The package requires Node `^24.22.3 || >=26.13.1` (host floor) and CI runs Node 24. Templates keep their wider generated-package Node range.
 - `llms-full.txt` now contains the three new guides and 25 sources; `llms.txt` and the generated corpus were refreshed for the current repo name and host line.
+- Current-facing identity and docs now match `dsh-primer` and the 0.3.0-rc.3 line: `locale/*.json` titles/descriptions, the icon label, the docs-site `index.html` basePath/title/repo, `_sidebar` links for the new guides, `CONTRIBUTING.md`, `NOTICE.md`, `.ps1` labels, the Node-floor examples in the checker/standards/family routing, `docs/compatibility.md` and the repository social preview. `check:facts` asserts the machine-checkable subset (package, locale, icon, docs site, sidebar, compatibility, README version and Node lines).
+- README illustrations were regenerated from the current facts (22 guide docs, 1047 mirrored pages, 118 seams, 11 test files / 91 tests); `screenshots.json` and `capture.json` point at the current assets. The generator now finds Windows fonts from WSL or the Windows path. The orphaned `docs/assets/dsh-plugin-guide-*` files were removed, and `docs/social-preview.png` was redrawn with the current name and description.
+- The five-language quick-reference migration bullets no longer call U1–U13 "next-version"; they link `migration-0.3.md`.
 
 ### Fixed
 
 - `scripts/sync-official-docs.ps1` and `scripts/verify-kit.ps1` retain their UTF-8 BOM after the 0.3.0 changes.
 - The docs-drift detail probe now compares the target release tag (not `origin/master`) and the workflow fetches that tag.
+- **PowerShell sync was completely broken with `-Ref`:** PowerShell variable names are case-insensitive, so the local `$ref = 'filesystem'` shadowed the `-Ref` parameter and every git sync failed with `ref not found in checkout: filesystem`. The local is now `$resolvedRef`. The script also writes `CLAUDE.md` without an added newline and writes `SNAPSHOT.md` with LF and the same text as the Node sync.
+- `verify-kit.ps1 -Checkout` now compares the checkout against the pinned `Source commit` from `SNAPSHOT.md` (not `origin/master`), scans all five READMEs for links, and includes the 0.3.0 guides, manifest, compatibility declaration and site metadata in the critical paths.
 
 ### Verified
 
-- `pnpm run typecheck`; `pnpm test` **91/91**; `pnpm run build`; `pnpm run verify:artifacts`; `check:readmes`, `check:parity`, `check:facts`, `check:guides`, `check:ps1-bom`, `check:llms`; `node scripts/check-docs-drift.mjs` reports FRESH.
+- `pnpm run typecheck`; `pnpm test` **91/91**; `pnpm run build`; `pnpm run verify:artifacts`; `check:readmes`, `check:parity`, `check:facts` (81 assertions), `check:guides`, `check:ps1-bom`, `check:llms`; `node scripts/check-docs-drift.mjs` reports FRESH; both `npm ci` and `pnpm install --frozen-lockfile` install cleanly.
+- Portable PowerShell 7.7.1: `verify-kit.ps1` passes (97 critical paths, 40 scanned docs, pinned-checkout comparison of 1728 blobs with 0 drift); `sync-official-docs.ps1 -Ref dsh-v0.3.0-rc.3` in a temporary copy produces a mirror byte-identical to the committed Node-synced mirror except for the snapshot timestamp.
 
 ## [0.4.15] - 2026-12-15
 

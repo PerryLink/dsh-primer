@@ -168,7 +168,7 @@ function tableDataRowsInSection(text, ordinal) {
   const host = facts.host
   // Every prose file that states the host line must restate these exact tokens.
   const docFiles = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md', 'SKILL.md', 'guide/version-matrix.md', 'llms.txt', 'llms-full.txt']
-  const tokens = [host.npmLatest, host.npmNext, host.npmAlpha, host.newestTag, String(host.npmVersionCount), String(host.githubReleaseCount)]
+  const tokens = [host.npmLatest, host.npmNext, host.npmAlpha, host.newestTag, String(host.npmVersionCount), String(host.githubReleaseCount), host.node]
   for (const f of docFiles) {
     const t = read(f)
     const missing = tokens.filter((token) => !t.includes(token))
@@ -303,6 +303,61 @@ function tableDataRowsInSection(text, ordinal) {
   if (!changelog.includes(`## [${pkg.version}]`)) {
     bad('CHANGELOG section', `no "## [${pkg.version}]" section for the current package.json version`)
   } else ok('CHANGELOG section', pkg.version)
+}
+
+// ---- 8. Repository identity and declared compatibility --------------------------
+// The 2026-12-16 audit found the package renamed to dsh-primer while the plugin
+// display metadata, docs site basePath and compatibility declaration still named
+// dsh-plugin-guide or quoted the old Node floor. Guard the current spellings.
+{
+  const pkg = JSON.parse(read('package.json'))
+  if (pkg.name !== 'dsh-primer') bad('package name', `expected dsh-primer, found ${pkg.name}`)
+  else ok('package name', pkg.name)
+
+  for (const file of ['locale/en.json', 'locale/zh.json']) {
+    const locale = JSON.parse(read(file))
+    if (locale?.meta?.title !== 'dsh-primer') bad(`${file} title`, `expected dsh-primer, found ${locale?.meta?.title}`)
+    else ok(`${file} title`, locale.meta.title)
+  }
+
+  for (const [file, needle] of [
+    ['README.md', `当前版本 \`${pkg.version}\``],
+    ['README-en.md', `Current version \`${pkg.version}\``],
+    ['README-es.md', `Versión actual \`${pkg.version}\``],
+    ['README-pt.md', `Versão atual \`${pkg.version}\``],
+    ['README-hi.md', `वर्तमान संस्करण \`${pkg.version}\``],
+  ]) {
+    if (!read(file).includes(needle)) bad(`${file} version line`, `does not carry ${needle}`)
+    else ok(`${file} version line`, pkg.version)
+  }
+
+  const html = read('index.html')
+  for (const [name, needle] of [
+    ['docsify title', '<title>dsh-primer —'],
+    ['docsify name', "name: 'dsh-primer'"],
+    ['docsify repo', "repo: 'PerryLink/dsh-primer'"],
+    ['docsify basePath', "basePath: '/dsh-primer/'"],
+  ]) {
+    if (!html.includes(needle)) bad(name, `index.html does not contain ${needle}`)
+    else ok(name, needle)
+  }
+
+  if (!read('icon.svg').includes('aria-label="dsh-primer"')) bad('icon label', 'icon.svg does not say dsh-primer')
+  else ok('icon label', 'dsh-primer')
+
+  const compat = read('docs/compatibility.md')
+  if (!compat.includes(`\`engines.node\`: \`${pkg.engines.node}\``)) bad('compat engines.node', 'docs/compatibility.md disagrees with package.json')
+  else ok('compat engines.node', pkg.engines.node)
+  if (!compat.includes(`\`engines.dsh\`: \`${pkg.engines.dsh}\``)) bad('compat engines.dsh', 'docs/compatibility.md disagrees with package.json')
+  else ok('compat engines.dsh', 'matches package.json')
+  if (!compat.includes(pkg.peerDependencies['@deepseek-ai/dsh'])) bad('compat peer range', 'docs/compatibility.md disagrees with package.json')
+  else ok('compat peer range', 'matches package.json')
+
+  const sidebar = read('_sidebar.md')
+  for (const link of ['guide/migration-0.3.md', 'guide/cordis-in-dsh.md', 'guide/surface-atlas.md']) {
+    if (!sidebar.includes(`(${link})`)) bad('docs site navigation', `_sidebar.md is missing ${link}`)
+    else ok('docs site navigation', link)
+  }
 }
 
 if (asJson) {

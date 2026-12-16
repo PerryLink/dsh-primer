@@ -1,4 +1,4 @@
-# Contributing to dsh-plugin-guide
+# Contributing to dsh-primer
 
 Thanks for helping. This project is maintained as a normal member of the PerryLink DSH plugin family.
 

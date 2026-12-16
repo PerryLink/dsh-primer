@@ -1,4 +1,4 @@
-﻿# dsh-plugin-guide 社区文章归档脚本（幂等：已存在且非空则跳过）
+﻿# dsh-primer 社区文章归档脚本（幂等：已存在且非空则跳过）
 # 输出: downloads/web/community-articles/{zh,en,hn}/<slug>.html + _download.log + README.md
 # 来源: downloads/_research/{chinese,english}-community-scan.md 中标 200 的 URL + 08-15 增量扫描线索。
 #   已知反爬站(知乎/InfoQ/venturebeat/thenextweb/twitter/youtube/reddit/腾讯新闻 501 等)不在清单内,记录见两份扫描报告。

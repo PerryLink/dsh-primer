@@ -1,16 +1,16 @@
 [
   {
-    "path": "docs/assets/dsh-plugin-guide-hero.png",
+    "path": "docs/assets/dsh-primer-hero-en-light.webp",
     "kind": "hero",
-    "alt": "dsh-plugin-guide terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-plugin-guide test run; 80 tests passed.",
+    "alt": "dsh-primer: version first, then build — progressive-disclosure hero",
+    "caption": "Illustrative mockup: the dsh-primer progressive-disclosure hero.",
     "illustrative": true
   },
   {
-    "path": "docs/assets/dsh-plugin-guide-demo.gif",
+    "path": "docs/assets/dsh-primer-demo.gif",
     "kind": "demo",
-    "alt": "Animated dsh-plugin-guide terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "alt": "Animated dsh-primer terminal session",
+    "caption": "Illustrative mockup: rendered from a dsh-primer test run.",
     "illustrative": true
   }
 ]
