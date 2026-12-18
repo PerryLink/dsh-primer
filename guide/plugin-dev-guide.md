@@ -4,7 +4,7 @@
 > 事实来源全部记录在 [sources.md](../references/sources.md)；官方原文全文副本在 [references/official-docs/](../references/official-docs/)。
 > 本文档为"指引"，不是"替代品"：开发中遇到精确签名/字段，永远以官方文档副本与生成式参考（subsystems 页、cordis-api 页）为准。
 > 组合级运营（多仓版本编排、发布流水线、宿主破坏兼容时的迁移波）见 [release-engineering.md](release-engineering.md)；中文稿：[release-engineering.zh-CN.md](release-engineering.zh-CN.md)。
-> **0.3.0-rc.3 入口**：新增/重划的扩展面见 [surface-atlas.md](surface-atlas.md)；`0.2.2-rc.3` 之后的升级见 [migration-0.3.md](migration-0.3.md)；DSH 里的 Cordis 版本差异见 [cordis-in-dsh.md](cordis-in-dsh.md)。
+> **0.3.0-rc.4 入口**：新增/重划的扩展面见 [surface-atlas.md](surface-atlas.md)；`0.2.2-rc.3` 之后的升级见 [migration-0.3.md](migration-0.3.md)；DSH 里的 Cordis 版本差异见 [cordis-in-dsh.md](cordis-in-dsh.md)。
 
 ---
 
@@ -519,7 +519,7 @@ bundle 挂一个普通 provider 插件：`inject = ['cmdlineArgs']`，用 `@deep
 **身份与依赖（最致命）**
 - **cordis 双副本 / 双 Cordis 分裂**：插件构建时若从 `.pnpm` 副本解析 cordis，与 harness 的 vendored 副本是"两个模块"，`declare module` 增强合并不了 → 报 `Property 'tools' does not exist on type 'Context'`。构建期把 cordis 解析到 harness 的 `vendor/cordis`；npm 安装路径下 peer 必须与宿主同一身份——**scoped `@deepseek-ai/cordis` 与 unscoped `cordis` 混用同样分裂**（dsh-tools 的类型只增强 scoped 版本）。独立包把 cordis 设为 peerDependency（+ dev），版本对齐宿主。
 - **官方 `@deepseek-ai/*` 包曾未发布公共 npm**（rc 早期）：社区 bundle 的 `dependencies` 留空，靠 profile 的 pnpm 闭包 flat fallback（`$DSH_HOME/profiles/node_modules`）注入；声明了反而解析失败。rc.6 起公开包可用（from-scratch 教程锁 `0.1.0-rc.6`、cordis `4.0.1`），两条时间线的资料都要知道，按当时宿主版本取舍。
-- **npm `latest` 陷阱**：主包 `@deepseek-ai/dsh` 的 `latest`/`next` 现在都是 `0.3.0-rc.3`（`alpha`=`0.3.0-alpha.1`）；但子包 `latest` 仍冻结在远古版本（`dsh-tools` / `dsh-base` / `dsh-headless` / `dsh-session-persistence-jsonl` 的 `latest`=0.0.1-rc.1），所以不要裸装子包，写死版本或钉 `next`/`alpha`。`@deepseek-ai/cordis` 是 DSH 的 wrapper（当前 `4.2.1`，上游 core `4.0.0-rc.12`），不是上游最新。**无作用域 `dsh` 包是无关项目 node-dsh**（"A shell written in JavaScript"）——官方 CLI 包是 `@deepseek-ai/dsh`，别装错。完整谱系与复核命令见 [version-matrix.md](version-matrix.md) §1/§7。
+- **npm `latest` 陷阱**：主包 `@deepseek-ai/dsh` 的 `latest`/`next` 现在都是 `0.3.0-rc.4`（`alpha`=`0.3.0-alpha.1`）；但子包 `latest` 仍冻结在远古版本（`dsh-tools` / `dsh-base` / `dsh-headless` / `dsh-session-persistence-jsonl` 的 `latest`=0.0.1-rc.1），所以不要裸装子包，写死版本或钉 `next`/`alpha`。`@deepseek-ai/cordis` 是 DSH 的 wrapper（当前 `4.2.1`，上游 core `4.0.0-rc.12`），不是上游最新。**无作用域 `dsh` 包是无关项目 node-dsh**（"A shell written in JavaScript"）——官方 CLI 包是 `@deepseek-ai/dsh`，别装错。完整谱系与复核命令见 [version-matrix.md](version-matrix.md) §1/§7。
 - **profile 内安装的 `@deepseek-ai/*` 会静默遮蔽运行时自带版本**（解析优先级 `profile > runtime`）：把共享实例的 dsh 包写进 **dependencies** 是错的做法——pnpm 会把它装进 profile，盖掉宿主自带的版本，然后核心服务注册失败（实测 `settings service is absent: mount @deepseek-ai/dsh-settings with @deepseek-ai/dsh-config-editor`，桌面端每次崩溃）。**共享实例的 dsh 包只放 `peerDependencies` + `devDependencies`**；独立版本演进或纯工具型包才放 `dependencies`。
 - ⚠️ **兼容性门禁是强制的，且 `engines.dsh` 优先**（本节早期版本写成"DSH 不校验 peer 版本范围"，**已更正**）：清单**有 `engines.dsh`** 时该范围**单独决定**、`@deepseek-ai/dsh*` peers 被忽略；**没有**时才回退到 peer 规则。`dsh plugin add` 用运行时版本比对生效范围，不匹配即**拒绝安装**，打印范围并给出豁免命令。实测原文（peer 回退分支）：
 
@@ -606,7 +606,7 @@ bundle 挂一个普通 provider 插件：`inject = ['cmdlineArgs']`，用 `@deep
 
 ## 9.1 版本兼容与迁移（0.2 世代必读）
 
-- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代破坏性变更（会话格式 V4）。npm 上 `latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`，最新 tag 是 `dsh-v0.3.0-rc.3`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 54 个 npm 版本与 49 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`。
+- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代破坏性变更（会话格式 V4）。npm 上 `latest`=`0.3.0-rc.4`、`next`=`0.3.0-rc.4`、`alpha`=`0.3.0-alpha.1`，最新 tag 是 `dsh-v0.3.0-rc.4`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 55 个 npm 版本与 50 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`。
 - **peer 范围要写全两侧的 prerelease 元组**（如 `>=0.1.2-rc.1 <0.2.0 || … || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0`）。⚠️ **这个范围会被安装期强制**，不是文档意图：`dsh plugin add` 用运行时版本比对它，不匹配就拒绝安装并打印你声明的范围。所以少一个 0.2.x clause，插件在 0.2.x 宿主上**根本装不上**（拦在安装期，不是运行期）。范围之外仍要靠运行时特性探测——范围只表达"能不能装"，表达不了"某个 API 在不在"。
 - **共享实例的 dsh 包只放 peer + dev**，绝不放 dependencies（否则 profile 内副本会遮蔽运行时版本）。
 - **升级后必做**：`dsh --profile <name> --dump-config` 看有没有 `patch: entry <id> not found`（上游删行/改名后，你的 override 会**静默失效**）；再跑一次真实能力。

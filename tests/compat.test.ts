@@ -8,8 +8,8 @@ import type { SeamIndex, UpgradeGuideIndex } from '../src/cli/lib/seams'
 
 const index: SeamIndex = {
   schema: 'dsh-plugin-guide/seam-index/v1',
-  measuredAt: '2026-12-16',
-  hostBaseline: 'dsh-v0.3.0-rc.3',
+  measuredAt: '2026-12-18',
+  hostBaseline: 'dsh-v0.3.0-rc.4',
   notes: [],
   capabilities: [],
   seams: [
@@ -69,7 +69,7 @@ const index: SeamIndex = {
 
 const guides: UpgradeGuideIndex = {
   schema: 'dsh-plugin-guide/upgrade-guides/v1',
-  generatedFrom: { mirrorRef: 'dsh-v0.3.0-rc.3', mirrorCommit: '0'.repeat(40), source: 'test' },
+  generatedFrom: { mirrorRef: 'dsh-v0.3.0-rc.4', mirrorCommit: '0'.repeat(40), source: 'test' },
   counts: { total: 0, byVersion: {} },
   entries: [],
 }
@@ -89,7 +89,7 @@ describe('compat report', () => {
     try {
       mkdirSync(join(root, 'src'))
       writeFileSync(join(root, 'src', 'index.ts'), "import { x } from 'y'\nexport const v = cordis_inspect_list({})\n")
-      const report = buildCompatReport(index, guides, { root, target: '0.3.0-rc.3' })
+      const report = buildCompatReport(index, guides, { root, target: '0.3.0-rc.4' })
       expect(report.state).toBe('covered')
       expect(report.landedSeams).toBe(4)
       expect(report.searchedSeams).toBe(2)
@@ -112,7 +112,7 @@ describe('compat report', () => {
   it('is unknown rather than "no hit" beyond the index coverage', () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-primer-compat-'))
     try {
-      const report = buildCompatReport(index, guides, { root, target: '0.3.0-rc.4' })
+      const report = buildCompatReport(index, guides, { root, target: '0.3.0-rc.5' })
       expect(report.state).toBe('unknown')
       expect(report.hits).toEqual([])
       expect(report.reason).toMatch(/covers through/i)

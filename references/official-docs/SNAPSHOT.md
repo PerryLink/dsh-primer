@@ -6,13 +6,13 @@
 | Item | Value |
 |---|---|
 | Source checkout | `/home/yy/deepseek-harness` |
-| Source ref | `dsh-v0.3.0-rc.3` |
-| Source commit | `181d6850adc0aee018af2e4d66def7f42f23e3be` |
-| Synced at (UTC) | 2026-12-16T10:06:09Z |
+| Source ref | `dsh-v0.3.0-rc.4` |
+| Source commit | `22a53e17f6b4c38096bfa655da76c46f2f9887b3` |
+| Synced at (UTC) | 2026-12-18T16:08:02Z |
 | Scope | tracked files at the ref: `docs/`, root `AGENTS.md`, `BENCHMARK.md`, `CLAUDE.md` (symlink target text), `CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`, `README.zh.md`/`.i18n.yaml` (the upstream English `README.md` is not in this dir; its snapshot lives in `downloads/github/harness/README.md`), `THIRD_PARTY_NOTICES.md`, `LICENSE`, `packages/AGENTS.md`, `packages/README.md`, `packages/preset/agent-preset/skills/**`, `vendor/README.md`, `website/docs.ts` |
 | File counts | docs/: 1047 md files (521 .zh.md pairs) |
 | Pruned this run | 15 out-of-scope/upstream-deleted entries |
 
 
-> Pinned to `dsh-v0.3.0-rc.3` (commit `181d6850adc0aee018af2e4d66def7f42f23e3be`), not the checkout's master HEAD. Docs that exist only after this ref are not part of the snapshot.
+> Pinned to `dsh-v0.3.0-rc.4` (commit `22a53e17f6b4c38096bfa655da76c46f2f9887b3`), not the checkout's master HEAD. Docs that exist only after this ref are not part of the snapshot.
 Drift check: `node scripts/check-docs-drift.mjs` (no checkout) or `pwsh -File scripts/verify-kit.ps1 -Checkout <checkout>` (tracked files only).

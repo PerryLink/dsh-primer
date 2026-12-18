@@ -253,7 +253,7 @@ Invoke-RestMethod https://api.npmjs.org/downloads/point/last-week/dsh-plugin-gui
 | `docs/user/develop/basic/` | `index`《Your first plugin》、`tool`《Build a tool》、`config`《Plugin configuration》、`publish`《打包与安装》 | 逐一核验 |
 | `docs/user/develop/framework/service.md` | 服务与依赖 | — |
 | `docs/cordis-tutorial/` | 7 章：first-plugin / lifecycle-and-effects / services / events / config / composition-and-hmr / into-the-harness；另引 `docs/cordis-primer.md` | 索引页已取 |
-| 内置 skill（**0.2.2-rc.1 前**的历史形态：`cordis-plugin-development` 等四个） | 位于 `packages/preset/agent-preset/skills/cordis-plugin-development/SKILL.md`，附 `references/{host-plugin,ui-plugin,mcp-bundle,verification,practices,user-actions}.md` 与 `templates/{decoration,mcp}/`；同级 skill 还有 `cordis-composition-reference`、`editing-cordis-compositions`。**当前 0.3.0-rc.3 只有 `dsh-doc` + `dsh-upgrade-plugin`，原文已镜像到 `references/official-docs/packages/preset/agent-preset/skills/**`** | 历史记录；当前见 official-plugin-dev-skill.md |
+| 内置 skill（**0.2.2-rc.1 前**的历史形态：`cordis-plugin-development` 等四个） | 位于 `packages/preset/agent-preset/skills/cordis-plugin-development/SKILL.md`，附 `references/{host-plugin,ui-plugin,mcp-bundle,verification,practices,user-actions}.md` 与 `templates/{decoration,mcp}/`；同级 skill 还有 `cordis-composition-reference`、`editing-cordis-compositions`。**当前 0.3.0-rc.4 只有 `dsh-doc` + `dsh-upgrade-plugin`，原文已镜像到 `references/official-docs/packages/preset/agent-preset/skills/**`** | 历史记录；当前见 official-plugin-dev-skill.md |
 | 官方 npm 版本锚点 | `@deepseek-ai/dsh` latest = **0.2.0-rc.2**（2026-09-29 发布） | npm registry |
 
 > **这就是 `dsh-plugin-guide` 的存在理由**：官方只有 4 篇 basic + 7 章 Cordis 教程，

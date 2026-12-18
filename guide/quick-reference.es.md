@@ -154,7 +154,7 @@ Protocolo de chunks: `block-start` → `text-delta*` → `block-end` (bloque com
 - Junctions de Windows con PowerShell `New-Item -ItemType Junction`; la letra de unidad de vitest en mayúscula `C:/`.
 - `DSH_PERMISSION_MODE=danger-full-access` es de alto riesgo (sin backend de sandbox en Windows, aprobaciones desactivadas); `DSH_*` en `~/.dsh/.env` rompe el arranque.
 - Los archivos de sesión son zstd multiframe: usa `scanZstdFrames`/`createZstdFrameDecoder` (`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`).
-- npm: `dsh` sin alcance es el proyecto ajeno node-dsh (un shell) — instala `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` y `@deepseek-ai/dsh-session-persistence-jsonl` aún publican un `latest` obsoleto (0.0.1-rc.1), fija `next` (`0.3.0-rc.3`) o `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (el wrapper que vendoriza DSH 0.3.0-rc.3; base upstream 4.0.0-rc.12); dsh-core/dsh-sdk siguen sin publicarse (verificado 2026-12-16).
+- npm: `dsh` sin alcance es el proyecto ajeno node-dsh (un shell) — instala `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.4`, `next`=`0.3.0-rc.4`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` y `@deepseek-ai/dsh-session-persistence-jsonl` aún publican un `latest` obsoleto (0.0.1-rc.1), fija `next` (`0.3.0-rc.4`) o `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (el wrapper que vendoriza DSH 0.3.0-rc.4; base upstream 4.0.0-rc.12); dsh-core/dsh-sdk siguen sin publicarse (verificado 2026-12-18).
 - Haz `resolve()` en ambos lados antes de comparar rutas (trampa de barras invertidas de Windows).
 
 ## Enlaces de documentación
@@ -172,7 +172,7 @@ Documentación comunitaria de desarrollo — plantillas/tutoriales/errores, list
 
 ## Índice de fuentes clave
 
-- Documentación oficial textual: `references/official-docs/docs/**` (1047 páginas, incluye 521 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.3.0-rc.3`, commit `181d6850…`)
+- Documentación oficial textual: `references/official-docs/docs/**` (1047 páginas, incluye 521 pares `.zh.md`; espejo fijado en la etiqueta `dsh-v0.3.0-rc.4`, commit `22a53e17…`)
 - Restricciones raíz del repo: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; estado de sincronización en `references/official-docs/SNAPSHOT.md`
 - HTML del sitio: `downloads/web/site/**` (sitio completo EN+ZH) + `downloads/manifest.tsv`
 - Cordis upstream: `downloads/github/cordis/**` + investigación `references/upstream-cordis.md`
@@ -182,4 +182,4 @@ Documentación comunitaria de desarrollo — plantillas/tutoriales/errores, list
 - Comunidad/ecosistema: `references/community-ecosystem.md` + `references/community-repo-deep-dive.md`
 - Todas las URLs de fuentes: `references/sources.md`
 - [Matriz de versiones](version-matrix.md) — los cuatro valores «latest», etiquetas `latest` congeladas, fallas de compatibilidad y selección de rango de peers.
-- [Listas de migración](migration-0.2.md) — §0–§12 cubren todos los cambios incompatibles de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cubre `0.2.1-alpha.2` como 19 seams citables (`L1`–`L19`) y §14 cubre los 46 seams de la línea 0.2.2 incluidos en la etiqueta rc.3 (`K1`–`K46`). [migration-0.3.md](migration-0.3.md) añade U1–U13 y P1–P33 para el corredor 0.2.2-rc.3 → 0.3.0-rc.3.
+- [Listas de migración](migration-0.2.md) — §0–§12 cubren todos los cambios incompatibles de `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 cubre `0.2.1-alpha.2` como 19 seams citables (`L1`–`L19`) y §14 cubre los 46 seams de la línea 0.2.2 incluidos en la etiqueta rc.3 (`K1`–`K46`). [migration-0.3.md](migration-0.3.md) añade U1–U13 y P1–P33 para el corredor 0.2.2-rc.3 → 0.3.0-rc.4.

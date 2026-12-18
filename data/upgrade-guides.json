@@ -1,8 +1,8 @@
 {
   "schema": "dsh-plugin-guide/upgrade-guides/v1",
   "generatedFrom": {
-    "mirrorRef": "dsh-v0.3.0-rc.3",
-    "mirrorCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+    "mirrorRef": "dsh-v0.3.0-rc.4",
+    "mirrorCommit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
     "source": "docs/upgrade-guide/**/guide.md"
   },
   "counts": {

@@ -33,13 +33,13 @@
 
 ## C. 本地 checkout 文档副本（references/official-docs/）
 
-- `docs/**`（**1047 个 md**，含 521 个 `.zh.md` 双语对；2026-12-16 按**发布 tag** `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量；另含官方 preset skill `dsh-doc` 与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`）（计数以 `references/official-docs/SNAPSHOT.md` 为准）
+- `docs/**`（**1047 个 md**，含 521 个 `.zh.md` 双语对；2026-12-18 按**发布 tag** `dsh-v0.3.0-rc.4`（`22a53e17adc0aee018af2e4d66def7f42f23e3be`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量；另含官方 preset skill `dsh-doc` 与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`）（计数以 `references/official-docs/SNAPSHOT.md` 为准）
 - 仓库根文件（**2026-08-14 晚新增**）：`AGENTS.md`、`CLAUDE.md`（上游为 symlink→AGENTS.md，副本存其目标文本）、`BENCHMARK.md`、`CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`、`README-zh.md`/`.i18n.yaml`、`THIRD_PARTY_NOTICES.md`、`LICENSE`
 - `packages/AGENTS.md` · `packages/README.md` · `vendor/README.md`
 - `website-docs.ts`（站点投影清单）
 - 上游英文 `README.md` 不进入本目录（与 KB 索引同名），线上快照在 `downloads/github/harness/README.md`
 - 同步脚本本次加固：pathspec 全部 `:(top)` 锚定（避免 basename 全局匹配误收仓库深处 symlink）；Windows 下无法解出的 symlink 按其 blob 目标文本落地；目的目录只保留范围内条目（曾因一次失败抽取残留污染，已由脚本自动修剪 107 项）。
-- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.3 快照内 24 个版本目录、283 条指南；**无 index、无任何入链**，全部条目见 `data/upgrade-guides.json`）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像。
+- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.4 快照内 24 个版本目录、283 条指南；**无 index、无任何入链**，全部条目见 `data/upgrade-guides.json`）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像。
 - **官方自带插件开发技能不在 `docs/` 下**：在 `packages/preset/agent-preset/skills/**`（本库要点摘录见 [official-plugin-dev-skill.md](official-plugin-dev-skill.md)）。
 
 ## D. 社区与生态（downloads/community/ + references/community-ecosystem.md）

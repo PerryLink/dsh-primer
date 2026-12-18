@@ -269,7 +269,7 @@ export function seamsSince(index: SeamIndex, target: string): SeamsSinceResult {
       target,
       state: 'unknown',
       seams: [],
-      reason: `cannot parse version "${target}". Give a DSH version such as 0.3.0-rc.3.`,
+      reason: `cannot parse version "${target}". Give a DSH version such as 0.3.0-rc.4.`,
     }
   }
   const boundary = compareVersions(target, index.hostBaseline.replace(/^dsh-v/i, ''))

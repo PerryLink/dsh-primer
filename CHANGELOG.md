@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-18
+
+### Changed
+
+- **DSH `0.3.0-rc.4` baseline.** The official-docs mirror was re-synced to `dsh-v0.3.0-rc.4` (`22a53e17…`, `pruned=15`): the rc.3→rc.4 scope has zero docs/skills diff, so the snapshot keeps **1047 md / 521 zh pairs**, 24 upgrade-guide directories and 283 guides. Host facts: **55 npm versions / 50 GitHub Releases**, `latest`=`next`=`0.3.0-rc.4`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.4`; Cordis wrapper remains `4.2.1` (upstream `4.0.0-rc.12`), Node `^24.22.3 || >=26.13.1`.
+- **Pins and fixtures:** `VERIFY_BASE_SPEC` / `VERIFY_HEADLESS_SPEC` now pin `@deepseek-ai/dsh-{base,headless}@0.3.0-rc.4`; `DSH_BASELINE` is `0.3.0-rc.4`; the compat workflow matrix runs `0.2.2-rc.5` and `0.3.0-rc.4`; both devDependencies and `dshVersions` align to `0.3.0-rc.4`; `tests/compat.test.ts` and `tests/seams.test.ts` follow the new baseline while the seam counts stay 283 / 115 / 168.
+- **Docs:** all five READMEs, `SKILL.md`, `guide/version-matrix.md`, the five quick references, `migration-0.2.md`, `migration-0.3.md`, `cordis-in-dsh.md`, `surface-atlas.md`, `plugin-dev-guide.md`, `links.md`, `docs/compatibility.md` and `guide/unfixed-issues.md` follow the rc.4 baseline. `migration-0.3.md` records rc.3's guide-less blocking-timeout/CUA-approval additions and rc.4's bash optional-description backport; the stale `bash description 必填` row now states the model-schema-vs-execution split and no longer cites a missing `packages/core/tools/src/ptc.ts`.
+- **Generated data:** `data/upgrade-guides.json`, `llms.txt` and `llms-full.txt` were regenerated from the rc.4 mirror; package version `0.5.1`; lockfiles refreshed.
+
 ## [0.5.0] - 2026-12-16
 
 ### Added

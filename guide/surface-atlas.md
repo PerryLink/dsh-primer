@@ -2,7 +2,7 @@
 
 > **用途**：先找到扩展点，再读对应官方页。这里不重复官方契约；API 是否存在用 `seams`，指南是否漏账用 `seams --coverage`。
 >
-> **基线**：`dsh-v0.3.0-rc.3`。官方镜像里的路径都相对 `references/official-docs/`；本页的链接写成 `../references/official-docs/...`。
+> **基线**：`dsh-v0.3.0-rc.4`。官方镜像里的路径都相对 `references/official-docs/`；本页的链接写成 `../references/official-docs/...`。
 
 ## 1. Host / Agent 主干
 
@@ -50,7 +50,7 @@
 |---|---|---|
 | Account / DeepSeek 登录 | `docs/subsystems/account.md` | 账号与 API key 的接缝；凭据在 `docs/subsystems/credentials.md` |
 | Connector / 第三方应用 | 官方技能 `packages.md` 的包表；`docs/subsystems/account.md`、`docs/subsystems/im.md` | connector 包 README 在宿主 checkout，不在本镜像 |
-| Computer Use / CUA | `docs/subsystems/computer-use.md`、`docs/user/guide/computer-use.md` | P28–P30、U5；0.3.0-rc.3 默认开启 |
+| Computer Use / CUA | `docs/subsystems/computer-use.md`、`docs/user/guide/computer-use.md` | P28–P30、U5；0.3.0-rc.4 默认开启 |
 | IM 渠道 | `docs/subsystems/im.md` | — |
 | Read aloud / voice | `docs/subsystems/read-aloud.md`、`docs/subsystems/voice-input.md` | — |
 | Shared texture / 帧转发 | `docs/subsystems/shared-texture.md` | — |
@@ -71,5 +71,5 @@
 ## 6. 这份地图不包含什么
 
 - 官方镜像里所有页面仍在 `references/official-docs/docs/`；本页只给路由。
-- 283 条升级指南里，115 条有结构化 seam、168 条没有。`dsh-plugin-dev seams --coverage --target 0.3.0-rc.3` 列出未建账项；`dsh-plugin-dev compat --target 0.3.0-rc.3` 扫源码里的可疑移除 token。
-- 0.3.0-rc.3 的 vendor 内核事实单独放在 [cordis-in-dsh.md](cordis-in-dsh.md)。
+- 283 条升级指南里，115 条有结构化 seam、168 条没有。`dsh-plugin-dev seams --coverage --target 0.3.0-rc.4` 列出未建账项；`dsh-plugin-dev compat --target 0.3.0-rc.4` 扫源码里的可疑移除 token。
+- 0.3.0-rc.4 的 vendor 内核事实单独放在 [cordis-in-dsh.md](cordis-in-dsh.md)。

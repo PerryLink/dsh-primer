@@ -2,7 +2,7 @@
 
 > **适用对象**：所有针对 DeepSeek Harness `0.1.6-alpha.2` 及更早版本开发的第三方插件（bundle / 纯 cordis 插件 / UI 插件 / MCP 配置包）。
 > **基线 1（0.1.6→0.2.1 线）**：本文件对照 `d743267388641bc76f17c45ce8b4c231aed1d32c`（tag `dsh-v0.2.1-alpha.2`，2026-10-09）核验；区间起点为 `ddefc45fbc7f8e46dd73185e68295696d1297887`（tag `dsh-v0.1.6-alpha.2`，2026-09-17）。
-> **基线 2（0.2.2 线）**：本文件 §14 的 0.2.2 线分析仍以 `0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`；当前镜像已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16）。`0.2.2-rc.3` 之后的 U/P 走廊见 [migration-0.3.md](migration-0.3.md)。
+> **基线 2（0.2.2 线）**：本文件 §14 的 0.2.2 线分析仍以 `0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`；当前镜像已重同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18）。`0.2.2-rc.3` 之后的 U/P 走廊见 [migration-0.3.md](migration-0.3.md)。
 > **覆盖范围**：§0–§12 覆盖 `0.1.6-alpha.2` → `0.2.1-alpha.1`；
 > **§13 覆盖 `0.2.1-alpha.1` → `0.2.1-alpha.2`（19 个 seam，`L1`–`L19`）**；
 > **§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**；原先单列的 `v0.2.2-rc.2` 13 条现在已在 [migration-0.3.md](migration-0.3.md) 中补齐落地 target（U1–U13），不再算"下一版"。
@@ -18,7 +18,7 @@
 
 ## 1. 版本与发布线（先认清"最新"是哪一个）
 
-> **这是 0.2.2 线的历史测量（2026-10-09）**；当前 0.3.0-rc.3 的 npm/Node/Cordis 与镜像数字见 [version-matrix.md](version-matrix.md) 与 `data/facts.json`，本节保留为 0.2 世代的证据链。
+> **这是 0.2.2 线的历史测量（2026-10-09）**；当前 0.3.0-rc.4 的 npm/Node/Cordis 与镜像数字见 [version-matrix.md](version-matrix.md) 与 `data/facts.json`，本节保留为 0.2 世代的证据链。
 
 | 问题 | 答案（**2026-10-09 复核**；完整谱系见 [version-matrix.md](version-matrix.md)） |
 |---|---|
@@ -181,7 +181,7 @@ agent.inject({ content, source: { kind: 'my-plugin' } })
 
 ## 10. 官方新增的"插件开发"一等公民资料（先读原文）
 
-DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.0-rc.3）有两个技能，镜像已逐字保存：
+DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.0-rc.4）有两个技能，镜像已逐字保存：
 
 | 文件 | 内容 |
 |---|---|
@@ -273,7 +273,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 > **口径（与 §2/§13 相同）**：官方 `docs/upgrade-guide/v<X>/` 的目录名 `X` 是**变更被写下的版本**，
 > 描述的是**从 X 升到下一个 release** 的行为；表里 `landed` 列才是**变更落地**的版本。
 > 因此 `K1`–`K22` 落 `0.2.2-alpha.3`、`K23`–`K27` 落 `0.2.2-rc.1`、`K28`–`K46` 落 `0.2.2-rc.2`，
-> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`），这 46 条的官方原文都在其范围内。
+> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`），这 46 条的官方原文都在其范围内。
 >
 > **不要混淆下一版**：`v0.2.2-rc.2/` 的 13 条在 rc.3 tag 之后才进入发布线，已统一迁到 [migration-0.3.md](migration-0.3.md) 的 U1–U13，并补齐了 `0.2.3-alpha.1` / `0.2.3-alpha.2` / `0.3.0-rc.2` 的落地 target。
 
@@ -344,7 +344,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 | U12 | `guide.md` | Shared search filter replaces rankByName and searchMode |
 | U13 | `guide.md` | Shell and read_image failures use consolidated error codes |
 
-> 这 13 条已经落地：多数为 `0.2.3-alpha.1`，U3（`cordis-root-and-intercept-metadata`，Cordis 上游 rc.12）为 `0.2.3-alpha.2`，U5（macOS CUA provider 改名）为 `0.3.0-rc.2`。当前 0.3.0-rc.3 宿主 vendor 的 Cordis wrapper 是 4.2.1（上游 core 仍为 4.0.0-rc.12）。
+> 这 13 条已经落地：多数为 `0.2.3-alpha.1`，U3（`cordis-root-and-intercept-metadata`，Cordis 上游 rc.12）为 `0.2.3-alpha.2`，U5（macOS CUA provider 改名）为 `0.3.0-rc.2`。当前 0.3.0-rc.4 宿主 vendor 的 Cordis wrapper 是 4.2.1（上游 core 仍为 4.0.0-rc.12）。
 
 ---
 

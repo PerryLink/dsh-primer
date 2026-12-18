@@ -45,12 +45,12 @@
 | 主题 | 本地副本 | GitHub 直链 |
 |---|---|---|
 | 会话格式版本状态（**版本权威**） | `docs/session-format-status.md`（**版本权威**；镜像基线已更新为 `latestReleasedVersion: 4` / `evidenceTag: dsh-v0.2.0-rc.2`） | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/session-format-status.md) |
-| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.3` 内 24 个版本目录、283 条 `guide.md`） | `docs/upgrade-guide/v0.1.7-rc.2/**` … `v0.3.0-rc.2/**`；全部条目见 `data/upgrade-guides.json`，未结构化项用 `seams --coverage` 查 | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/docs/upgrade-guide) |
+| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.4` 内 24 个版本目录、283 条 `guide.md`） | `docs/upgrade-guide/v0.1.7-rc.2/**` … `v0.3.0-rc.2/**`；全部条目见 `data/upgrade-guides.json`，未结构化项用 `seams --coverage` 查 | [目录（v0.3.0-rc.4 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/docs/upgrade-guide) |
 | 持久化类型变更记录（含 V4 声明） | `docs/persistence-changes/**`（`2026-09-16-session-format-v4.md`、`finalized/v4.json`、`historical-formats/v3.md`…） | [目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/persistence-changes) |
 | 圆角规范 | `docs/ui-radius.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/ui-radius.md) |
 | Web 样式 | `docs/web-styling.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/web-styling.md) |
 | 持久化 schema | `docs/persistence-schema.json`（`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像） | [docs 目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs) |
-| **官方自带插件开发技能**（preset 内，最该读的原文） | 不在 `docs/` 下：镜像逐字包含 `dsh-doc`（17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`，共 45 个文件）；定位说明见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills) |
+| **官方自带插件开发技能**（preset 内，最该读的原文） | 不在 `docs/` 下：镜像逐字包含 `dsh-doc`（17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`，共 45 个文件）；定位说明见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.4 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills) |
 
 ## 3. 官方仓库与直链（GitHub，master 分支）
 

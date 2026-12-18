@@ -72,7 +72,7 @@ describe('seam index integrity', () => {
     expect(index.seams.filter((s) => /^U\d+$/.test(s.id))).toHaveLength(13)
     expect(index.seams.filter((s) => /^P\d+$/.test(s.id))).toHaveLength(33)
     expect(index.unreleased).toBeUndefined()
-    expect(index.hostBaseline).toBe('dsh-v0.3.0-rc.3')
+    expect(index.hostBaseline).toBe('dsh-v0.3.0-rc.4')
     // A record whose guide was authored early but whose implementation landed
     // much later keeps the landing version, not the authored directory.
     expect(index.seams.find((s) => s.id === 'U5')?.target).toBe('0.3.0-rc.2')
@@ -148,13 +148,13 @@ describe('third state and guide coverage', () => {
   const guides = loadUpgradeGuideIndex()
 
   it('answers a window at or below the index baseline', () => {
-    expect(seamsSince(index, '0.3.0-rc.3').state).toBe('none')
+    expect(seamsSince(index, '0.3.0-rc.4').state).toBe('none')
     expect(seamsSince(index, '0.2.2-rc.5').state).toBe('found')
     expect(seamsSince(index, '0.2.2-rc.5').seams.map((s) => s.id)).toContain('P1')
   })
 
   it('refuses to answer for a version newer than its coverage', () => {
-    const result = seamsSince(index, '0.3.0-rc.4')
+    const result = seamsSince(index, '0.3.0-rc.5')
     expect(result.state).toBe('unknown')
     expect(result.seams).toEqual([])
     expect(result.reason).toMatch(/covers changes through/i)
@@ -162,7 +162,7 @@ describe('third state and guide coverage', () => {
   })
 
   it('joins the guide manifest with the structured seam docs', () => {
-    const report = coverage(index, guides, '0.3.0-rc.3')
+    const report = coverage(index, guides, '0.3.0-rc.4')
     expect(report.state).toBe('covered')
     expect(report.landed).toBe(283)
     expect(report.indexed).toBe(115)
@@ -170,12 +170,12 @@ describe('third state and guide coverage', () => {
     expect(report.unindexedEntries).toHaveLength(168)
     expect(report.unindexedEntries.every((e) => !index.seams.some((s) => s.doc === e.doc))).toBe(true)
     // The index's declared boundary is the same host the guide manifest covers.
-    expect(coverage(index, guides, '0.3.0-rc.4').state).toBe('unknown')
+    expect(coverage(index, guides, '0.3.0-rc.5').state).toBe('unknown')
   })
 
   it('only returns seams whose landing version is at or before the host', () => {
     expect(seamsLandedBy(index, '0.2.2-rc.5').some((s) => s.id === 'U3')).toBe(false)
-    expect(seamsLandedBy(index, '0.3.0-rc.3').some((s) => s.id === 'U3')).toBe(true)
-    expect(seamsLandedBy(index, '0.3.0-rc.3').some((s) => s.id === 'P27')).toBe(true)
+    expect(seamsLandedBy(index, '0.3.0-rc.4').some((s) => s.id === 'U3')).toBe(true)
+    expect(seamsLandedBy(index, '0.3.0-rc.4').some((s) => s.id === 'P27')).toBe(true)
   })
 })

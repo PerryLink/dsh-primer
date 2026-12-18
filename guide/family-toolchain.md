@@ -8,7 +8,7 @@
 >
 > **测量时间**：2026-10-13。
 >
-> **2026-12-16 注**：家族当前另行维护 `dsh-standards`（检查与证据）、`dsh-plugin-guide`（指南）与 `dsh-plugin-start`（生成器）；下面的 `dsh-plugin-doctor` 33 项是此前一代机械层的测量，仍在本书作参考。新问题先看各仓 README 与 `guide/standards.md`，不要把这里的旧测量当成当前位置。
+> **2026-12-18 注**：家族当前另行维护 `dsh-standards`（检查与证据）、`dsh-plugin-guide`（指南）与 `dsh-plugin-start`（生成器）；下面的 `dsh-plugin-doctor` 33 项是此前一代机械层的测量，仍在本书作参考。新问题先看各仓 README 与 `guide/standards.md`，不要把这里的旧测量当成当前位置。
 
 ---
 
@@ -72,7 +72,7 @@
 | `R3` | `cordis.patch.yml` 结构（启发式）：存在、解析为顶层 YAML **数组**；空数组合法；非空必须含 `- insert:` 与 ≥1 个 `id:`；每个 `name:` 等于或命名空间在包名之下 | skip · fail · pass | 否 |
 | `R4` | 入口契约：`main`/`exports` 入口存在且同时导出 `apply` 与 `name`；`inject` 是字符串字面量数组 | fail · warn · pass · skip | 否 |
 | `R5` | 依赖策略：① 任何位置不许裸 `cordis`/`schemastery`；② 导入的 `@deepseek-ai/cordis` 必须被声明；③ 它必须在 `peerDependencies` **和** `devDependencies`，**绝不** `dependencies`；④ `@deepseek-ai/dsh` 不得是直接 `dependencies` | fail · pass · skip | 否（`policy`） |
-| `R6` | `engines.node` 覆盖 Node 24；当前 `0.3.0-rc.3` 宿主为 `^24.22.3 \|\| >=26.13.1`，兼容旧线可保留 `^22.19.0 \|\| >=24.0.0`（或 0.2.2 线的 `>=24.9.0`）；只声明 Node 23 会失败 | fail · warn · pass | 否 |
+| `R6` | `engines.node` 覆盖 Node 24；当前 `0.3.0-rc.4` 宿主为 `^24.22.3 \|\| >=26.13.1`，兼容旧线可保留 `^22.19.0 \|\| >=24.0.0`（或 0.2.2 线的 `>=24.9.0`）；只声明 Node 23 会失败 | fail · warn · pass | 否 |
 | `R7` | `files` 白名单已声明且覆盖入口 + patch；需要构建时入口不得指向源码 | fail · pass | 否 |
 | `R8` | 不得有指向已被取代的预发布线的陈旧 peer 范围（`0.1.0-rc.*`、`0.1.1-rc.*`、`0.1.2-alpha.*`、`0.1.3-alpha.*`），也不得有开顶 `>=` 范围 | skip · fail · warn · pass | 否（`policy`；"报告**陈旧**，不是**损坏**"） |
 

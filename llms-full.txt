@@ -21,13 +21,13 @@
 
 # dsh-primer
 
-当前版本 `0.5.0`。
+当前版本 `0.5.1`。
 
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify / seams / compat` 脚手架与检查 CLI。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.3`（2026-12-16）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -66,7 +66,7 @@ dsh plugin --profile <name> add dsh-primer
 | 缺口 | 本插件补什么 |
 |---|---|
 | **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、破坏性变更断层，以及 `peerDependencies` 区间怎么选。**不存在稳定版**。 |
-| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊。 |
+| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊。 |
 | **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify / seams / compat`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>
@@ -125,8 +125,8 @@ dsh plugin --profile <name> add dsh-primer
 
 - **插件契约与红线** —— effect/disposer、waterfall 必调 `next()`、宿主自有会话事件、模型可见 ⟺ 已记录、Schemastery 配置、UI 与性能规则。
 - **官方文档逐字镜像** —— `references/official-docs/`：官方仓库文档（英 + 中）逐字副本，在最近核验快照处与上游逐字节一致，含从不进文档站的页面。
-- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
-- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊与主题入口）。
+- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
+- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊与主题入口）。
 - **Cordis 入门、内核版本与官方技能原文** —— Cordis 的五个概念、DSH 内核（wrapper 4.2.1 / 上游 4.0.0-rc.12）与 fork 差异；官方 `dsh-doc` / `dsh-upgrade-plugin` 原文已入镜像，[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 做定位，[guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) 记录内核事实。
 - **来源可核验的 bug 索引** —— [guide/unfixed-issues.md](guide/unfixed-issues.md)：22 条未修 + 11 条新验证条目，每条带 `path:line`、规避法与修复提交，另有"设计取舍 vs 真 bug"对照表与明确的"无法复现"小节。
 - **30+ 个实战踩坑** —— 附根因 + 修法（cordis 双副本、tsconfig 三件套、多帧 zstd 会话、Windows junction、过期 npm `latest`、`file:` 安装加载副本、实时 patch 写入…）。
@@ -316,7 +316,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 ## 已知限制
 
-- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.3` / `181d6850`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
+- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.4` / `22a53e17`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
 - **`downloads/` 由脚本生成、不入库。** 原始快照（社区仓库归档、Discussions、文章）使用前需用 `scripts/download-*.ps1` 生成。
 - **`awesome-dsh-plugins` 内容仅本地。** 其上游声明内部使用约束，故不随仓库再分发。
 
@@ -335,7 +335,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.3.0-rc.3`、`next` = `0.3.0-rc.3`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`；**不存在稳定版**——54 个 npm 版本与 49 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16 同步，1047 篇 md / 521 对中英双语）。 |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.3.0-rc.4`、`next` = `0.3.0-rc.4`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.4`；**不存在稳定版**——55 个 npm 版本与 50 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18 同步，1047 篇 md / 521 对中英双语）。 |
 | Node | `^24.22.3 || >=26.13.1` |
 | 平台 | 任何 DSH 可运行处（纯 ESM bundle；无原生代码、无网络） |
 | 模型 | 任意（不调用模型：技能正文由宿主注入上下文） |
@@ -561,8 +561,8 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
    | `0.2.1-alpha.2` – `0.2.2-alpha.2` | 0.2.1 尾线 | §13 的 19 条**适用**；§14 的 K 线（`K1`–`K46`）尚未全部落地 |
    | `0.2.2-alpha.3` – `0.2.2-rc.1` | 0.2.2 线中段 | `K1`–`K22` 已落地（alpha.3）、`K23`–`K27` 已落地（rc.1）；`K28`–`K46` 尚未 |
    | `0.2.2-rc.2` 或更新 | K 线全部落地 | §13 + §14 全部 **46 条**（`K1`–`K46`）适用；若 `>= 0.2.2-rc.3`，再读 `guide/migration-0.3.md` 并跑 `seams --since <你的版本>` |
-   | **`0.3.0-rc.3`（当前 npm `latest` = `next`）** | **当前线** | 镜像与 seam 索引覆盖到 `dsh-v0.3.0-rc.3`；`migration-0.3.md` + `seams --coverage` + `compat` |
-   **几个"最新"不是同一个东西**：npm `latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`（2026-12-16）；**不存在稳定版**（全部 54 个 npm 版本与 49 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 core `4.0.0-rc.12`）。完整谱系、子包 `latest` 冻结陷阱与 peer/engines 区间选择见 `guide/version-matrix.md`；内核差异见 `guide/cordis-in-dsh.md`。
+   | **`0.3.0-rc.4`（当前 npm `latest` = `next`）** | **当前线** | 镜像与 seam 索引覆盖到 `dsh-v0.3.0-rc.4`；`migration-0.3.md` + `seams --coverage` + `compat` |
+   **几个"最新"不是同一个东西**：npm `latest`=`0.3.0-rc.4`、`next`=`0.3.0-rc.4`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.4`（2026-12-18）；**不存在稳定版**（全部 55 个 npm 版本与 50 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 core `4.0.0-rc.12`）。完整谱系、子包 `latest` 冻结陷阱与 peer/engines 区间选择见 `guide/version-matrix.md`；内核差异见 `guide/cordis-in-dsh.md`。
 1. 若未读过 Cordis 概念：读 `references/official-docs/docs/cordis-primer.md`（5 个概念，5 分钟）；需要动手跟练时跑 `references/official-docs/docs/cordis-tutorial/` 01-07（无 API key 可跑）。**在本 DSH 里写插件前再读 `guide/cordis-in-dsh.md`**：宿主 vendor 的是 `@deepseek-ai/cordis` **4.2.1** wrapper（上游 core pin `4.0.0-rc.12`）加本地补丁，不是上游最新版。
 2. 打开 `guide/quick-reference.md`（契约速查）+ `guide/plugin-dev-guide.md`（完整路径）。官方/社区文档 URL 对照见 `guide/links.md`。排查官方运行时行为/未修复 bug 时查 `guide/unfixed-issues.md`（master 基线源码核实的问题清单 + 已修复提交号 + 设计行为对照 + 本世代新核实的 T1–T11）。决定一个插件**该不该继续维护**（官方已进内核 / 第三方采用度显著更高）时查 `guide/when-to-retire-a-plugin.md`（判据 + 实测倍数表）；判断某个能力面谁领先时查 `guide/choosing-a-plugin.md`。
 2b. **要判断"该改哪一行 / 该找哪个工具"时**，读 `guide/family-toolchain.md`（家族工具链路由：问题→所有者→可引用产物；`dsh-plugin-doctor` 33 项检查全表与裁定语义；本库 16 项检查与 doctor 的交叉对照）。发布流水线（多插件组合的持续可安装/可发布/可升级）见 `guide/release-engineering.md`。
@@ -605,10 +605,10 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 - **权限 / 审批 / 沙箱**：`docs/subsystems/approval.md`（审批流与 `ask` 决策）+ `docs/subsystems/permission-presets.md`（预设档位）+ `docs/subsystems/sandbox.md`（进程约束及其已知边界：Windows ACL 部分强制）。需要拦截工具调用时读 `docs/cookbook/extension-cookbook.md` 的 permission-gate 范例。
 - **上下文 / 压缩 / 性能**：`docs/subsystems/compaction.md`（压缩缝与阈值语义）+ `docs/subsystems/spill.md`（溢出存储：只负责存储，无保留策略、无检索 API）；`ctx` 自身的 API 面见 `docs/cordis-api/context.md`（**没有** subsystems 版的 context 页）。per-session 派生状态仍用 `ctx.sessionProjections`，但 0.3.0 的 `ctx.sessionData` / state map / cache 读取变化见 P18–P21、P33。
 - **打包/发布**：`docs/user/develop/basic/publish.md`（bundle/profile、层顺序、多 patch 数组、peer 解析、git 安装坑）。
-- **升级/迁移**：先跑 `seams --since <你的版本>` 与 `seams --coverage`；版本矩阵见 `guide/version-matrix.md`；0.2.1/0.2.2 线见 `guide/migration-0.2.md`（§13 L1–L19、§14 K1–K46）；`0.2.2-rc.3` 之后见 `guide/migration-0.3.md`（U1–U13、P1–P33）。官方 `dsh-upgrade-plugin` 技能在镜像里，`docs/upgrade-guide/**` 是原文，`docs/persistence-changes/**` 与 `docs/session-format-status.md` 是持久化权威。**不要只读 K46**：`0.2.2-rc.3` 之后已有 122 条新指南，其中 33 条结构化；其余由 `seams --coverage` 列出。目标宿主 `>= 0.3.0-rc.3` 时本库镜像与 seam 索引覆盖到该 tag；更高版本返回第三态 `unknown`。
+- **升级/迁移**：先跑 `seams --since <你的版本>` 与 `seams --coverage`；版本矩阵见 `guide/version-matrix.md`；0.2.1/0.2.2 线见 `guide/migration-0.2.md`（§13 L1–L19、§14 K1–K46）；`0.2.2-rc.3` 之后见 `guide/migration-0.3.md`（U1–U13、P1–P33）。官方 `dsh-upgrade-plugin` 技能在镜像里，`docs/upgrade-guide/**` 是原文，`docs/persistence-changes/**` 与 `docs/session-format-status.md` 是持久化权威。**不要只读 K46**：`0.2.2-rc.3` 之后已有 122 条新指南，其中 33 条结构化；其余由 `seams --coverage` 列出。目标宿主 `>= 0.3.0-rc.4` 时本库镜像与 seam 索引覆盖到该 tag；更高版本返回第三态 `unknown`。
 - **查服务/事件精确签名**：**优先用会话内 `cordis_inspect`**——不带 `query` 返回 provider 目录，带 `query: { platform, provider, method, input }` 查具体方法；`cordis_inspect_list` / `cordis_inspect_query` 已在 0.2.3-alpha.1 被替代。其次 `docs/subsystems/*.md` 的生成式 API 区 + `docs/cordis-api/*`；**不要自造第二份静态清单**。站点 URL ↔ 本地副本对照见 `guide/links.md`，社区链接完整清单见 `references/community-ecosystem.md`。
 - **官方自带插件开发技能（先读原文）**：镜像里现在有两个 skill——`dsh-doc`（`references/official-docs/packages/preset/agent-preset/skills/dsh-doc/**`，17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`.../dsh-upgrade-plugin/SKILL.md`）。`references/official-plugin-dev-skill.md` 只做定位与差异说明；原文优先级高于摘要。
-- **0.3.0 新服务面**：先读 `guide/surface-atlas.md`（总路由）。CUA `docs/subsystems/computer-use.md`；exec-host `docs/subsystems/exec-host.md`；session data `docs/subsystems/session.md` + `session-projection.md`；account/connector `docs/subsystems/account.md` + 官方 `packages.md`；IM `docs/subsystems/im.md`；deliverables `docs/subsystems/deliverables.md`；document/office-kit `docs/subsystems/office-kit.md`；MCP `docs/subsystems/mcp.md`；preset 组合看官方 `compositions.md`。0.3.0-rc.3 的 CUA 默认、`computer-use` skill、Chat 工具面见 P28–P31。
+- **0.3.0 新服务面**：先读 `guide/surface-atlas.md`（总路由）。CUA `docs/subsystems/computer-use.md`；exec-host `docs/subsystems/exec-host.md`；session data `docs/subsystems/session.md` + `session-projection.md`；account/connector `docs/subsystems/account.md` + 官方 `packages.md`；IM `docs/subsystems/im.md`；deliverables `docs/subsystems/deliverables.md`；document/office-kit `docs/subsystems/office-kit.md`；MCP `docs/subsystems/mcp.md`；preset 组合看官方 `compositions.md`。0.3.0-rc.4 的 CUA 默认、`computer-use` skill、Chat 工具面见 P28–P31。
 - **参考社区实现与实测坑**：`references/community-ecosystem.md`、`references/community-repo-deep-dive.md`（首批 15 个开发仓库深读）、`downloads/community-repos/`（**114 个仓库完整源码副本**，需先跑 `scripts/download-community-repos.ps1` 生成）。社区已确认的机制变化（repository-plugin 0811 移除、bundle vs 纯 cordis 双通道）与实测坑清单在 `guide/plugin-dev-guide.md` §7，源码级问题索引在 `guide/unfixed-issues.md`（含本世代新核实的 T1–T11）。官方 Discussions 全量归档（**2026-10-06 刷新**，含 #1629 官方插件脚手架 RFC）与 npm 全家桶元数据分别在 `downloads/github/harness/discussions/` 与 `downloads/npm/`；中英文社区文章 HTML 快照在 `downloads/web/community-articles/`。
 
 ## 验证（交付前）
@@ -618,12 +618,12 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 - **读安装结果**：`plugin_manager` 的 `application` 与 `warnings` 决定改动是否生效——不是日志、进程列表或页面 boot payload。`failed` 要诊断，`overridden` 表示更高优先层胜出，`restart-required` 表示**尚未生效**；**替换**已安装包需要重启才能载入新的 JS 模块代。
 - 行为验证：Web UI 或 `dsh --profile headless "…"` 实测；工具返回/模型可见文本即行为，改动必须重测。**安装成功 ≠ 用户看得见**：展示元数据（标题/描述/图标）按官方 `dsh-doc` 的 `plugin-details.md` / `artwork.md` 清单核对，无浏览器控制时如实报告"渲染未验证"。
 - 仓库内改动额外走：类型检查、目标包测试、keyless snapshot（模型/产品可见行为必须有组装后转录快照）、双语文档成对、Agent Note（非平凡变更同 PR）。
-- 独立插件包：`pnpm pack` 后试装到干净 profile 验证（含 `lib/` 构建产物）；本库的 `dsh-plugin-dev verify` 默认钉 `0.3.0-rc.3`，CI compat 矩阵同时跑 `0.2.2-rc.5` 与 `0.3.0-rc.3`（`verify` 可用 `--base` / `--headless` 与匹配的 `--dsh` 覆盖）。
+- 独立插件包：`pnpm pack` 后试装到干净 profile 验证（含 `lib/` 构建产物）；本库的 `dsh-plugin-dev verify` 默认钉 `0.3.0-rc.4`，CI compat 矩阵同时跑 `0.2.2-rc.5` 与 `0.3.0-rc.4`（`verify` 可用 `--base` / `--headless` 与匹配的 `--dsh` 覆盖）。
 - **排障提示**：宿主插件 `apply()` 抛错在 `dsh web` 下**可能完全不可见**（无日志 sink），只表现为工具/监听器静默缺失（见 `guide/unfixed-issues.md` T3）；遇到"装了但没反应"先换 headless 或有日志的 profile 复现。
 
 ## 知识库维护（需要时）
 
-- 同步官方文档副本：`node ./scripts/sync-official-docs.mjs [--checkout <deepseek-harness checkout>] [--ref <tag|sha>]`（跨平台；Windows 也可用 `pwsh -File ./scripts/sync-official-docs.ps1 -Ref <tag>`）——用 `--ref` 钉**发布 tag**（当前 = `dsh-v0.3.0-rc.3` / `181d6850…`，1047 篇 md / 521 对中英；范围含 `packages/preset/agent-preset/skills/**`），不钉 master HEAD；只同步 git 已跟踪文件（未跟踪草稿与未推送提交不会进来），并刷新 `references/official-docs/SNAPSHOT.md`；README 的"最后核验"日期与提交号引用 SNAPSHOT.md，不要手改。同步后跑 `node ./scripts/gen-upgrade-guides.mjs` 刷新升级指南清单，`pnpm run check:guides` 防止清单漂移。新鲜度校验（无 checkout）：`node ./scripts/check-docs-drift.mjs`（比较最新 release tag 与 SNAPSHOT 的 Source ref；**不要**用旧的 branch-tip 探针，tag 钉住时它必然报 drift）。有 checkout 时用 `pwsh -File ./scripts/verify-kit.ps1 -Checkout <checkout>` 做逐文件哈希对比。
+- 同步官方文档副本：`node ./scripts/sync-official-docs.mjs [--checkout <deepseek-harness checkout>] [--ref <tag|sha>]`（跨平台；Windows 也可用 `pwsh -File ./scripts/sync-official-docs.ps1 -Ref <tag>`）——用 `--ref` 钉**发布 tag**（当前 = `dsh-v0.3.0-rc.4` / `22a53e17…`，1047 篇 md / 521 对中英；范围含 `packages/preset/agent-preset/skills/**`），不钉 master HEAD；只同步 git 已跟踪文件（未跟踪草稿与未推送提交不会进来），并刷新 `references/official-docs/SNAPSHOT.md`；README 的"最后核验"日期与提交号引用 SNAPSHOT.md，不要手改。同步后跑 `node ./scripts/gen-upgrade-guides.mjs` 刷新升级指南清单，`pnpm run check:guides` 防止清单漂移。新鲜度校验（无 checkout）：`node ./scripts/check-docs-drift.mjs`（比较最新 release tag 与 SNAPSHOT 的 Source ref；**不要**用旧的 branch-tip 探针，tag 钉住时它必然报 drift）。有 checkout 时用 `pwsh -File ./scripts/verify-kit.ps1 -Checkout <checkout>` 做逐文件哈希对比。
 - 刷新线上资料：`pwsh -File ./scripts/download-sources.ps1`；刷新社区仓库：`pwsh -File ./scripts/download-community-repos.ps1`；刷新社区文章快照：`pwsh -File ./scripts/download-community-articles.ps1`（三个脚本幂等，产出进 `./downloads/`）。刷新官方 Discussions 归档：`$env:GH_TOKEN=<token>; pwsh -File ./scripts/archive-discussions.ps1`（list.json + 精选线程评论，防缩水保护；**2026-10-06 期：list=5000、精选 1648**）。**注意 REST 分页天花板**：`/discussions` 列表最多翻到 5000 条，而仓库实际 total_count≈8850（GraphQL 口径）——需要更全的历史时按 GraphQL `UPDATED_AT DESC` 补抓。话题清单计数重核：`pwsh -File ./scripts/gen-topic-snapshot.ps1 -OutDir <dir> -MaxPages 10`。
 - **维护节奏建议**：DSH 仍是高频 prerelease（0.3.0-rc.1 → rc.3 在数天内连续发布），所以"最后核验"日期要跟 tag 走；每次官方发版后按 `references/official-docs/docs/upgrade-guide/**`（**无 index、无入链**，必须主动看）+ `docs/persistence-changes/**` + GitHub Releases 说明三处增量更新：同步镜像 → `gen-upgrade-guides` → 补 U/P seam（没把握的写 `detectable:false` 并写原因）→ 更新 `guide/migration-0.3.md` / `guide/version-matrix.md` / `guide/unfixed-issues.md`。`data/upgrade-guides.json` 是全部指南的唯一清单，`seams --coverage` 是未建账的唯一读取口。
 - 安装/刷新 agent 技能副本：`pwsh -File ./scripts/install-skill.ps1 -Target <skill目录>`（跳过 downloads/ 与 .github/，逐字节校验）。
@@ -640,10 +640,10 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 
 - `new <name>`：参数化脚手架，生成 TS 或 JS 插件仓库骨架（`src/index.ts` 契约模板、Schemastery Config、tests、tsdown/vitest、注释齐全的 `cordis.patch.yml`、五语 README），模板与 `references/official-docs` 同步更新。标志：`--lang <ts|js>`、`--dir <path>`、`--force`、`--git`。
 - `check [--json] [--strict] [--cwd <dir>]`：静态检查（`cordis.patch.yml` 合法性、`package.json` 元数据（`dsh.bundle.patch` 指向/peer 依赖/engines/files 白名单）、五语 README 一致性、工程红线模式），输出 CI 可消费的结构化 JSON；每个检查项在输出里引用本知识库对应章节（skill 联动），agent 可继续人工审计。**这 16 项是同族 `dsh-plugin-doctor` 33 项的子集**（逐项对照见 `guide/family-toolchain.md` §3）；发布前建议两个都跑。
-- `verify [--cwd <dir>] [--base <spec>] [--headless <spec>] [--dsh <bin>] [--profile <name>]`：`pnpm pack` 后装入干净临时 `DSH_HOME` profile 做安装+启动+卸载冒烟（对齐官方 verify:self-contained）；默认钉 `0.3.0-rc.3`，可用 `--base` / `--headless` 与匹配的 `--dsh` 验证旧线；失败给出日志尾部与建议。
-- `seams <query>` / `seams --since <version>` / `seams --coverage [--target <version>]`：**回答"这个 API 在我目标宿主里存不存在"**，而不是让你去翻 1047 页镜像。`query` 可以是 seam id（`L3` / `K12` / `U3` / `P10`）、能力 id（`A20`）、版本号或任意词。`--since 0.2.0-rc.2` 列出**在该版本之后落地**的所有结构化变更，并标出哪些**静态检查看不到**；`--coverage` 把官方指南清单与 seam 记录对照，列出未建账项。查询版本高于索引覆盖（`dsh-v0.3.0-rc.3`）时返回 **exit 3 / unknown**。
+- `verify [--cwd <dir>] [--base <spec>] [--headless <spec>] [--dsh <bin>] [--profile <name>]`：`pnpm pack` 后装入干净临时 `DSH_HOME` profile 做安装+启动+卸载冒烟（对齐官方 verify:self-contained）；默认钉 `0.3.0-rc.4`，可用 `--base` / `--headless` 与匹配的 `--dsh` 验证旧线；失败给出日志尾部与建议。
+- `seams <query>` / `seams --since <version>` / `seams --coverage [--target <version>]`：**回答"这个 API 在我目标宿主里存不存在"**，而不是让你去翻 1047 页镜像。`query` 可以是 seam id（`L3` / `K12` / `U3` / `P10`）、能力 id（`A20`）、版本号或任意词。`--since 0.2.0-rc.2` 列出**在该版本之后落地**的所有结构化变更，并标出哪些**静态检查看不到**；`--coverage` 把官方指南清单与 seam 记录对照，列出未建账项。查询版本高于索引覆盖（`dsh-v0.3.0-rc.4`）时返回 **exit 3 / unknown**。
   - **第三态是强制的**：知识库没有依据时**退出码 3 并明确说"这是知识库没有依据，不等于该 API 不存在"**——绝不把"不知道"渲染成"没有"。
-- 数据源 `data/seams/index.json`：19 条 `L` 走廊 seam（0.2.1 线）+ 7 条机制 seam + **46 条 `K` seam（0.2.2 线，rc.3 包内）** + **13 条 `U`（旧 unreleased，已补落地 target）** + **33 条 `P`（0.2.2-rc.3 → 0.3.0-rc.3 的高影响变更）** + 22 个能力区；`data/upgrade-guides.json` 是 283 条官方指南的完整清单。当前 118 条 seam 中有 42 条标 `detectable: false` 并写明原因（数据丢失、运行时状态、部署相关行为），任何消费者都不得把它们算作通过。
+- 数据源 `data/seams/index.json`：19 条 `L` 走廊 seam（0.2.1 线）+ 7 条机制 seam + **46 条 `K` seam（0.2.2 线，rc.3 包内）** + **13 条 `U`（旧 unreleased，已补落地 target）** + **33 条 `P`（0.2.2-rc.3 → 0.3.0-rc.4 的高影响变更）** + 22 个能力区；`data/upgrade-guides.json` 是 283 条官方指南的完整清单。当前 118 条 seam 中有 42 条标 `detectable: false` 并写明原因（数据丢失、运行时状态、部署相关行为），任何消费者都不得把它们算作通过。
 - `compat [--cwd <dir>] [--target <version>] [--json] [--strict]`：用已落地的 seam 记录扫描插件仓库里的旧 API token，并单列 `unscannable`（没有可搜 token）/ `advisory`（运行时才能判定）/ `guideCoverage`（未建账指南）；只读、咨询式，`--strict` 才会因命中退出 1，版本高于覆盖仍退出 3。
 
 五个子命令（`new` / `check` / `verify` / `seams` / `compat`）均可逆/幂等；网络/子进程尊重超时与 AbortSignal；只清理自己 mkdtemp 的目录。CLI 零运行时依赖，构建产物经 tsdown 打包为单文件 `dist/dsh-plugin-dev.js`。
@@ -665,9 +665,9 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 > **这份文件回答一个问题**：我的插件要跑在哪个 DSH 上，那个版本有什么、没有什么、
 > 哪一版开始行为变了。
 >
-> **测量时间**：2026-12-16（官方版本线 = `0.3.0-rc.3`）。npm dist-tags = `latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`；**54 个 npm 版本 / 49 个 GitHub Release**；镜像已同步到 `dsh-v0.3.0-rc.3`（`181d6850…`，1047 md / 521 对中英）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`）。
+> **测量时间**：2026-12-18（官方版本线 = `0.3.0-rc.4`）。npm dist-tags = `latest`=`0.3.0-rc.4`、`next`=`0.3.0-rc.4`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.4`；**55 个 npm 版本 / 50 个 GitHub Release**；镜像已同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`，1047 md / 521 对中英）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`）。
 > **数据来源**：npm registry `@deepseek-ai/dsh` 的 dist-tags 与版本清单、GitHub REST API（tags/releases）、
-> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.3`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
+> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.4`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
 >
 > **口径**：本文件只写**有出处**的数字。取不到的一律写 `未核`，不写推测值。
 > 官方说法与社区实测冲突时分别标注。
@@ -678,42 +678,42 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 
 这是插件作者**第一个**要做的判断。五个数可以不相等，而 peer 范围按线分叉：
 
-| # | 说法 | 值（2026-12-16） | 怎么查 | 性质 |
+| # | 说法 | 值（2026-12-18） | 怎么查 | 性质 |
 |---|---|---|---|---|
-| 1 | npm `latest` | `0.3.0-rc.3` | `npm view @deepseek-ai/dsh dist-tags` | 默认装的就是这个；**它已是当前最新** |
-| 2 | npm `next` | `0.3.0-rc.3` | 同上 | 与 `latest` 同值（0.3.0-rc.3 重新合流） |
+| 1 | npm `latest` | `0.3.0-rc.4` | `npm view @deepseek-ai/dsh dist-tags` | 默认装的就是这个；**它已是当前最新** |
+| 2 | npm `next` | `0.3.0-rc.4` | 同上 | 与 `latest` 同值（0.3.0-rc.4 重新合流） |
 | 3 | npm `alpha` | `0.3.0-alpha.1` | 同上 | alpha 通道最新 |
-| 4 | 最新 tag | `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16） | GitHub `/tags`、`/releases` | 源码线的名字；master 已合并 rc.3 发布 |
+| 4 | 最新 tag | `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18） | GitHub `/tags`、`/releases` | 源码线的名字；master 已合并 rc.3 发布 |
 | 5 | **本机实际** | 以 `dsh --version` 为准 | `dsh --version` | **唯一真正要紧的数** |
 
 ### 1.1 没有"稳定版"这回事
 
-- **全部 54 个 npm 版本都带 `-alpha.N` / `-rc.N` 后缀；全部 49 个 GitHub Release 都是 `prerelease: true`。** 另有 50 个 tag，比 release 多 1 个——`dsh-v0.1.5-rc.3` 有 tag 无 release。
+- **全部 55 个 npm 版本都带 `-alpha.N` / `-rc.N` 后缀；全部 50 个 GitHub Release 都是 `prerelease: true`。** 另有 51 个 tag，比 release 多 1 个——`dsh-v0.1.5-rc.3` 有 tag 无 release。
 - 所以 npm 的 `latest` 标签在这里**不代表稳定**——它只是"默认安装会拿到的那一个"。
-- 给作者的有效读法（2026-12-16）：**默认安装 = `0.3.0-rc.3`（npm `latest`）；最新发布 = `0.3.0-rc.3`（npm `next`，也是最新 tag `dsh-v0.3.0-rc.3`）；alpha 通道 = `0.3.0-alpha.1`**。`latest` 与 `next` 在 0.3.0-rc.3 重新相等；0.2.2 后期曾分离（`latest` 落后 `next`），所以不能假设它们永远相等。
+- 给作者的有效读法（2026-12-18）：**默认安装 = `0.3.0-rc.4`（npm `latest`）；最新发布 = `0.3.0-rc.4`（npm `next`，也是最新 tag `dsh-v0.3.0-rc.4`）；alpha 通道 = `0.3.0-alpha.1`**。`latest` 与 `next` 在 0.3.0-rc.4 重新相等；0.2.2 后期曾分离（`latest` 落后 `next`），所以不能假设它们永远相等。
 - 官方 `CONTRIBUTING.md` 明确**不接受外部 PR**，`AGENTS.md` 声明 API 处于 pre-stable。
   插件作者无法"等它稳定"，只能**钉版本 + 声明区间**。
 
 ### 1.2 ★ 陷阱：子包的 `latest` 是冻住的
 
 主包 `@deepseek-ai/dsh` 每次发版都会重发全部子包到 `alpha`/`next`，但**每个子包的 `latest`
-标签停在它第一次被设置的那个版本，永不前进**。裸装子包会装到远古版本（2026-12-16 复核）：
+标签停在它第一次被设置的那个版本，永不前进**。裸装子包会装到远古版本（2026-12-18 复核）：
 
 | 包 | `latest`（冻住的值） | `next` | `alpha` |
 |---|---|---|---|
-| `@deepseek-ai/dsh` | `0.3.0-rc.3`（主包已随 0.3.0 线前进） | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-base` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-session` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-tools` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-subagent` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-home-paths` | `0.0.1-rc.3` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-client-ui-primitives` | **`0.0.1-rc.1`** | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-agent` | `0.1.0-rc.6` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-typert-protocol` | `0.1.0-rc.6` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-package-manifest` | `0.1.3-alpha.2` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
-| `@deepseek-ai/dsh-plugin-manager` | `0.1.6-alpha.2` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh` | `0.3.0-rc.4`（主包已随 0.3.0 线前进） | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-base` | **`0.0.1-rc.1`** | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-session` | **`0.0.1-rc.1`** | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-tools` | **`0.0.1-rc.1`** | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-subagent` | **`0.0.1-rc.1`** | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-home-paths` | `0.0.1-rc.3` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-client-ui-primitives` | **`0.0.1-rc.1`** | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-agent` | `0.1.0-rc.6` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-typert-protocol` | `0.1.0-rc.6` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-package-manifest` | `0.1.3-alpha.2` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-plugin-manager` | `0.1.6-alpha.2` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
 | `@deepseek-ai/dsh-experimental-ptc-runtime-python` | `0.1.6-alpha.1`（已退役，0.3.0 线不再随发） | `0.2.2-rc.5`（最后发布的 next） | `0.2.2-alpha.3` |
-| `@deepseek-ai/dsh-otel` | `0.2.0-rc.1` | `0.3.0-rc.3` | `0.3.0-alpha.1` |
+| `@deepseek-ai/dsh-otel` | `0.2.0-rc.1` | `0.3.0-rc.4` | `0.3.0-alpha.1` |
 
 **结论三条**（不变）：1) 子包 `latest` 继续冻在远古版本，绝不裸装；2) 判断宿主代次只认 `dsh --version`；3) 共享实例的 dsh 包只放 peer + dev，区间按 §4 选。
 
@@ -721,7 +721,7 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 
 1. 永远不要写 `"@deepseek-ai/dsh-tools": "latest"` 或裸 `pnpm add @deepseek-ai/dsh-session`。
 2. **不要依赖子包版本号判断宿主代次**——`dsh-agent` 的 `latest` 停在 `0.1.0-rc.6`，
-   而它可能正跟着 `0.3.0-rc.3` 运行。判断代次只认 `dsh --version`。
+   而它可能正跟着 `0.3.0-rc.4` 运行。判断代次只认 `dsh --version`。
 3. 共享实例的 dsh 包一律 `peerDependencies` + `devDependencies`（**绝不 `dependencies`**），
    按 §4 选区间。
 
@@ -748,9 +748,9 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 | **0.2.3-alpha.2 批次** | `0.2.3-alpha.2` | `0.2.3-alpha.3` | **30 条**指南；高影响 P10–P15：工具注册表 root、三个 Client 包动态化、React 19、bundle row 解析、custom headless preset、office → document 改名 |
 | **0.2.3-alpha.3 批次** | `0.2.3-alpha.3` | `0.2.3-alpha.4` | **24 条**指南；高影响 P16–P19：emit 聚合错误、listener 移除快照、session-store/session-data 拆分 |
 | **0.2.3-alpha.4 批次** | `0.2.3-alpha.4` | `0.3.0-alpha.1` | **22 条**指南；高影响 P20–P26、P32–P33：session state map、projection cache、exec-host 改名、agent 创建注册表、subagent continuable、working-directory-context、declarative agent 配置、session panel activities、projection 发布 |
-| **0.3.0 线** | `0.3.0-alpha.1` → `0.3.0-rc.2` | `0.3.0-rc.1` / `rc.2` / `rc.3` | `client-ui-rewind` 移除（P27）、CUA bundle 退役（P28）、CUA 默认开启 / `computer-use` skill / Chat 工具面（P29–P31）；U5 的 macOS provider 改名也在 `0.3.0-rc.2` 落地 |
+| **0.3.0 线** | `0.3.0-alpha.1` → `0.3.0-rc.2` | `0.3.0-rc.1` / `rc.2` / `rc.3`（`rc.4` 无新 guide，只有 bash 可选 description 回移） | `client-ui-rewind` 移除（P27）、CUA bundle 退役（P28）、CUA 默认开启 / `computer-use` skill / Chat 工具面（P29–P31）；U5 的 macOS provider 改名也在 `0.3.0-rc.2` 落地 |
 
-**0.3.0-rc.3 基线**：rc.3 tag 内 `docs/upgrade-guide` 共 283 条指南，**全部已对该宿主落地**；本库把 `U1`–`U13`（旧 unreleased）和 33 条高影响 `P1`–`P33` 结构化，其余 168 条仍在 `data/upgrade-guides.json`，用 `seams --coverage` 查看。逐条标题、落地版本与官方原文见 [migration-0.3.md](migration-0.3.md)；0.2.2 线及以前的 K/L 走廊仍见 [migration-0.2.md](migration-0.2.md) §13/§14。
+**0.3.0-rc.4 基线**：rc.4 tag 内 `docs/upgrade-guide` 共 283 条指南，**全部已对该宿主落地**；本库把 `U1`–`U13`（旧 unreleased）和 33 条高影响 `P1`–`P33` 结构化，其余 168 条仍在 `data/upgrade-guides.json`，用 `seams --coverage` 查看。逐条标题、落地版本与官方原文见 [migration-0.3.md](migration-0.3.md)；0.2.2 线及以前的 K/L 走廊仍见 [migration-0.2.md](migration-0.2.md) §13/§14。
 
 **目录名不是落地版本**：`v0.2.2-rc.3`、`v0.2.2-rc.4`、`v0.2.2-rc.5` 的指南主要落在 `0.2.3-alpha.1`（不是 `rc.4`/`rc.5`），因为 0.2.2 的 `rc.4`/`rc.5` 是补丁线；`v0.2.2-rc.2` 的 13 条更是跨到 `0.2.3-alpha.1`、`alpha.2` 和 `0.3.0-rc.2`。判断"我的版本有没有这条"用 `seams --since <版本>`，不要只看目录名。
 
@@ -806,7 +806,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 
 ## 4. 我该声明什么 peer 区间
 
-三条硬事实（rc.3 语义）：
+三条硬事实（rc.4 语义）：
 
 1. **`engines.dsh` 是运行时门禁，且单独决定。** 从 `0.2.1-alpha.4` 起，`app-boot/src/plugin-compatibility.ts`
    在插件被 import **之前**先读清单：**只要有 `engines.dsh`，就用该范围单独决定结果，并忽略 `@deepseek-ai/dsh*` 的 `peerDependencies`**；
@@ -824,7 +824,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```
 
 这是 `dsh-plugin-kit` 的 `data/peer-range.json`（`canonicalRange`）所记录的规范区间；本库上次核该文件是
-2026-09-26 的六子句版本；2026-12-14 追加第八子句 `>=0.3.0-0 <0.4.0-0`，覆盖当前 0.3.x 宿主线（如 `0.3.0-rc.3`；预发布要求下界带 `-0`）。**本仓库 `src/cli/templates.ts` 的 `DSH_PEER_RANGE` 与本节逐字节一致**，
+2026-09-26 的六子句版本；2026-12-14 追加第八子句 `>=0.3.0-0 <0.4.0-0`，覆盖当前 0.3.x 宿主线（如 `0.3.0-rc.4`；预发布要求下界带 `-0`）。**本仓库 `src/cli/templates.ts` 的 `DSH_PEER_RANGE` 与本节逐字节一致**，
 `package.json` 的 `engines.dsh` 与 `peerDependencies` 也同步含该子句。
 
 > ⚠️ **0.2.2 线优先把范围写进 `engines.dsh`**：写了它，peers 就完全不参与判定；`engines.dsh` 里不能用 `workspace:`。
@@ -885,7 +885,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 **要精确到 API 就查 `references/official-docs/docs/subsystems/*.md` 与 `docs/capability-seams.md`**，
 不要拿这张表当 API 级答案。
 
-**本表是 0.2.x 的 22 面基线（A1–A22）**；`0.3.0-rc.3` 新增或重划的面——ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、subagent continuable、sessionPanelActivities 等——不在表内。它们由 P 走廊与 [surface-atlas.md](surface-atlas.md) 负责。
+**本表是 0.2.x 的 22 面基线（A1–A22）**；`0.3.0-rc.4` 新增或重划的面——ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、subagent continuable、sessionPanelActivities 等——不在表内。它们由 P 走廊与 [surface-atlas.md](surface-atlas.md) 负责。
 
 **口径警告（必须连带引用）**：本 checkout 里**最早的 tag 是 `dsh-v0.1.0-rc.7`（2026-08-17）**。
 更早的 `dsh-v0.0.1-rc.1` … `dsh-v0.1.0-rc.6` **只在 `docs/persistence-changes/releases/` 里有文档、没有 tag**。
@@ -939,7 +939,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 服务 seam `ctx.deepseekChatImport`（配置 `maxSessions`/`maxUploadBytes`/`maxEntryBytes`/`maxTitleBytes`）+ 实验 bundle `@deepseek-ai/dsh-deepseek-chat-import` | `0.2.2-rc.3` | `docs/capability-seams.md`、`docs/config-catalog.md`；**加性**，默认未装，无迁移指南 |
 
 > 22 面全表连同每面的**工具名、API 名、配置键与逐条出处行号**，来自一次
-> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.3` / `181d6850`**，
+> read-only 清点。**清点时 checkout 在 `dsh-v0.2.1-alpha.1` / `5badb15`；本库镜像现已同步到发布 tag `dsh-v0.3.0-rc.4` / `22a53e17`**，
 > 本文只摘"引入版本"一列；**要完整清单请按上文口径重跑**，或读官方
 > `docs/subsystems/*.md` + `docs/capability-seams.md` + `docs/tool-catalog.md`。
 
@@ -953,7 +953,7 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | Execution host | `0.3.0-alpha.1` | P22；`docs/subsystems/exec-host.md` |
 | Agent creation registry / subagent continuable | `0.3.0-alpha.1` | P23、P24 |
 | Session panel activities | `0.3.0-alpha.1` | P32 |
-| CUA 默认开启 / `computer-use` skill / Chat 工具面 | `0.3.0-rc.3` | P28–P31；`docs/subsystems/computer-use.md` |
+| CUA 默认开启 / `computer-use` skill / Chat 工具面 | `0.3.0-rc.4` | P28–P31；`docs/subsystems/computer-use.md` |
 | 官方 `dsh-doc` / `dsh-upgrade-plugin` skill | `0.2.2-rc.2` / `0.2.3-alpha.4` | 镜像 `packages/preset/agent-preset/skills/**` |
 
 ---
@@ -963,13 +963,13 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 ```powershell
 # 五个"最新"里的前四个
 npm view @deepseek-ai/dsh dist-tags
-# { latest: '0.3.0-rc.3', next: '0.3.0-rc.3', alpha: '0.3.0-alpha.1' }
+# { latest: '0.3.0-rc.4', next: '0.3.0-rc.4', alpha: '0.3.0-alpha.1' }
 
 # 子包 latest 是否冻结（换包名即可）
 npm view @deepseek-ai/dsh-tools dist-tags
-# { latest: '0.0.1-rc.1', next: '0.3.0-rc.3', alpha: '0.3.0-alpha.1' }
+# { latest: '0.0.1-rc.1', next: '0.3.0-rc.4', alpha: '0.3.0-alpha.1' }
 
-# 版本/Release 计数（2026-12-16：54 / 49）
+# 版本/Release 计数（2026-12-18：55 / 50）
 npm view @deepseek-ai/dsh versions --json | ConvertFrom-Json | Measure-Object | Select-Object Count
 Invoke-RestMethod -Headers @{'User-Agent'='x'} `
   'https://api.github.com/repos/deepseek-ai/deepseek-harness/releases?per_page=100' | Measure-Object | Select-Object Count
@@ -998,7 +998,7 @@ dsh --version
 |---|---|---|
 | **本文件** | 「哪个版本有/没有什么」「我该声明什么区间」 | **速查表 + 版本锚点** |
 | `guide/migration-0.2.md` | 「从 0.1.6 升到 0.1/0.2 世代要改什么」 | **迁移叙事 + L/K 逐条清单** |
-| `guide/migration-0.3.md` | 「从 0.2.2-rc.3 升到 0.3.0-rc.3 要改什么」 | **U/P 走廊表 + 主题入口** |
+| `guide/migration-0.3.md` | 「从 0.2.2-rc.3 升到 0.3.0-rc.4 要改什么」 | **U/P 走廊表 + 主题入口** |
 | `guide/cordis-in-dsh.md` | 「DSH 里的 Cordis 是哪一版、哪些上游文档不能照抄」 | **内核事实表** |
 | `guide/surface-atlas.md` | 「0.3.0 的扩展点在哪、官方文档怎么找」 | **路由表** |
 
@@ -1013,7 +1013,7 @@ dsh --version
   函数/配置键/服务键可能更晚。精确到 API 请查官方 `docs/subsystems/*.md` 与 `docs/capability-seams.md`。
 - §6 的 `≤ rc.7` 是**下限**不是引入点：本 checkout 最老的 tag 是 `dsh-v0.1.0-rc.7`，更早只有文档没有 tag。
 - 0.3.0 的 P/U `target` 取自**首个包含该指南的 release tag**，并对 U3（Cordis wrapper 4.2.0-alpha.1）、U5（`packages/computer-use/cua-macos`）、工具注册表/React 19/emit 等关键项做了 package/tree 级核对；**不是每条都做了 API 级运行验证**。查询"某版本之后什么变了"时把 `seams --since` 的结果当线索，再用对应官方指南/实际启动确认。
-- seam 索引的覆盖边界是 `dsh-v0.3.0-rc.3`；更高版本的 `--since`/`--coverage` 返回 `unknown`，`compat` 也退出 3。不要把这个未知解释成"没有变化"。
+- seam 索引的覆盖边界是 `dsh-v0.3.0-rc.4`；更高版本的 `--since`/`--coverage` 返回 `unknown`，`compat` 也退出 3。不要把这个未知解释成"没有变化"。
 - `0.1.2-alpha.2` 首次出现 `dsh.configTrees`，`0.1.7-alpha.1` 又移除它——**中间是否还有变更未逐版核对**。
 - 子包 `latest` 冻结的**原因**未确认（值已实测，机制未证）。
 - `0.1.0-rc.3` / `-rc.4` 在持久化档案的 tag 清单里存在，但 live tag 列表与 npm 都没有——**原因未知**。
@@ -1032,7 +1032,7 @@ dsh --version
 > 事实来源全部记录在 [sources.md](../references/sources.md)；官方原文全文副本在 [references/official-docs/](../references/official-docs/)。
 > 本文档为"指引"，不是"替代品"：开发中遇到精确签名/字段，永远以官方文档副本与生成式参考（subsystems 页、cordis-api 页）为准。
 > 组合级运营（多仓版本编排、发布流水线、宿主破坏兼容时的迁移波）见 [release-engineering.md](release-engineering.md)；中文稿：[release-engineering.zh-CN.md](release-engineering.zh-CN.md)。
-> **0.3.0-rc.3 入口**：新增/重划的扩展面见 [surface-atlas.md](surface-atlas.md)；`0.2.2-rc.3` 之后的升级见 [migration-0.3.md](migration-0.3.md)；DSH 里的 Cordis 版本差异见 [cordis-in-dsh.md](cordis-in-dsh.md)。
+> **0.3.0-rc.4 入口**：新增/重划的扩展面见 [surface-atlas.md](surface-atlas.md)；`0.2.2-rc.3` 之后的升级见 [migration-0.3.md](migration-0.3.md)；DSH 里的 Cordis 版本差异见 [cordis-in-dsh.md](cordis-in-dsh.md)。
 
 ---
 
@@ -1547,7 +1547,7 @@ bundle 挂一个普通 provider 插件：`inject = ['cmdlineArgs']`，用 `@deep
 **身份与依赖（最致命）**
 - **cordis 双副本 / 双 Cordis 分裂**：插件构建时若从 `.pnpm` 副本解析 cordis，与 harness 的 vendored 副本是"两个模块"，`declare module` 增强合并不了 → 报 `Property 'tools' does not exist on type 'Context'`。构建期把 cordis 解析到 harness 的 `vendor/cordis`；npm 安装路径下 peer 必须与宿主同一身份——**scoped `@deepseek-ai/cordis` 与 unscoped `cordis` 混用同样分裂**（dsh-tools 的类型只增强 scoped 版本）。独立包把 cordis 设为 peerDependency（+ dev），版本对齐宿主。
 - **官方 `@deepseek-ai/*` 包曾未发布公共 npm**（rc 早期）：社区 bundle 的 `dependencies` 留空，靠 profile 的 pnpm 闭包 flat fallback（`$DSH_HOME/profiles/node_modules`）注入；声明了反而解析失败。rc.6 起公开包可用（from-scratch 教程锁 `0.1.0-rc.6`、cordis `4.0.1`），两条时间线的资料都要知道，按当时宿主版本取舍。
-- **npm `latest` 陷阱**：主包 `@deepseek-ai/dsh` 的 `latest`/`next` 现在都是 `0.3.0-rc.3`（`alpha`=`0.3.0-alpha.1`）；但子包 `latest` 仍冻结在远古版本（`dsh-tools` / `dsh-base` / `dsh-headless` / `dsh-session-persistence-jsonl` 的 `latest`=0.0.1-rc.1），所以不要裸装子包，写死版本或钉 `next`/`alpha`。`@deepseek-ai/cordis` 是 DSH 的 wrapper（当前 `4.2.1`，上游 core `4.0.0-rc.12`），不是上游最新。**无作用域 `dsh` 包是无关项目 node-dsh**（"A shell written in JavaScript"）——官方 CLI 包是 `@deepseek-ai/dsh`，别装错。完整谱系与复核命令见 [version-matrix.md](version-matrix.md) §1/§7。
+- **npm `latest` 陷阱**：主包 `@deepseek-ai/dsh` 的 `latest`/`next` 现在都是 `0.3.0-rc.4`（`alpha`=`0.3.0-alpha.1`）；但子包 `latest` 仍冻结在远古版本（`dsh-tools` / `dsh-base` / `dsh-headless` / `dsh-session-persistence-jsonl` 的 `latest`=0.0.1-rc.1），所以不要裸装子包，写死版本或钉 `next`/`alpha`。`@deepseek-ai/cordis` 是 DSH 的 wrapper（当前 `4.2.1`，上游 core `4.0.0-rc.12`），不是上游最新。**无作用域 `dsh` 包是无关项目 node-dsh**（"A shell written in JavaScript"）——官方 CLI 包是 `@deepseek-ai/dsh`，别装错。完整谱系与复核命令见 [version-matrix.md](version-matrix.md) §1/§7。
 - **profile 内安装的 `@deepseek-ai/*` 会静默遮蔽运行时自带版本**（解析优先级 `profile > runtime`）：把共享实例的 dsh 包写进 **dependencies** 是错的做法——pnpm 会把它装进 profile，盖掉宿主自带的版本，然后核心服务注册失败（实测 `settings service is absent: mount @deepseek-ai/dsh-settings with @deepseek-ai/dsh-config-editor`，桌面端每次崩溃）。**共享实例的 dsh 包只放 `peerDependencies` + `devDependencies`**；独立版本演进或纯工具型包才放 `dependencies`。
 - ⚠️ **兼容性门禁是强制的，且 `engines.dsh` 优先**（本节早期版本写成"DSH 不校验 peer 版本范围"，**已更正**）：清单**有 `engines.dsh`** 时该范围**单独决定**、`@deepseek-ai/dsh*` peers 被忽略；**没有**时才回退到 peer 规则。`dsh plugin add` 用运行时版本比对生效范围，不匹配即**拒绝安装**，打印范围并给出豁免命令。实测原文（peer 回退分支）：
 
@@ -1634,7 +1634,7 @@ bundle 挂一个普通 provider 插件：`inject = ['cmdlineArgs']`，用 `@deep
 
 ## 9.1 版本兼容与迁移（0.2 世代必读）
 
-- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代破坏性变更（会话格式 V4）。npm 上 `latest`=`0.3.0-rc.3`、`next`=`0.3.0-rc.3`、`alpha`=`0.3.0-alpha.1`，最新 tag 是 `dsh-v0.3.0-rc.3`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 54 个 npm 版本与 49 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`。
+- **先认版本**：`dsh --version`，然后读 [version-matrix.md](version-matrix.md)（版本适配矩阵：几个"最新"的区分、子包 `latest` 冻结陷阱、破坏性变更断层、peer/engines 区间选择、会话格式谱系）。`0.1.7-alpha.1` 起包含本世代破坏性变更（会话格式 V4）。npm 上 `latest`=`0.3.0-rc.4`、`next`=`0.3.0-rc.4`、`alpha`=`0.3.0-alpha.1`，最新 tag 是 `dsh-v0.3.0-rc.4`——**这几个"最新"不是同一个东西**；**不存在稳定版**（全部 55 个 npm 版本与 50 个 GitHub Release 都是 prerelease）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`。
 - **peer 范围要写全两侧的 prerelease 元组**（如 `>=0.1.2-rc.1 <0.2.0 || … || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0`）。⚠️ **这个范围会被安装期强制**，不是文档意图：`dsh plugin add` 用运行时版本比对它，不匹配就拒绝安装并打印你声明的范围。所以少一个 0.2.x clause，插件在 0.2.x 宿主上**根本装不上**（拦在安装期，不是运行期）。范围之外仍要靠运行时特性探测——范围只表达"能不能装"，表达不了"某个 API 在不在"。
 - **共享实例的 dsh 包只放 peer + dev**，绝不放 dependencies（否则 profile 内副本会遮蔽运行时版本）。
 - **升级后必做**：`dsh --profile <name> --dump-config` 看有没有 `patch: entry <id> not found`（上游删行/改名后，你的 override 会**静默失效**）；再跑一次真实能力。
@@ -1734,7 +1734,7 @@ G0–G2 and G4 pass in static inspection, which supports `recognized`; `runtime`
 
 **What it does not claim.** Security, UI correctness, production readiness, full feature correctness, official endorsement, or that the plugin will work on an untested DSH line.
 
-**How to self-check.** Record `dsh --version`, the host commit, and the artifact mtime. Run `dsh-plugin-dev check --json` for the 16 local static checks (a subset of `dsh-plugin-doctor`'s 33 — see [family-toolchain.md](family-toolchain.md)), then the standards repo's entry checker (commands below). For bundles, also run `dsh --profile <name> --dump-config` and look for `patch: entry <id> not found`, then boot and read the row states. Write the claim as `DSH-ENTRY: runtime (dsh <version>, commit <sha>, <date>); Node <range>`; for the current `0.3.0-rc.3` host line use `Node ^24.22.3 || >=26.13.1`.
+**How to self-check.** Record `dsh --version`, the host commit, and the artifact mtime. Run `dsh-plugin-dev check --json` for the 16 local static checks (a subset of `dsh-plugin-doctor`'s 33 — see [family-toolchain.md](family-toolchain.md)), then the standards repo's entry checker (commands below). For bundles, also run `dsh --profile <name> --dump-config` and look for `patch: entry <id> not found`, then boot and read the row states. Write the claim as `DSH-ENTRY: runtime (dsh <version>, commit <sha>, <date>); Node <range>`; for the current `0.3.0-rc.4` host line use `Node ^24.22.3 || >=26.13.1`.
 
 ## DSH-FLOW: adoption experience
 
@@ -1965,7 +1965,7 @@ Chunk protocol: `block-start` → `text-delta*` → `block-end` (complete block)
 - Windows junctions via PowerShell `New-Item -ItemType Junction`; vitest drive letter must be uppercase `C:/`.
 - `DSH_PERMISSION_MODE=danger-full-access` is high-risk (no sandbox backend on Windows, approvals disabled); `DSH_*` vars in `~/.dsh/.env` break startup.
 - Session files are multi-frame zstd: use `scanZstdFrames`/`createZstdFrameDecoder` (`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`).
-- npm: unscoped `dsh` is the unrelated node-dsh shell — install `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` and `@deepseek-ai/dsh-session-persistence-jsonl` still ship a stale `latest` (0.0.1-rc.1), so pin `next` (`0.3.0-rc.3`) or `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (the wrapper DSH 0.3.0-rc.3 vendors; upstream baseline 4.0.0-rc.12); dsh-core/dsh-sdk still unpublished (verified 2026-12-16).
+- npm: unscoped `dsh` is the unrelated node-dsh shell — install `@deepseek-ai/dsh` (`latest`=`0.3.0-rc.4`, `next`=`0.3.0-rc.4`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` and `@deepseek-ai/dsh-session-persistence-jsonl` still ship a stale `latest` (0.0.1-rc.1), so pin `next` (`0.3.0-rc.4`) or `alpha` (`0.3.0-alpha.1`); `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (the wrapper DSH 0.3.0-rc.4 vendors; upstream baseline 4.0.0-rc.12); dsh-core/dsh-sdk still unpublished (verified 2026-12-18).
 - `resolve()` both sides before path comparisons (Windows backslash trap).
 
 ## Documentation links
@@ -1983,8 +1983,8 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 ## Key source index
 
-- Official docs verbatim: `references/official-docs/docs/**` (1047 md pages, all 521 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.3.0-rc.3`, commit `181d6850…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling) are listed in [links.md](links.md) §2.1
-- Migration checklists: [migration-0.2.md](migration-0.2.md) — §0–§12 cover every breaking change from `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 covers `0.2.1-alpha.1` → `0.2.1-alpha.2` as 19 citable seams (`L1`–`L19`), and §14 covers the 46 seams of the 0.2.2 line shipped in the rc.3 tag (`K1`–`K46`); each entry cites its official upgrade-guide source. [migration-0.3.md](migration-0.3.md) carries U1–U13 and P1–P33 for the 0.2.2-rc.3 → 0.3.0-rc.3 corridor.
+- Official docs verbatim: `references/official-docs/docs/**` (1047 md pages, all 521 `.zh.md` pairs included, mirror pinned to the release tag `dsh-v0.3.0-rc.4`, commit `22a53e17…`); the pages **not on the documentation site** (session-format-status, `upgrade-guide/**`, `persistence-changes/**`, ui-radius, web-styling) are listed in [links.md](links.md) §2.1
+- Migration checklists: [migration-0.2.md](migration-0.2.md) — §0–§12 cover every breaking change from `0.1.6-alpha.2` → `0.2.1-alpha.1`, §13 covers `0.2.1-alpha.1` → `0.2.1-alpha.2` as 19 citable seams (`L1`–`L19`), and §14 covers the 46 seams of the 0.2.2 line shipped in the rc.3 tag (`K1`–`K46`); each entry cites its official upgrade-guide source. [migration-0.3.md](migration-0.3.md) carries U1–U13 and P1–P33 for the 0.2.2-rc.3 → 0.3.0-rc.4 corridor.
 - The official in-repo plugin-development skill: [references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md)
 - Repo-root constraints: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; sync state in `references/official-docs/SNAPSHOT.md`
 - Site crawl HTML: `downloads/web/site/**` (EN+ZH full site) + `downloads/manifest.tsv` (download ledger)
@@ -2004,7 +2004,7 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 > **适用对象**：所有针对 DeepSeek Harness `0.1.6-alpha.2` 及更早版本开发的第三方插件（bundle / 纯 cordis 插件 / UI 插件 / MCP 配置包）。
 > **基线 1（0.1.6→0.2.1 线）**：本文件对照 `d743267388641bc76f17c45ce8b4c231aed1d32c`（tag `dsh-v0.2.1-alpha.2`，2026-10-09）核验；区间起点为 `ddefc45fbc7f8e46dd73185e68295696d1297887`（tag `dsh-v0.1.6-alpha.2`，2026-09-17）。
-> **基线 2（0.2.2 线）**：本文件 §14 的 0.2.2 线分析仍以 `0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`；当前镜像已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16）。`0.2.2-rc.3` 之后的 U/P 走廊见 [migration-0.3.md](migration-0.3.md)。
+> **基线 2（0.2.2 线）**：本文件 §14 的 0.2.2 线分析仍以 `0.2.2-rc.3`（`38a6a5c965aa99ab525161efb7cc5cf1fe62fced`）为基线，rc.3 包内 `docs/upgrade-guide` 只到 `v0.2.2-rc.1`；当前镜像已重同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18）。`0.2.2-rc.3` 之后的 U/P 走廊见 [migration-0.3.md](migration-0.3.md)。
 > **覆盖范围**：§0–§12 覆盖 `0.1.6-alpha.2` → `0.2.1-alpha.1`；
 > **§13 覆盖 `0.2.1-alpha.1` → `0.2.1-alpha.2`（19 个 seam，`L1`–`L19`）**；
 > **§14 覆盖 rc.3 包内 0.2.2 线的 46 个 seam（`K1`–`K46`）**；原先单列的 `v0.2.2-rc.2` 13 条现在已在 [migration-0.3.md](migration-0.3.md) 中补齐落地 target（U1–U13），不再算"下一版"。
@@ -2020,7 +2020,7 @@ Community dev docs — templates/tutorials/pitfalls, full list in [references/co
 
 ## 1. 版本与发布线（先认清"最新"是哪一个）
 
-> **这是 0.2.2 线的历史测量（2026-10-09）**；当前 0.3.0-rc.3 的 npm/Node/Cordis 与镜像数字见 [version-matrix.md](version-matrix.md) 与 `data/facts.json`，本节保留为 0.2 世代的证据链。
+> **这是 0.2.2 线的历史测量（2026-10-09）**；当前 0.3.0-rc.4 的 npm/Node/Cordis 与镜像数字见 [version-matrix.md](version-matrix.md) 与 `data/facts.json`，本节保留为 0.2 世代的证据链。
 
 | 问题 | 答案（**2026-10-09 复核**；完整谱系见 [version-matrix.md](version-matrix.md)） |
 |---|---|
@@ -2183,7 +2183,7 @@ agent.inject({ content, source: { kind: 'my-plugin' } })
 
 ## 10. 官方新增的"插件开发"一等公民资料（先读原文）
 
-DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.0-rc.3）有两个技能，镜像已逐字保存：
+DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.0-rc.4）有两个技能，镜像已逐字保存：
 
 | 文件 | 内容 |
 |---|---|
@@ -2275,7 +2275,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 > **口径（与 §2/§13 相同）**：官方 `docs/upgrade-guide/v<X>/` 的目录名 `X` 是**变更被写下的版本**，
 > 描述的是**从 X 升到下一个 release** 的行为；表里 `landed` 列才是**变更落地**的版本。
 > 因此 `K1`–`K22` 落 `0.2.2-alpha.3`、`K23`–`K27` 落 `0.2.2-rc.1`、`K28`–`K46` 落 `0.2.2-rc.2`，
-> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.3`（`181d6850…`），这 46 条的官方原文都在其范围内。
+> **全部都在 rc.3 发布包的快照范围内**；本库镜像现已重同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`），这 46 条的官方原文都在其范围内。
 >
 > **不要混淆下一版**：`v0.2.2-rc.2/` 的 13 条在 rc.3 tag 之后才进入发布线，已统一迁到 [migration-0.3.md](migration-0.3.md) 的 U1–U13，并补齐了 `0.2.3-alpha.1` / `0.2.3-alpha.2` / `0.3.0-rc.2` 的落地 target。
 
@@ -2346,7 +2346,7 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 | U12 | `guide.md` | Shared search filter replaces rankByName and searchMode |
 | U13 | `guide.md` | Shell and read_image failures use consolidated error codes |
 
-> 这 13 条已经落地：多数为 `0.2.3-alpha.1`，U3（`cordis-root-and-intercept-metadata`，Cordis 上游 rc.12）为 `0.2.3-alpha.2`，U5（macOS CUA provider 改名）为 `0.3.0-rc.2`。当前 0.3.0-rc.3 宿主 vendor 的 Cordis wrapper 是 4.2.1（上游 core 仍为 4.0.0-rc.12）。
+> 这 13 条已经落地：多数为 `0.2.3-alpha.1`，U3（`cordis-root-and-intercept-metadata`，Cordis 上游 rc.12）为 `0.2.3-alpha.2`，U5（macOS CUA provider 改名）为 `0.3.0-rc.2`。当前 0.3.0-rc.4 宿主 vendor 的 Cordis wrapper 是 4.2.1（上游 core 仍为 4.0.0-rc.12）。
 
 ---
 
@@ -2369,11 +2369,11 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 
 # [Migration to the 0.3 generation (U/P corridor)] guide/migration-0.3.md
 
-# 0.3 世代迁移指南（0.2.2-rc.3 → 0.3.0-rc.3）
+# 0.3 世代迁移指南（0.2.2-rc.3 → 0.3.0-rc.4）
 
-> **基线**：DSH `dsh-v0.3.0-rc.3`（commit `181d6850…`，2026-12-16）；Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`，本地 B/U/P 见 `vendor/README.md`）；Node `^24.22.3 || >=26.13.1`。
+> **基线**：DSH `dsh-v0.3.0-rc.4`（commit `22a53e17…`，2026-12-18）；Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`，本地 B/U/P 见 `vendor/README.md`）；Node `^24.22.3 || >=26.13.1`。
 >
-> **这份文件覆盖什么**：本库此前只综合到 `0.2.2-rc.3` 的 K 走廊。这里补上 `0.2.2-rc.3` 到 `0.3.0-rc.3` 之间已经落地的变更：13 条从旧 `unreleased` 晋升的 U 记录，以及按影响挑出的 33 条 P 记录。**官方镜像里的 283 条升级指南都在**，只是没有全部写成结构化 seam；`seams --coverage` 会列出未建账的条目。
+> **这份文件覆盖什么**：本库此前只综合到 `0.2.2-rc.3` 的 K 走廊。这里补上 `0.2.2-rc.3` 到 `0.3.0-rc.4` 之间已经落地的变更：13 条从旧 `unreleased` 晋升的 U 记录，以及按影响挑出的 33 条 P 记录（`0.3.0-rc.4` 无新 guide，不新增 P 记录）。**官方镜像里的 283 条升级指南都在**，只是没有全部写成结构化 seam；`seams --coverage` 会列出未建账的条目。
 >
 > **口径**：`target` 是变更**落地**的版本，不是指南目录名；官方指南目录名是"变更被写下的版本"，实际落地可能跨过多个 release。U3、U5 的 target 用 vendor / package tree 的首次出现日期校正过，其余按首个包含该指南的 release tag 校准。
 
@@ -2384,25 +2384,26 @@ DSH 自带的 preset 里有一整套**官方插件开发技能**。当前（0.3.
 dsh-plugin-dev seams --since <你的宿主版本>
 
 # 2) 哪些官方指南还没被写成结构化 seam（不是"不存在"）
-dsh-plugin-dev seams --coverage --target 0.3.0-rc.3
+dsh-plugin-dev seams --coverage --target 0.3.0-rc.4
 
 # 3) 在一个插件仓库里扫已落地移除 API 的可疑 token（只读、咨询式）
-dsh-plugin-dev compat --cwd <plugin-dir> --target 0.3.0-rc.3
+dsh-plugin-dev compat --cwd <plugin-dir> --target 0.3.0-rc.4
 ```
 
-`seams --since` 和 `seams --coverage` 在查询版本高于索引覆盖（`dsh-v0.3.0-rc.3`）时返回 **exit 3 / `state: unknown`**。`compat` 不把"没搜到"当成"兼容"：无法静态判定的记录和没有结构化记录的指南都会在报告里单列。
+`seams --since` 和 `seams --coverage` 在查询版本高于索引覆盖（`dsh-v0.3.0-rc.4`）时返回 **exit 3 / `state: unknown`**。`compat` 不把"没搜到"当成"兼容"：无法静态判定的记录和没有结构化记录的指南都会在报告里单列。
 
-## 1. 0.3.0-rc.3 这一版本身
+## 1. 0.3.0-rc.3 / 0.3.0-rc.4 这一版本身
 
+- **0.3.0-rc.4 无新 guide**：rc.3→rc.4 的净变化是 release bump 加上 `bash` 工具运行期 `description` 可选（模型 schema 仍必填，`tool-pwsh` 不变；`ui-tool` 的 shell 卡片在记录到 cwd 时把缺省 description 识别为一次性 bash）；Cordis 仍为 `4.2.1`。
 - **Computer Use 默认开启**：macOS / Windows 的 `ui-cua` 默认 `enabled: true`；不需要它的 profile 要在 patch 里显式关掉（P29）。
 - **Computer Use 自带 `computer-use` skill**：`offerSkill` 默认 `true`，同层同名 skill 的优先级随之变化；要保留旧行为设 `offerSkill: false`（P30）。
 - **Chat preset 工具面收窄**：内置 chat preset 只提供 `web_search` / `web_fetch`，并去掉 `Current working directory` 行；profile 若替换了 `preset-chat.config.plugins` 要自己同步（P31）。
 - **Cordis wrapper 4.2.1**：相对 4.2.0 是版本号推进，Cordis 源码与 loader 源码在本窗口内没有变化；上游基线仍是 `4.0.0-rc.12`。不要把上游 rc.13+ 的 `ctx.use` / components / spec 文档直接用于 DSH，见 [cordis-in-dsh.md](cordis-in-dsh.md)。
-- 官方发布的 0.3.0-rc.3 说明还包含 CUA 投屏虚拟指针、Chat 模式多余工具、Windows CUA 按键释放等修复；这些不改变第三方插件的 API 面。
+- 官方发布的 0.3.0-rc.3 说明还包含 CUA 投屏虚拟指针、Chat 模式多余工具、Windows CUA 按键释放等修复；这些修复本身不改变第三方插件 API。同一版本还新增了 user-questions 阻塞超时（`ask({timeoutMs})`、`watchTimeout`/`holdTimeout`、`ASK_TIMED_OUT`/`BAD_TIMEOUT`）、CUA 审批默认 30 秒超时与 `cua-first-use` 提示、`plugins.item.control` / `app-cast.overlay` slot 与 `ctx.appCastOverlays` 服务；这些是增量 API，现有插件无需迁移，但文档与检测数据需要知情。
 
 ## 2. U 与 P 走廊（已落地的最高影响记录）
 
-U1–U13 是原先写在 `v0.2.2-rc.2` 目录下的 13 条指南，它们在 `0.2.3-alpha.1` 之后陆续落地；P1–P33 是 `0.2.2-rc.3` 到 `0.3.0-rc.3` 窗口里挑出的结构化记录。完整条目、`removed`、`replacement`、`targets` 和 `needles` 在 `data/seams/index.json`；`seams <id>` 可逐条查。
+U1–U13 是原先写在 `v0.2.2-rc.2` 目录下的 13 条指南，它们在 `0.2.3-alpha.1` 之后陆续落地；P1–P33 是 `0.2.2-rc.3` 到 `0.3.0-rc.3` 窗口里挑出的结构化记录（`0.3.0-rc.4` 无新 guide，不新增 P 记录）。完整条目、`removed`、`replacement`、`targets` 和 `needles` 在 `data/seams/index.json`；`seams <id>` 可逐条查。
 
 | ID | 落地版本 | 变更 | 静态可扫 | 官方原文 |
 |---|---|---|---|---|
@@ -2471,34 +2472,34 @@ U1–U13 是原先写在 `v0.2.2-rc.2` 目录下的 13 条指南，它们在 `0.
 1. `pnpm run typecheck`：先让编译器把移除的导出、改名的方法、旧类型暴露出来。
 2. 对组合类改动跑 `dsh --profile <name> --dump-config`，确认没有 `patch: entry <id> not found`，并核对新行名（例如 `tool-document`、`tool-registry-native`）。
 3. 用 `dsh-plugin-dev compat --cwd <plugin> --target <host>` 复核静态可判的 token；报告中的 `unscannable` 和 `advisory` 需要人工阅读对应官方指南。
-4. 用 `dsh-plugin-dev verify` 的默认宿主（0.3.0-rc.3）做装/启/卸冒烟；兼容旧线时传 `--base` / `--headless` 与匹配的 `dsh --dsh <bin>`。
+4. 用 `dsh-plugin-dev verify` 的默认宿主（0.3.0-rc.4）做装/启/卸冒烟；兼容旧线时传 `--base` / `--headless` 与匹配的 `dsh --dsh <bin>`。
 
 ## 5. 诚实边界
 
 - 结构化 seam 覆盖是**影响优先**，不是全部 283 条指南的全文摘要；`seams --coverage` 是这份覆盖的权威读数。
 - `compat` 的 `needles` 是源码 token 搜索，不是语义分析：命中要人工判断，未命中不能当作通过。运行时行为类记录以 `detectable: false` 标出原因，必须读官方指南或实际启动宿主验证。
-- 镜像钉的是 `dsh-v0.3.0-rc.3` tag，不追 master；master 上尚未发布的指南不会进入这份快照。
+- 镜像钉的是 `dsh-v0.3.0-rc.4` tag，不追 master；master 上尚未发布的指南不会进入这份快照。
 
 
 <!-- source: guide/cordis-in-dsh.md -->
 
 # [Cordis inside DSH: wrapper, upstream pin and fork differences] guide/cordis-in-dsh.md
 
-# Cordis 在 DSH 里（0.3.0-rc.3）
+# Cordis 在 DSH 里（0.3.0-rc.4）
 
 > 这一页只回答一件事：**写 DSH 插件时，你以为自己在用的 Cordis，到底是哪一个版本、有哪些本地行为、哪些上游文档不能照抄。**
 
 ## 1. 版本事实
 
-| 维度 | DSH 0.3.0-rc.3 里的值 | 说明 |
+| 维度 | DSH 0.3.0-rc.4 里的值 | 说明 |
 |---|---|---|
 | `@deepseek-ai/cordis`（wrapper） | **4.2.1** | DSH 发布版本号，不是上游 core 版本 |
 | 上游 `cordiverse/cordis` core | **`4.0.0-rc.12`**（commit `01b396240ce47cf2779c40af9bc445bb748fe112`） | `vendor/README.md` 的 manifest 行 |
-| 上游 npm `cordis` 最新 | `4.0.0-rc.15`；`next` = `4.0.0-beta.5`（2026-12-16 查询） | **DSH 没有跟上这一线** |
+| 上游 npm `cordis` 最新 | `4.0.0-rc.15`；`next` = `4.0.0-beta.5`（2026-12-18 查询） | **DSH 没有跟上这一线** |
 | 本地修改 | **B1–B8 · U1–U4 · P1–P18** | 权威清单：[vendor/README.md](../references/official-docs/vendor/README.md) |
 | 宿主 Node | `^24.22.3 \|\| >=26.13.1` | 0.2.3-alpha.1 起 |
 
-`vendor/cordis/package.json` 从 4.2.0 到 4.2.1 只是发布版本推进；在 0.3.0-rc.3 里 vendor 源码相对 0.3.0-rc.2 没有变化（18 个 package.json 的版本号除外）。所以 0.3.0 线的内核行为变化来自更早的 checkpoint，而不是 rc.3 本身。
+`vendor/cordis/package.json` 从 4.2.0 到 4.2.1 只是发布版本推进；在 0.3.0-rc.3 与 0.3.0-rc.4 里 vendor 源码相对 0.3.0-rc.2 没有变化（18 个 package.json 的版本号除外）。所以 0.3.0 线的内核行为变化来自更早的 checkpoint，而不是 rc.3 / rc.4 本身。
 
 ## 2. 可以直接用的内核 API
 
@@ -2531,7 +2532,7 @@ DSH 自己加的 `Volatile<T>` / `.volatile()` 与 `loader/volatile-update` 是 
 - rc.14：`std:*` 服务命名空间、`@cordisjs/fs` 服务、server/http/timer/env 等迁移。
 - rc.15：配置加载重构（`@cordisjs/spec`、group/include 组件化）、`defineComponent()`、`ctx.bail()` / `ctx.serial()` 的短路语义、`FiberState.UPDATING` 等。
 
-**DSH 0.3.0-rc.3 没有这些 API。** 判断一个 API 在 DSH 里是否存在，顺序是：
+**DSH 0.3.0-rc.4 没有这些 API。** 判断一个 API 在 DSH 里是否存在，顺序是：
 
 1. `dsh-plugin-dev seams <名字>`（有记录时）；
 2. `../references/official-docs/docs/cordis-api/`（由 vendored 源码生成）；
@@ -2579,7 +2580,7 @@ dsh-plugin-dev seams --since 0.2.2-rc.5 | grep -E 'P5|P16|P17|U3'
 
 > **用途**：先找到扩展点，再读对应官方页。这里不重复官方契约；API 是否存在用 `seams`，指南是否漏账用 `seams --coverage`。
 >
-> **基线**：`dsh-v0.3.0-rc.3`。官方镜像里的路径都相对 `references/official-docs/`；本页的链接写成 `../references/official-docs/...`。
+> **基线**：`dsh-v0.3.0-rc.4`。官方镜像里的路径都相对 `references/official-docs/`；本页的链接写成 `../references/official-docs/...`。
 
 ## 1. Host / Agent 主干
 
@@ -2627,7 +2628,7 @@ dsh-plugin-dev seams --since 0.2.2-rc.5 | grep -E 'P5|P16|P17|U3'
 |---|---|---|
 | Account / DeepSeek 登录 | `docs/subsystems/account.md` | 账号与 API key 的接缝；凭据在 `docs/subsystems/credentials.md` |
 | Connector / 第三方应用 | 官方技能 `packages.md` 的包表；`docs/subsystems/account.md`、`docs/subsystems/im.md` | connector 包 README 在宿主 checkout，不在本镜像 |
-| Computer Use / CUA | `docs/subsystems/computer-use.md`、`docs/user/guide/computer-use.md` | P28–P30、U5；0.3.0-rc.3 默认开启 |
+| Computer Use / CUA | `docs/subsystems/computer-use.md`、`docs/user/guide/computer-use.md` | P28–P30、U5；0.3.0-rc.4 默认开启 |
 | IM 渠道 | `docs/subsystems/im.md` | — |
 | Read aloud / voice | `docs/subsystems/read-aloud.md`、`docs/subsystems/voice-input.md` | — |
 | Shared texture / 帧转发 | `docs/subsystems/shared-texture.md` | — |
@@ -2648,8 +2649,8 @@ dsh-plugin-dev seams --since 0.2.2-rc.5 | grep -E 'P5|P16|P17|U3'
 ## 6. 这份地图不包含什么
 
 - 官方镜像里所有页面仍在 `references/official-docs/docs/`；本页只给路由。
-- 283 条升级指南里，115 条有结构化 seam、168 条没有。`dsh-plugin-dev seams --coverage --target 0.3.0-rc.3` 列出未建账项；`dsh-plugin-dev compat --target 0.3.0-rc.3` 扫源码里的可疑移除 token。
-- 0.3.0-rc.3 的 vendor 内核事实单独放在 [cordis-in-dsh.md](cordis-in-dsh.md)。
+- 283 条升级指南里，115 条有结构化 seam、168 条没有。`dsh-plugin-dev seams --coverage --target 0.3.0-rc.4` 列出未建账项；`dsh-plugin-dev compat --target 0.3.0-rc.4` 扫源码里的可疑移除 token。
+- 0.3.0-rc.4 的 vendor 内核事实单独放在 [cordis-in-dsh.md](cordis-in-dsh.md)。
 
 
 <!-- source: guide/family-toolchain.md -->
@@ -2666,7 +2667,7 @@ dsh-plugin-dev seams --since 0.2.2-rc.5 | grep -E 'P5|P16|P17|U3'
 >
 > **测量时间**：2026-10-13。
 >
-> **2026-12-16 注**：家族当前另行维护 `dsh-standards`（检查与证据）、`dsh-plugin-guide`（指南）与 `dsh-plugin-start`（生成器）；下面的 `dsh-plugin-doctor` 33 项是此前一代机械层的测量，仍在本书作参考。新问题先看各仓 README 与 `guide/standards.md`，不要把这里的旧测量当成当前位置。
+> **2026-12-18 注**：家族当前另行维护 `dsh-standards`（检查与证据）、`dsh-plugin-guide`（指南）与 `dsh-plugin-start`（生成器）；下面的 `dsh-plugin-doctor` 33 项是此前一代机械层的测量，仍在本书作参考。新问题先看各仓 README 与 `guide/standards.md`，不要把这里的旧测量当成当前位置。
 
 ---
 
@@ -2730,7 +2731,7 @@ dsh-plugin-dev seams --since 0.2.2-rc.5 | grep -E 'P5|P16|P17|U3'
 | `R3` | `cordis.patch.yml` 结构（启发式）：存在、解析为顶层 YAML **数组**；空数组合法；非空必须含 `- insert:` 与 ≥1 个 `id:`；每个 `name:` 等于或命名空间在包名之下 | skip · fail · pass | 否 |
 | `R4` | 入口契约：`main`/`exports` 入口存在且同时导出 `apply` 与 `name`；`inject` 是字符串字面量数组 | fail · warn · pass · skip | 否 |
 | `R5` | 依赖策略：① 任何位置不许裸 `cordis`/`schemastery`；② 导入的 `@deepseek-ai/cordis` 必须被声明；③ 它必须在 `peerDependencies` **和** `devDependencies`，**绝不** `dependencies`；④ `@deepseek-ai/dsh` 不得是直接 `dependencies` | fail · pass · skip | 否（`policy`） |
-| `R6` | `engines.node` 覆盖 Node 24；当前 `0.3.0-rc.3` 宿主为 `^24.22.3 \|\| >=26.13.1`，兼容旧线可保留 `^22.19.0 \|\| >=24.0.0`（或 0.2.2 线的 `>=24.9.0`）；只声明 Node 23 会失败 | fail · warn · pass | 否 |
+| `R6` | `engines.node` 覆盖 Node 24；当前 `0.3.0-rc.4` 宿主为 `^24.22.3 \|\| >=26.13.1`，兼容旧线可保留 `^22.19.0 \|\| >=24.0.0`（或 0.2.2 线的 `>=24.9.0`）；只声明 Node 23 会失败 | fail · warn · pass | 否 |
 | `R7` | `files` 白名单已声明且覆盖入口 + patch；需要构建时入口不得指向源码 | fail · pass | 否 |
 | `R8` | 不得有指向已被取代的预发布线的陈旧 peer 范围（`0.1.0-rc.*`、`0.1.1-rc.*`、`0.1.2-alpha.*`、`0.1.3-alpha.*`），也不得有开顶 `>=` 范围 | skip · fail · warn · pass | 否（`policy`；"报告**陈旧**，不是**损坏**"） |
 
@@ -3690,11 +3691,11 @@ Corrections and additions are welcome; the practical entry points are listed in 
 > - **复核基线 3：`5badb15009ae1756c3afe0ae0cef1faafc290ccc`（`dsh-v0.2.1-alpha.1`，2026-10-03；+2300 余提交 / 8763 改动文件）——2026-10-06 全表重核，逐条复核覆盖 #1–#32 与 S1–S7**：
 >
 > ⚠️ **阅读本表前必读的基线口径**：本文件全部 `path:line` 与"已修复提交号"**钉在复核基线 3（`5badb15`，2026-10-03）**。
-> 本库的官方文档镜像已在 **2026-11-14 按发布 tag 重同步到 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`（`dsh-v0.2.2-rc.3`），并于 2026-12-16 再次重同步到 `181d6850adc0aee018af2e4d66def7f42f23e3be`（`dsh-v0.3.0-rc.3`）**——
+> 本库的官方文档镜像已在 **2026-11-14 按发布 tag 重同步到 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`（`dsh-v0.2.2-rc.3`），并于 2026-12-18 再次重同步到 `22a53e17f6b4c38096bfa655da76c46f2f9887b3`（`dsh-v0.3.0-rc.4`）**——
 > 也就是说**镜像已远新于本表**。二者不是矛盾，是两个不同用途的基线：
 > 镜像求"与上游逐字节一致"，本表求"每条结论有可复核的行号锚点"。
 > **在 `5badb15` 上复核行号**（`git -C <checkout> show 5badb15:<path>`），或用镜像里的路径但**预期行号可能已漂移**。
-> 下一轮全表重核尚未进行；当前镜像基线是 `181d6850`（0.3.0-rc.3），但本表行号锚点仍是 `5badb15`。在重核完成前，请把"未修复"读作"**截至 2026-10-03 未修复**"。
+> 下一轮全表重核尚未进行；当前镜像基线是 `22a53e17`（0.3.0-rc.4），但本表行号锚点仍是 `5badb15`。在重核完成前，请把"未修复"读作"**截至 2026-10-03 未修复**"。
 >   - **转入已修复 4 项**：#2（协议平面压平为 Messages-only，旧 chat-completions 半边删除；**后继形态 #8836 仍在**）、#5（`code`→`ptc` 迁移）、#10（pi-ai ^0.87.1 带上 `x-opencode-session`）、#22（压缩阈值改为 `min(window×ratio, window−reserved−headroom)`）、#29（telemetry 读取拍平 + 迁移产物强校验）——共 5 项，其中 #5 的修复**早于上一基线**，说明旧条目本身就过时。
 >   - **判为不可复现 1 项**：#4（read_image）移入 §2，保留记录但**不要再当 bug 传播**。
 >   - **部分修复 3 项**：#1（同级已接受、更窄仍抛）、#13（windowsHide 半侧已消失，自愈半侧仍在）、#19（`./invariant` 子路径已随 invariants 整体移除而消失，残留 devDependency `dsh-attachment` 引用）、S5（SKILL.md 半侧早已修好，仅剩生成文件/文档措辞残留）——共 4 项。
@@ -3812,7 +3813,7 @@ Corrections and additions are welcome; the practical entry points are listed in 
 | `--host 0.0.0.0` 被拒绝 | 刻意不支持（远程代码执行风险）；用 LAN IP + `--trusted-host` 或 SSH 隧道；反向代理部署见 `docs/user/guide/public-deployments.md` | `packages/bundle/web-app/src/startup.ts:74-75` |
 | 工具定义每轮都发 | 无「每 N 轮」开关；工具集不变时前缀缓存复用。新增 `ToolSchema.deferLoading: true` 可标记延后加载 | `packages/core/agent-loop/src/agent.ts`；`packages/core/tools/src/index.ts` |
 | 同级权限请求报错 | 见 §1 #1（同级已接受，只剩更窄/不受支持的目标抛错） | `packages/sandbox/sandbox/src/escalation.ts:171-179` |
-| bash/run_code 的 `description` 必填 | 刻意设计（活动列表/UI 展示用）；空串另有执行期拒绝 | `packages/shell/tool-bash/src/index.ts`；`packages/core/tools/src/ptc.ts`（#3874） |
+| bash 的 `description` | 模型 schema 仍必填（活动列表/UI 展示用）；0.3.0-rc.4 起**执行/展示允许省略**（空白串仍被拒，`presentCall` 省略 description，`tool-pwsh` 仍必填） | `packages/shell/tool-bash/src/index.ts:656`；`packages/core/tool-registry-ptc/src/ptc.ts`（#3874/#10715） |
 | 界面 token 远小于计费 | 界面=主会话 usage 之和；子代理独立会话/日志不计入；无费用熔断功能 | `ui-trajectory/src/client/layout.ts:758,952-955`；`subagent-in-process-driver/src/index.ts:113`（#6688） |
 | skill 目录监视挡 Windows 插件更新 | `watch: false` 开关已存在（未文档化）；Windows 可用 `watchUsePolling` | `packages/skill/skill-filesystem/src/index.ts:82-83`（#6674） |
 | headless 每次运行新会话 | 默认新会话 `session-<uuid>`；`--session-id <id>` 可续跑已存在会话（缺 `sessionPersistence`/`sessionQuery` 会 fail loud）；无"继续最近会话"便捷形式；多轮另可走 Connection RPC/gateway | `packages/bundle/headless/src/index.ts:279,342`；`startup.ts:43-45`（#6677） |
@@ -3886,12 +3887,12 @@ Corrections and additions are welcome; the practical entry points are listed in 
 | 主题 | 本地副本 | GitHub 直链 |
 |---|---|---|
 | 会话格式版本状态（**版本权威**） | `docs/session-format-status.md`（**版本权威**；镜像基线已更新为 `latestReleasedVersion: 4` / `evidenceTag: dsh-v0.2.0-rc.2`） | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/session-format-status.md) |
-| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.3` 内 24 个版本目录、283 条 `guide.md`） | `docs/upgrade-guide/v0.1.7-rc.2/**` … `v0.3.0-rc.2/**`；全部条目见 `data/upgrade-guides.json`，未结构化项用 `seams --coverage` 查 | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/docs/upgrade-guide) |
+| 逐版本迁移指南（**无 index、无入链**；镜像 tag `dsh-v0.3.0-rc.4` 内 24 个版本目录、283 条 `guide.md`） | `docs/upgrade-guide/v0.1.7-rc.2/**` … `v0.3.0-rc.2/**`；全部条目见 `data/upgrade-guides.json`，未结构化项用 `seams --coverage` 查 | [目录（v0.3.0-rc.4 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/docs/upgrade-guide) |
 | 持久化类型变更记录（含 V4 声明） | `docs/persistence-changes/**`（`2026-09-16-session-format-v4.md`、`finalized/v4.json`、`historical-formats/v3.md`…） | [目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/persistence-changes) |
 | 圆角规范 | `docs/ui-radius.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/ui-radius.md) |
 | Web 样式 | `docs/web-styling.md` | [blob](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/web-styling.md) |
 | 持久化 schema | `docs/persistence-schema.json`（`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像） | [docs 目录](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs) |
-| **官方自带插件开发技能**（preset 内，最该读的原文） | 不在 `docs/` 下：镜像逐字包含 `dsh-doc`（17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`，共 45 个文件）；定位说明见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.3 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills) |
+| **官方自带插件开发技能**（preset 内，最该读的原文） | 不在 `docs/` 下：镜像逐字包含 `dsh-doc`（17 份 references + 2 套模板）与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`，共 45 个文件）；定位说明见 [../references/official-plugin-dev-skill.md](../references/official-plugin-dev-skill.md) | [目录（v0.3.0-rc.4 tag）](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills) |
 
 ## 3. 官方仓库与直链（GitHub，master 分支）
 
@@ -3991,7 +3992,7 @@ Corrections and additions are welcome; the practical entry points are listed in 
 - 0.2.2-rc.1 之前，Creator mode 有四个技能：`cordis-plugin-development`、`editing-cordis-compositions`、`cordis-composition-reference`、`agent-experience`。
 - 0.2.2-rc.1 起合并为单个 `dsh-doc`；**`skills/cordis-plugin-development/` 已不存在**，别再按旧路径找。
 - 0.2.3-alpha.4 起新增 `dsh-upgrade-plugin`；当前镜像同时有这两个和 17 份 reference、2 套模板（`dsh-doc` 共 44 个文件）。
-- 本库的镜像在 0.3.0-rc.3 基线里同步了这两个技能的原文；如果它们与宿主里安装的技能不一致，以宿主当前版本的 `cordis_inspect` / `locate-docs` 结果为准。
+- 本库的镜像在 0.3.0-rc.4 基线里同步了这两个技能的原文；如果它们与宿主里安装的技能不一致，以宿主当前版本的 `cordis_inspect` / `locate-docs` 结果为准。
 
 ## 4. 本库自己的边界
 
@@ -4259,7 +4260,7 @@ Invoke-RestMethod https://api.npmjs.org/downloads/point/last-week/dsh-plugin-gui
 | `docs/user/develop/basic/` | `index`《Your first plugin》、`tool`《Build a tool》、`config`《Plugin configuration》、`publish`《打包与安装》 | 逐一核验 |
 | `docs/user/develop/framework/service.md` | 服务与依赖 | — |
 | `docs/cordis-tutorial/` | 7 章：first-plugin / lifecycle-and-effects / services / events / config / composition-and-hmr / into-the-harness；另引 `docs/cordis-primer.md` | 索引页已取 |
-| 内置 skill（**0.2.2-rc.1 前**的历史形态：`cordis-plugin-development` 等四个） | 位于 `packages/preset/agent-preset/skills/cordis-plugin-development/SKILL.md`，附 `references/{host-plugin,ui-plugin,mcp-bundle,verification,practices,user-actions}.md` 与 `templates/{decoration,mcp}/`；同级 skill 还有 `cordis-composition-reference`、`editing-cordis-compositions`。**当前 0.3.0-rc.3 只有 `dsh-doc` + `dsh-upgrade-plugin`，原文已镜像到 `references/official-docs/packages/preset/agent-preset/skills/**`** | 历史记录；当前见 official-plugin-dev-skill.md |
+| 内置 skill（**0.2.2-rc.1 前**的历史形态：`cordis-plugin-development` 等四个） | 位于 `packages/preset/agent-preset/skills/cordis-plugin-development/SKILL.md`，附 `references/{host-plugin,ui-plugin,mcp-bundle,verification,practices,user-actions}.md` 与 `templates/{decoration,mcp}/`；同级 skill 还有 `cordis-composition-reference`、`editing-cordis-compositions`。**当前 0.3.0-rc.4 只有 `dsh-doc` + `dsh-upgrade-plugin`，原文已镜像到 `references/official-docs/packages/preset/agent-preset/skills/**`** | 历史记录；当前见 official-plugin-dev-skill.md |
 | 官方 npm 版本锚点 | `@deepseek-ai/dsh` latest = **0.2.0-rc.2**（2026-09-29 发布） | npm registry |
 
 > **这就是 `dsh-plugin-guide` 的存在理由**：官方只有 4 篇 basic + 7 章 Cordis 教程，
@@ -4985,7 +4986,7 @@ Agent Notes 的生命周期/分类/格式见 `.agents/notes/README.md`：路径 
 
 # Cordis 框架调研
 
-> **2026-12-16 现状提示（先读）**：DSH `0.3.0-rc.3` vendors `@deepseek-ai/cordis` **4.2.1**，上游 core pin 是 **4.0.0-rc.12**。本报告主体采集于 2026-08（当时 wrapper 上游 pin 为 4.0.0-rc.7），只作为 Cordis v4 API 的基础调研；**不要从本报告里的版本号推断当前宿主**。当前 wrapper 的 B1–B8、U1–U4 与 Cordis 相关 P 变更、以及"不是上游"的边界，见 [guide/cordis-in-dsh.md](../guide/cordis-in-dsh.md)。
+> **2026-12-18 现状提示（先读）**：DSH `0.3.0-rc.4` vendors `@deepseek-ai/cordis` **4.2.1**，上游 core pin 是 **4.0.0-rc.12**。本报告主体采集于 2026-08（当时 wrapper 上游 pin 为 4.0.0-rc.7），只作为 Cordis v4 API 的基础调研；**不要从本报告里的版本号推断当前宿主**。当前 wrapper 的 B1–B8、U1–U4 与 Cordis 相关 P 变更、以及"不是上游"的边界，见 [guide/cordis-in-dsh.md](../guide/cordis-in-dsh.md)。
 
 > **归档更正（2026-08-13 下载复核）**：本报告撰写时子代理沙箱禁网，未验证 cordis.io。知识库下载脚本实测：`https://cordis.io/` 返回 **308 永久重定向到自身**（curl 跟随即死循环；`www.`/`http` 变体亦不可达）——该站点当前无法访问或已改址。上游权威以 **GitHub 仓库**（`downloads/github/cordis/`：README、package.json、仓库树、全部 md 文档）+ **DSH vendored 源码**（`vendor/cordis/src/*`）为准；cordis.js.org 是否 301 至 cordis.io 仍标 [unverified]。
 
@@ -7505,13 +7506,13 @@ vendored `cordis` README 开宗明义：
 
 ## C. 本地 checkout 文档副本（references/official-docs/）
 
-- `docs/**`（**1047 个 md**，含 521 个 `.zh.md` 双语对；2026-12-16 按**发布 tag** `dsh-v0.3.0-rc.3`（`181d6850adc0aee018af2e4d66def7f42f23e3be`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量；另含官方 preset skill `dsh-doc` 与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`）（计数以 `references/official-docs/SNAPSHOT.md` 为准）
+- `docs/**`（**1047 个 md**，含 521 个 `.zh.md` 双语对；2026-12-18 按**发布 tag** `dsh-v0.3.0-rc.4`（`22a53e17adc0aee018af2e4d66def7f42f23e3be`）重同步，不再取 master HEAD）— 教程/架构/子系统/API/cookbook/upgrade-guide/persistence-changes 全量；另含官方 preset skill `dsh-doc` 与 `dsh-upgrade-plugin`（`packages/preset/agent-preset/skills/**`）（计数以 `references/official-docs/SNAPSHOT.md` 为准）
 - 仓库根文件（**2026-08-14 晚新增**）：`AGENTS.md`、`CLAUDE.md`（上游为 symlink→AGENTS.md，副本存其目标文本）、`BENCHMARK.md`、`CONTRIBUTING.md`/`.zh.md`/`.i18n.yaml`、`README-zh.md`/`.i18n.yaml`、`THIRD_PARTY_NOTICES.md`、`LICENSE`
 - `packages/AGENTS.md` · `packages/README.md` · `vendor/README.md`
 - `website-docs.ts`（站点投影清单）
 - 上游英文 `README.md` 不进入本目录（与 KB 索引同名），线上快照在 `downloads/github/harness/README.md`
 - 同步脚本本次加固：pathspec 全部 `:(top)` 锚定（避免 basename 全局匹配误收仓库深处 symlink）；Windows 下无法解出的 symlink 按其 blob 目标文本落地；目的目录只保留范围内条目（曾因一次失败抽取残留污染，已由脚本自动修剪 107 项）。
-- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.3 快照内 24 个版本目录、283 条指南；**无 index、无任何入链**，全部条目见 `data/upgrade-guides.json`）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像。
+- **不在站点路由表里的重要文档**（本地有副本、站上找不到）：`session-format-status.md`、`upgrade-guide/**`（0.3.0-rc.4 快照内 24 个版本目录、283 条指南；**无 index、无任何入链**，全部条目见 `data/upgrade-guides.json`）、`persistence-changes/**`、`ui-radius.md`、`web-styling.md`、`persistence-schema.json`——清单见 [guide/links.md](../guide/links.md) §2.1。`module-graph.md` 与 `dependency-catalog.json` 已在上游 rc.2 删除，不在镜像。
 - **官方自带插件开发技能不在 `docs/` 下**：在 `packages/preset/agent-preset/skills/**`（本库要点摘录见 [official-plugin-dev-skill.md](official-plugin-dev-skill.md)）。
 
 ## D. 社区与生态（downloads/community/ + references/community-ecosystem.md）

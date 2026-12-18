@@ -7,13 +7,13 @@
 
 # dsh-primer
 
-当前版本 `0.5.0`。
+当前版本 `0.5.1`。
 
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify / seams / compat` 脚手架与检查 CLI。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.3`（2026-12-16）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -52,7 +52,7 @@ dsh plugin --profile <name> add dsh-primer
 | 缺口 | 本插件补什么 |
 |---|---|
 | **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、破坏性变更断层，以及 `peerDependencies` 区间怎么选。**不存在稳定版**。 |
-| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊。 |
+| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊。 |
 | **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify / seams / compat`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>
@@ -111,8 +111,8 @@ dsh plugin --profile <name> add dsh-primer
 
 - **插件契约与红线** —— effect/disposer、waterfall 必调 `next()`、宿主自有会话事件、模型可见 ⟺ 已记录、Schemastery 配置、UI 与性能规则。
 - **官方文档逐字镜像** —— `references/official-docs/`：官方仓库文档（英 + 中）逐字副本，在最近核验快照处与上游逐字节一致，含从不进文档站的页面。
-- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
-- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.3 的 U/P 走廊与主题入口）。
+- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
+- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊与主题入口）。
 - **Cordis 入门、内核版本与官方技能原文** —— Cordis 的五个概念、DSH 内核（wrapper 4.2.1 / 上游 4.0.0-rc.12）与 fork 差异；官方 `dsh-doc` / `dsh-upgrade-plugin` 原文已入镜像，[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 做定位，[guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) 记录内核事实。
 - **来源可核验的 bug 索引** —— [guide/unfixed-issues.md](guide/unfixed-issues.md)：22 条未修 + 11 条新验证条目，每条带 `path:line`、规避法与修复提交，另有"设计取舍 vs 真 bug"对照表与明确的"无法复现"小节。
 - **30+ 个实战踩坑** —— 附根因 + 修法（cordis 双副本、tsconfig 三件套、多帧 zstd 会话、Windows junction、过期 npm `latest`、`file:` 安装加载副本、实时 patch 写入…）。
@@ -302,7 +302,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 ## 已知限制
 
-- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.3` / `181d6850`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
+- **官方文档是快照。** 镜像钉发布 tag（当前 `dsh-v0.3.0-rc.4` / `22a53e17`），上游发新版时用 `node scripts/sync-official-docs.mjs --ref <tag>`（跨平台）或 `pwsh -File scripts/sync-official-docs.ps1 -Ref <tag>`（Windows）重新同步；`node scripts/check-docs-drift.mjs` 判断是否有更新的 release tag。新鲜度戳与提交号引用 `references/official-docs/SNAPSHOT.md`。
 - **`downloads/` 由脚本生成、不入库。** 原始快照（社区仓库归档、Discussions、文章）使用前需用 `scripts/download-*.ps1` 生成。
 - **`awesome-dsh-plugins` 内容仅本地。** 其上游声明内部使用约束，故不随仓库再分发。
 
@@ -321,7 +321,7 @@ no seam or capability matches "no-such-seam-xyz". This is an absence of evidence
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.3.0-rc.3`、`next` = `0.3.0-rc.3`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.3`；**不存在稳定版**——54 个 npm 版本与 49 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.3`（`181d6850…`，2026-12-16 同步，1047 篇 md / 521 对中英双语）。 |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`。当前宿主线：npm `latest` = `0.3.0-rc.4`、`next` = `0.3.0-rc.4`、`alpha` = `0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.4`；**不存在稳定版**——55 个 npm 版本与 50 个 GitHub Release 全是 prerelease。官方文档镜像钉在发布 tag `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18 同步，1047 篇 md / 521 对中英双语）。 |
 | Node | `^24.22.3 || >=26.13.1` |
 | 平台 | 任何 DSH 可运行处（纯 ESM bundle；无原生代码、无网络） |
 | 模型 | 任意（不调用模型：技能正文由宿主注入上下文） |

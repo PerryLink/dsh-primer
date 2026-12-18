@@ -39,4 +39,4 @@ node scripts/check-docs-drift.mjs
 
 同步范围只包含 git 已跟踪文件；checkout 里的本地草稿（未跟踪）与未推送提交的改动不会进入本目录。同步后 README 里的"最后核验"日期与提交号请引用 `SNAPSHOT.md`。
 
-**当前快照钉的是发布 tag，不是 master HEAD**：`references/official-docs` 对齐 `dsh-v0.3.0-rc.3`（`181d6850…`，1047 篇 md / 521 对中英，2026-12-16 同步），用 `--ref dsh-v0.3.0-rc.3` 可复现。快照含 `docs/upgrade-guide/**` 的 283 条指南（0.2.2-rc.2 之后至 0.3.0-rc.2 的 U/P 走廊也在内）与两个官方 preset skill；`seams --coverage` 会对照 seam 索引列出未建账的指南。
+**当前快照钉的是发布 tag，不是 master HEAD**：`references/official-docs` 对齐 `dsh-v0.3.0-rc.4`（`22a53e17…`，1047 篇 md / 521 对中英，2026-12-18 同步），用 `--ref dsh-v0.3.0-rc.4` 可复现。快照含 `docs/upgrade-guide/**` 的 283 条指南（0.2.2-rc.2 之后至 0.3.0-rc.2 的 U/P 走廊也在内）与两个官方 preset skill；`seams --coverage` 会对照 seam 索引列出未建账的指南。

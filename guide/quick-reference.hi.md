@@ -154,7 +154,7 @@ Consumer (`dsh-tool-my-cap`): `inject = ['tools','myCap']`, `ctx.tools.register(
 - Windows junctions PowerShell `New-Item -ItemType Junction` से; vitest ड्राइव अक्षर बड़ा `C:/`।
 - `DSH_PERMISSION_MODE=danger-full-access` उच्च जोखिम है (Windows पर सैंडबॉक्स बैकएंड नहीं, अनुमोदन बंद); `~/.dsh/.env` में `DSH_*` स्टार्टअप तोड़ता है।
 - सत्र फ़ाइलें मल्टी-फ़्रेम zstd हैं: `scanZstdFrames`/`createZstdFrameDecoder` उपयोग करें (`@deepseek-ai/dsh-session-persistence-jsonl/src/zstd.ts`)।
-- npm: बिना स्कोप वाला `dsh` असंबंधित node-dsh प्रोजेक्ट (एक shell) है — `@deepseek-ai/dsh` इंस्टॉल करें (`latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` और `@deepseek-ai/dsh-session-persistence-jsonl` का `latest` अब भी पुराना है (0.0.1-rc.1), इसलिए `next` (`0.3.0-rc.3`) या `alpha` (`0.3.0-alpha.1`) पिन करें; `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (DSH 0.3.0-rc.3 द्वारा vendor किया गया wrapper; upstream आधार 4.0.0-rc.12); dsh-core/dsh-sdk अभी भी अप्रकाशित (2026-12-16 को सत्यापित)।
+- npm: बिना स्कोप वाला `dsh` असंबंधित node-dsh प्रोजेक्ट (एक shell) है — `@deepseek-ai/dsh` इंस्टॉल करें (`latest`=`0.3.0-rc.4`, `next`=`0.3.0-rc.4`, `alpha`=`0.3.0-alpha.1`); `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-base`, `@deepseek-ai/dsh-headless` और `@deepseek-ai/dsh-session-persistence-jsonl` का `latest` अब भी पुराना है (0.0.1-rc.1), इसलिए `next` (`0.3.0-rc.4`) या `alpha` (`0.3.0-alpha.1`) पिन करें; `create-dsh-plugin` latest=0.2.3; `@deepseek-ai/cordis` latest=4.2.1 (DSH 0.3.0-rc.4 द्वारा vendor किया गया wrapper; upstream आधार 4.0.0-rc.12); dsh-core/dsh-sdk अभी भी अप्रकाशित (2026-12-18 को सत्यापित)।
 - पथ तुलना से पहले दोनों ओर `resolve()` करें (Windows बैकस्लैश जाल)।
 
 ## दस्तावेज़ लिंक
@@ -172,7 +172,7 @@ Consumer (`dsh-tool-my-cap`): `inject = ['tools','myCap']`, `ctx.tools.register(
 
 ## मुख्य स्रोत सूची
 
-- आधिकारिक दस्तावेज़ हूबहू: `references/official-docs/docs/**` (1047 पृष्ठ, 521 `.zh.md` जोड़े सहित; मिरर रिलीज़ टैग `dsh-v0.3.0-rc.3`, commit `181d6850…` पर पिन)
+- आधिकारिक दस्तावेज़ हूबहू: `references/official-docs/docs/**` (1047 पृष्ठ, 521 `.zh.md` जोड़े सहित; मिरर रिलीज़ टैग `dsh-v0.3.0-rc.4`, commit `22a53e17…` पर पिन)
 - रिपो-रूट बाधाएँ: `references/official-docs/AGENTS.md`, `references/official-docs/packages/AGENTS.md`, `references/official-docs/vendor/README.md`; सिंक स्थिति `references/official-docs/SNAPSHOT.md` में
 - साइट क्रॉल HTML: `downloads/web/site/**` (EN+ZH पूर्ण साइट) + `downloads/manifest.tsv`
 - अपस्ट्रीम Cordis: `downloads/github/cordis/**` + शोध `references/upstream-cordis.md`
@@ -182,4 +182,4 @@ Consumer (`dsh-tool-my-cap`): `inject = ['tools','myCap']`, `ctx.tools.register(
 - समुदाय/पारिस्थितिकी: `references/community-ecosystem.md` + `references/community-repo-deep-dive.md`
 - सभी स्रोत URL: `references/sources.md`
 - [संस्करण मैट्रिक्स](version-matrix.md) — चार "latest" मान, जमे हुए `latest` टैग, संगतता-भंग बिंदु और peer रेंज का चयन।
-- [माइग्रेशन सूचियाँ](migration-0.2.md) — §0–§12 `0.1.6-alpha.2` → `0.2.1-alpha.1` के सभी असंगत बदलाव, §13 `0.2.1-alpha.2` के 19 उद्धरण-योग्य seam (`L1`–`L19`), और §14 rc.3 टैग में शामिल 0.2.2 लाइन के 46 seam (`K1`–`K46`)। [migration-0.3.md](migration-0.3.md) 0.2.2-rc.3 → 0.3.0-rc.3 कॉरिडोर के U1–U13 और P1–P33 जोड़ता है।
+- [माइग्रेशन सूचियाँ](migration-0.2.md) — §0–§12 `0.1.6-alpha.2` → `0.2.1-alpha.1` के सभी असंगत बदलाव, §13 `0.2.1-alpha.2` के 19 उद्धरण-योग्य seam (`L1`–`L19`), और §14 rc.3 टैग में शामिल 0.2.2 लाइन के 46 seam (`K1`–`K46`)। [migration-0.3.md](migration-0.3.md) 0.2.2-rc.3 → 0.3.0-rc.4 कॉरिडोर के U1–U13 और P1–P33 जोड़ता है।

@@ -1,18 +1,18 @@
-# Cordis 在 DSH 里（0.3.0-rc.3）
+# Cordis 在 DSH 里（0.3.0-rc.4）
 
 > 这一页只回答一件事：**写 DSH 插件时，你以为自己在用的 Cordis，到底是哪一个版本、有哪些本地行为、哪些上游文档不能照抄。**
 
 ## 1. 版本事实
 
-| 维度 | DSH 0.3.0-rc.3 里的值 | 说明 |
+| 维度 | DSH 0.3.0-rc.4 里的值 | 说明 |
 |---|---|---|
 | `@deepseek-ai/cordis`（wrapper） | **4.2.1** | DSH 发布版本号，不是上游 core 版本 |
 | 上游 `cordiverse/cordis` core | **`4.0.0-rc.12`**（commit `01b396240ce47cf2779c40af9bc445bb748fe112`） | `vendor/README.md` 的 manifest 行 |
-| 上游 npm `cordis` 最新 | `4.0.0-rc.15`；`next` = `4.0.0-beta.5`（2026-12-16 查询） | **DSH 没有跟上这一线** |
+| 上游 npm `cordis` 最新 | `4.0.0-rc.15`；`next` = `4.0.0-beta.5`（2026-12-18 查询） | **DSH 没有跟上这一线** |
 | 本地修改 | **B1–B8 · U1–U4 · P1–P18** | 权威清单：[vendor/README.md](../references/official-docs/vendor/README.md) |
 | 宿主 Node | `^24.22.3 \|\| >=26.13.1` | 0.2.3-alpha.1 起 |
 
-`vendor/cordis/package.json` 从 4.2.0 到 4.2.1 只是发布版本推进；在 0.3.0-rc.3 里 vendor 源码相对 0.3.0-rc.2 没有变化（18 个 package.json 的版本号除外）。所以 0.3.0 线的内核行为变化来自更早的 checkpoint，而不是 rc.3 本身。
+`vendor/cordis/package.json` 从 4.2.0 到 4.2.1 只是发布版本推进；在 0.3.0-rc.3 与 0.3.0-rc.4 里 vendor 源码相对 0.3.0-rc.2 没有变化（18 个 package.json 的版本号除外）。所以 0.3.0 线的内核行为变化来自更早的 checkpoint，而不是 rc.3 / rc.4 本身。
 
 ## 2. 可以直接用的内核 API
 
@@ -45,7 +45,7 @@ DSH 自己加的 `Volatile<T>` / `.volatile()` 与 `loader/volatile-update` 是 
 - rc.14：`std:*` 服务命名空间、`@cordisjs/fs` 服务、server/http/timer/env 等迁移。
 - rc.15：配置加载重构（`@cordisjs/spec`、group/include 组件化）、`defineComponent()`、`ctx.bail()` / `ctx.serial()` 的短路语义、`FiberState.UPDATING` 等。
 
-**DSH 0.3.0-rc.3 没有这些 API。** 判断一个 API 在 DSH 里是否存在，顺序是：
+**DSH 0.3.0-rc.4 没有这些 API。** 判断一个 API 在 DSH 里是否存在，顺序是：
 
 1. `dsh-plugin-dev seams <名字>`（有记录时）；
 2. `../references/official-docs/docs/cordis-api/`（由 vendored 源码生成）；

@@ -4,10 +4,10 @@
     "guide/version-matrix.md": "§2 seams, §3 the 0.2.1-alpha.2 breaking changes, §5 session formats, §6.1 create-only seams",
     "guide/migration-0.2.md": "§13 the L1–L19 corridor, §14 the K1–K46 0.2.2 line",
     "guide/migration-0.3.md": "U1–U13 landing records and the P1–P33 post-0.2.2 corridor",
-    "references/official-docs/": "verbatim mirror, pinned to dsh-v0.3.0-rc.3 (commit 181d6850adc0aee018af2e4d66def7f42f23e3be); data/upgrade-guides.json enumerates every guide entry"
+    "references/official-docs/": "verbatim mirror, pinned to dsh-v0.3.0-rc.4 (commit 22a53e17f6b4c38096bfa655da76c46f2f9887b3); data/upgrade-guides.json enumerates every guide entry"
   },
-  "measuredAt": "2026-12-16",
-  "hostBaseline": "dsh-v0.3.0-rc.3",
+  "measuredAt": "2026-12-18",
+  "hostBaseline": "dsh-v0.3.0-rc.4",
   "notes": [
     "Every `target` value names the release in which the change LANDS, not the directory it is documented under. The official upgrade-guide directory name is the version at which the break was authored; the next release after the line is the landing release.",
     "`confidence` is the honest state of the evidence. `documented` = stated by an official upgrade guide or a source-verified first-tag search. `inferred` = derived from a document but not stated as a rule. `unknown` = the knowledge base does not establish it; consumers MUST treat `unknown` as \"cannot answer\", never as \"no\".",
@@ -16,7 +16,7 @@
     "The 0.2.2 line is recorded as the K corridor: K1–K22 land in 0.2.2-alpha.3, K23–K27 in 0.2.2-rc.1, K28–K46 in 0.2.2-rc.2. All 46 are inside the rc.3 release tag, so the rc.3 baseline includes them.",
     "U1–U13 are the thirteen guides authored under v0.2.2-rc.2. Their landing targets are now recorded (0.2.3-alpha.1 for most, 0.2.3-alpha.2 for U3 and 0.3.0-rc.2 for U5); they are no longer a separate unreleased list.",
     "P1–P33 record the highest-impact changes authored from v0.2.2-rc.3 through v0.3.0-rc.2. The whole window, including the guides not structured here, is enumerated by data/upgrade-guides.json; run `seams --coverage` for the unindexed list.",
-    "The seam hostBaseline is dsh-v0.3.0-rc.3. The guide manifest and this index cite the same mirror commit (181d6850adc0aee018af2e4d66def7f42f23e3be)."
+    "The seam hostBaseline is dsh-v0.3.0-rc.4. The guide manifest and this index cite the same mirror commit (22a53e17f6b4c38096bfa655da76c46f2f9887b3)."
   ],
   "seams": [
     {

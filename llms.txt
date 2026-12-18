@@ -11,12 +11,12 @@ The same material ships as an installable DSH bundle so an agent can consult it 
 dsh plugin --profile web add dsh-primer
 ```
 
-Current host line: npm `latest`=`0.3.0-rc.3`, `next`=`0.3.0-rc.3`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`; 54 npm versions and 49 GitHub releases (all prerelease); host Node `^24.22.3 || >=26.13.1`. The official-docs mirror is pinned to `dsh-v0.3.0-rc.3` (`181d6850…`, 1047 md / 521 zh pairs).
+Current host line: npm `latest`=`0.3.0-rc.4`, `next`=`0.3.0-rc.4`, `alpha`=`0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.4`; 55 npm versions and 50 GitHub releases (all prerelease); host Node `^24.22.3 || >=26.13.1`. The official-docs mirror is pinned to `dsh-v0.3.0-rc.4` (`22a53e17…`, 1047 md / 521 zh pairs).
 
 ## Start here
 
 - [Version adaptivity matrix](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/version-matrix.md): the different "latest" values, the frozen sub-package `latest` tags, the breaking-change seams, how to pick a peer/`engines.dsh` range, the session-format lineage V0→V4, the L/K corridors through 0.2.2, and the 0.3.0 U/P corridor. **Read this first — DSH has no stable line.**
-- [Migration to the 0.3 generation](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/migration-0.3.md): U1–U13 (formerly "unreleased") and P1–P33, with landed versions and fixes for the 0.2.2-rc.3 → 0.3.0-rc.3 corridor.
+- [Migration to the 0.3 generation](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/migration-0.3.md): U1–U13 (formerly "unreleased") and P1–P33, with landed versions and fixes for the 0.2.2-rc.3 → 0.3.0-rc.4 corridor.
 - [Cordis inside DSH](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/cordis-in-dsh.md): wrapper 4.2.1, upstream core 4.0.0-rc.12, kernel behavior changes and fork-specific rules.
 - [0.3.0 surface atlas](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/surface-atlas.md): where host, agent, Client, composition, CUA and official-skill surfaces live.
 - [Plugin development guide (10 chapters)](https://raw.githubusercontent.com/PerryLink/dsh-primer/main/guide/plugin-dev-guide.md): the contract, the capability seams, session/event vocabulary, the 20+ measured pitfalls, and the shipping checklist.

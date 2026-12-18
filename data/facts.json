@@ -1,20 +1,20 @@
 {
   "schema": "dsh-plugin-guide/facts/v1",
-  "measuredAt": "2026-12-16",
+  "measuredAt": "2026-12-18",
   "notes": [
     "One home per fact. Prose, tables and badges must agree with these numbers; `scripts/check-facts.mjs` enforces the ones a machine can check.",
-    "Mirror recounted 2026-12-16: `references/official-docs` is re-synced from the release tag `dsh-v0.3.0-rc.3` (`181d6850…`), 1047 md pages / 521 `.zh.md` pairs. The scope now also carries `packages/preset/agent-preset/skills/**` (the official `dsh-doc` and `dsh-upgrade-plugin` skills) verbatim.",
-    "Host facts recounted 2026-12-16 against the npm registry and the GitHub API: 54 npm versions, 49 GitHub Releases (all prereleases), dist-tags `latest` = `next` = `0.3.0-rc.3`, `alpha` = `0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.3`. The host requires Node `^24.22.3 || >=26.13.1` and vendors `@deepseek-ai/cordis` wrapper `4.2.1` over upstream Cordis `4.0.0-rc.12`.",
-    "Seam coverage recounted 2026-12-16: the mirror has 283 `guide.md` entries under `docs/upgrade-guide`; 115 are cited by a structured seam record and 168 are not. The window authored after the old 0.2.2-rc.3 baseline and before 0.3.0-rc.3 has 122 entries, 33 of them structured. The full list lives in `data/upgrade-guides.json`; `seams --coverage` prints the unindexed subset.",
+    "Mirror recounted 2026-12-18: `references/official-docs` is re-synced from the release tag `dsh-v0.3.0-rc.4` (`22a53e17…`), 1047 md pages / 521 `.zh.md` pairs; the rc.3→rc.4 mirror scope has zero docs/skills diff, so only the pin, counts and sync timestamp moved. The scope also carries `packages/preset/agent-preset/skills/**` (the official `dsh-doc` and `dsh-upgrade-plugin` skills) verbatim.",
+    "Host facts recounted 2026-12-18 against the npm registry and the GitHub API: 55 npm versions, 50 GitHub Releases (all prereleases), dist-tags `latest` = `next` = `0.3.0-rc.4`, `alpha` = `0.3.0-alpha.1`, newest tag `dsh-v0.3.0-rc.4`. The host requires Node `^24.22.3 || >=26.13.1` and vendors `@deepseek-ai/cordis` wrapper `4.2.1` over upstream Cordis `4.0.0-rc.12`.",
+    "Seam coverage recounted 2026-12-18: the mirror has 283 `guide.md` entries under `docs/upgrade-guide`; 115 are cited by a structured seam record and 168 are not. The window authored after the old 0.2.2-rc.3 baseline and before 0.3.0-rc.4 has 122 entries, 33 of them structured; rc.4 added no guide directory and no new P record. The full list lives in `data/upgrade-guides.json`; `seams --coverage` prints the unindexed subset.",
     "The thirteen guides authored under `v0.2.2-rc.2` (U1–U13) are promoted out of the old `unreleased` list and carry landing targets. The post-0.2.2 corridor is P1–P33; it records the highest-impact API changes, not every guide in the mirror.",
-    "The previous release-line measurements (0.2.2-rc.3, 0.3.0-rc.1, 0.3.0-rc.2) are historical records in CHANGELOG.md. The numbers in this file are the current 0.3.0-rc.3 line."
+    "The previous release-line measurements (0.2.2-rc.3, 0.3.0-rc.1, 0.3.0-rc.2, 0.3.0-rc.3) are historical records in CHANGELOG.md. The numbers in this file are the current 0.3.0-rc.4 line."
   ],
   "mirror": {
     "mdPages": 1047,
     "zhPairs": 521,
-    "pinnedCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
-    "pinnedTag": "dsh-v0.3.0-rc.3",
-    "syncedAt": "2026-12-16"
+    "pinnedCommit": "22a53e17f6b4c38096bfa655da76c46f2f9887b3",
+    "pinnedTag": "dsh-v0.3.0-rc.4",
+    "syncedAt": "2026-12-18"
   },
   "readme": {
     "sections": 20,
@@ -63,16 +63,16 @@
     "windowEntries": 122,
     "windowIndexed": 33,
     "windowUnindexed": 89,
-    "note": "L1–L19 are the 0.2.1-alpha.2 corridor (10 statically detectable / 9 advisory). K1–K46 are the 0.2.2 line inside the rc.3 release tag (32 detectable / 14 advisory). U1–U13 are the thirteen guides authored at v0.2.2-rc.2 with their landing targets recorded. P1–P33 are the highest-impact changes authored from v0.2.2-rc.3 through v0.3.0-rc.2 (19 detectable / 14 advisory); the remaining guides in the window are enumerated by data/upgrade-guides.json. The seam index and the guide manifest share the dsh-v0.3.0-rc.3 host baseline.",
-    "hostBaseline": "dsh-v0.3.0-rc.3"
+    "note": "L1–L19 are the 0.2.1-alpha.2 corridor (10 statically detectable / 9 advisory). K1–K46 are the 0.2.2 line inside the rc.3 release tag (32 detectable / 14 advisory). U1–U13 are the thirteen guides authored at v0.2.2-rc.2 with their landing targets recorded. P1–P33 are the highest-impact changes authored from v0.2.2-rc.3 through v0.3.0-rc.2 (19 detectable / 14 advisory); the remaining guides in the window are enumerated by data/upgrade-guides.json. The seam index and the guide manifest share the dsh-v0.3.0-rc.4 host baseline.",
+    "hostBaseline": "dsh-v0.3.0-rc.4"
   },
   "host": {
-    "npmLatest": "0.3.0-rc.3",
-    "npmNext": "0.3.0-rc.3",
+    "npmLatest": "0.3.0-rc.4",
+    "npmNext": "0.3.0-rc.4",
     "npmAlpha": "0.3.0-alpha.1",
-    "newestTag": "dsh-v0.3.0-rc.3",
-    "npmVersionCount": 54,
-    "githubReleaseCount": 49,
+    "newestTag": "dsh-v0.3.0-rc.4",
+    "npmVersionCount": 55,
+    "githubReleaseCount": 50,
     "stableLines": 0,
     "node": "^24.22.3 || >=26.13.1",
     "cordisWrapper": "4.2.1",

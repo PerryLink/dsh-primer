@@ -7,13 +7,13 @@
 
 # dsh-primer
 
-Versión actual `0.5.0`.
+Versión actual `0.5.1`.
 
 **Pregunta primero a qué versión apuntas: haz que el agente construya contra la línea del host, no contra una API recordada.**
 
 La base de conocimiento de desarrollo de plugins para DeepSeek Harness: espejo literal de la documentación oficial, matriz de compatibilidad de versiones, seams de migración y trampas probadas, instalada como skill de agente bajo demanda; además del CLI `dsh-plugin-dev new / check / verify / seams / compat`.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -48,7 +48,7 @@ Mantenido por la comunidad, **no** es un producto oficial de DeepSeek. DeepSeek 
 | Brecha | Qué añade este plugin |
 |---|---|
 | **"¿Contra qué versión de DSH estoy desarrollando?"** | Una [matriz de versiones](guide/version-matrix.md): los cinco valores que se llaman "latest", las etiquetas `latest` congeladas de los subpaquetes, los seams de cambio incompatible y cómo elegir un rango de `peerDependencies`. **No existe línea estable.** |
-| **"¿Qué rompe esta versión?"** | Una [guía de migración](guide/migration-0.2.md) que ordena `0.1.6-alpha.2` → `0.2.2-rc.3` como seams citables (§0–§13 cubren la línea 0.1.6→0.2.1; §14 son los 46 seams `K1`–`K46` de la línea 0.2.2 publicados en rc.3), cada uno con síntoma *y* arreglo y su fuente oficial, incluido un riesgo de pérdida de datos y un cambio que hace fallar los prompts antes de construir la petición al modelo; [migration-0.3.md](guide/migration-0.3.md) continúa con el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.3. |
+| **"¿Qué rompe esta versión?"** | Una [guía de migración](guide/migration-0.2.md) que ordena `0.1.6-alpha.2` → `0.2.2-rc.3` como seams citables (§0–§13 cubren la línea 0.1.6→0.2.1; §14 son los 46 seams `K1`–`K46` de la línea 0.2.2 publicados en rc.3), cada uno con síntoma *y* arreglo y su fuente oficial, incluido un riesgo de pérdida de datos y un cambio que hace fallar los prompts antes de construir la petición al modelo; [migration-0.3.md](guide/migration-0.3.md) continúa con el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.4. |
 | **"¿Mi plugin es realmente correcto?"** | Un [CLI sin dependencias](SKILL.md) (`dsh-plugin-dev new / check / verify / seams / compat`) más un [espejo literal sin conexión](references/official-docs/) de la documentación oficial, para que el agente cite la página exacta en vez de adivinar. |
 
 <picture>
@@ -111,8 +111,8 @@ Todos los plugins de PerryLink se pueden explorar en el mercado integrado de DSH
 
 - **Contrato de plugin y reglas duras** — effects/disposers, listeners waterfall que deben llamar a `next()`, eventos de sesión propiedad del host, visible-para-el-modelo ⟺ registrado, configuración Schemastery, reglas de UI y rendimiento.
 - **Espejo literal de la documentación oficial** — `references/official-docs/`: copia byte a byte de los documentos del repositorio oficial (EN + ZH), idéntica a upstream en la última instantánea verificada, incluidas las páginas que nunca llegan al sitio de documentación.
-- **Matriz de adaptación de versiones** — [guide/version-matrix.md](guide/version-matrix.md): los cinco valores "latest", las etiquetas `latest` congeladas de los subpaquetes, los seams de cambio incompatible entre generaciones, cómo elegir el rango peer, el linaje del formato de sesión V0→V4, los 19 cambios incompatibles de `0.2.1-alpha.2` y los 46 seams de la línea 0.2.2 publicados en rc.3 (`K1`–`K46`), más el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.3 (ver [migration-0.3.md](guide/migration-0.3.md)).
-- **Guías de migración** — [guide/migration-0.2.md](guide/migration-0.2.md) (cada cambio incompatible de `0.1.6-alpha.2` a `0.2.1-alpha.1`, con su fuente oficial y una lista de 12 comprobaciones) y [guide/migration-0.3.md](guide/migration-0.3.md) (el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.3 y los puntos de entrada por tema).
+- **Matriz de adaptación de versiones** — [guide/version-matrix.md](guide/version-matrix.md): los cinco valores "latest", las etiquetas `latest` congeladas de los subpaquetes, los seams de cambio incompatible entre generaciones, cómo elegir el rango peer, el linaje del formato de sesión V0→V4, los 19 cambios incompatibles de `0.2.1-alpha.2` y los 46 seams de la línea 0.2.2 publicados en rc.3 (`K1`–`K46`), más el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.4 (ver [migration-0.3.md](guide/migration-0.3.md)).
+- **Guías de migración** — [guide/migration-0.2.md](guide/migration-0.2.md) (cada cambio incompatible de `0.1.6-alpha.2` a `0.2.1-alpha.1`, con su fuente oficial y una lista de 12 comprobaciones) y [guide/migration-0.3.md](guide/migration-0.3.md) (el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.4 y los puntos de entrada por tema).
 - **Primer de Cordis, versión del kernel y fuentes oficiales de skills** — los cinco conceptos de Cordis, el kernel de DSH (wrapper 4.2.1 / upstream 4.0.0-rc.12) y las diferencias del fork; las skills `dsh-doc` y `dsh-upgrade-plugin` están copiadas literalmente en [references/official-docs/](references/official-docs/), con [references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) como guía y [guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) para los hechos del kernel.
 - **Índice de bugs verificados** — [guide/unfixed-issues.md](guide/unfixed-issues.md): 22 sin arreglar + 11 recién verificados, cada uno con `path:line`, workaround y commit de arreglo, más una tabla diseño-vs-bug y una sección explícita de "no reproducible".
 - **Más de 30 trampas reales** con causa raíz y arreglo (copias dobles de cordis, el trío de tsconfig, sesiones zstd multiframe, junctions de Windows, `latest` obsoleto en npm, instalaciones `file:` que cargan una copia, escrituras de patch en caliente…).
@@ -321,7 +321,7 @@ Este plugin **no** interfiere con otros plugins:
 
 | Superficie | Estado |
 |---|---|
-| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`. Línea actual del host: npm `latest` = `0.3.0-rc.3`, `next` = `0.3.0-rc.3`, `alpha` = `0.3.0-alpha.1`, etiqueta más reciente = `dsh-v0.3.0-rc.3`; **no existe línea estable** — las 54 versiones de npm y las 49 releases de GitHub son prereleases. El espejo de la documentación oficial está fijado en la etiqueta `dsh-v0.3.0-rc.3` (`181d6850…`, sincronizado el 2026-12-16, 1047 páginas md / 521 pares EN-ZH). |
+| Harness | `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`. Línea actual del host: npm `latest` = `0.3.0-rc.4`, `next` = `0.3.0-rc.4`, `alpha` = `0.3.0-alpha.1`, etiqueta más reciente = `dsh-v0.3.0-rc.4`; **no existe línea estable** — las 55 versiones de npm y las 50 releases de GitHub son prereleases. El espejo de la documentación oficial está fijado en la etiqueta `dsh-v0.3.0-rc.4` (`22a53e17…`, sincronizado el 2026-12-18, 1047 páginas md / 521 pares EN-ZH). |
 | Node | `^24.22.3 || >=26.13.1` |
 | Plataformas | Donde corra DSH (bundle ESM puro; sin código nativo, sin red) |
 | Modelo | Cualquiera (sin interacción con modelos: el host inyecta el cuerpo de la skill en el contexto) |

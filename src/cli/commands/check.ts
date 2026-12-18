@@ -311,7 +311,7 @@ function checkManifestEngines(_root: string, pkg?: PackageJson): CheckResult {
   }
   const has22 = /\b22\b/.test(node)
   const has24 = /\b24\b/.test(node)
-  // 2026-12-16: DSH 0.3.0-rc.3 raises the host floor to Node 24.22.3. A package
+  // 2026-12-18: DSH 0.3.0-rc.4 keeps the host floor to Node 24.22.3. A package
   // that follows the current floor may drop Node 22, as long as the range starts
   // at 24 (a bare ">=24.0.0" or "^24.x" is fine). Ranges that also cover 22,
   // including older host lines, still pass.

@@ -33,7 +33,7 @@
 - 0.2.2-rc.1 之前，Creator mode 有四个技能：`cordis-plugin-development`、`editing-cordis-compositions`、`cordis-composition-reference`、`agent-experience`。
 - 0.2.2-rc.1 起合并为单个 `dsh-doc`；**`skills/cordis-plugin-development/` 已不存在**，别再按旧路径找。
 - 0.2.3-alpha.4 起新增 `dsh-upgrade-plugin`；当前镜像同时有这两个和 17 份 reference、2 套模板（`dsh-doc` 共 44 个文件）。
-- 本库的镜像在 0.3.0-rc.3 基线里同步了这两个技能的原文；如果它们与宿主里安装的技能不一致，以宿主当前版本的 `cordis_inspect` / `locate-docs` 结果为准。
+- 本库的镜像在 0.3.0-rc.4 基线里同步了这两个技能的原文；如果它们与宿主里安装的技能不一致，以宿主当前版本的 `cordis_inspect` / `locate-docs` 结果为准。
 
 ## 4. 本库自己的边界
 
