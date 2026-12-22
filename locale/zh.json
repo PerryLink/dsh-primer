@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "dsh-primer",
-    "description": "DeepSeek Harness 插件开发知识库：官方文档与 preset skill 镜像、版本/seam 账本、迁移指南、源码核实的问题索引，以及 dsh-plugin-dev 命令行工具。"
+    "description": "DeepSeek Harness 插件开发知识库：官方文档与 preset skill 镜像、版本/seam 账本、迁移指南、源码核实的问题索引，以及 dsh-plugin-dev 命令行工具。",
+    "detail": "以按需加载的 agent 技能提供 DSH 插件开发知识库，会话目录仅常驻技能名称与简介，触发后按需读取 SKILL.md、guide/ 与 references/，并附带 new / check / verify / seams / compat 零依赖脚手架与检查 CLI。"
   }
 }

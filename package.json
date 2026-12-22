@@ -36,26 +36,20 @@
     "README-pt.md",
     "README-hi.md",
     "STANDARDS.md",
+    "docs/*.md",
     "docs/assets/*",
     "MIGRATION.md"
   ],
   "keywords": [
     "dsh",
     "dsh-plugin",
-    "dsh-plugin-development",
-    "dsh-skill",
-    "deepseek",
     "deepseek-harness",
     "cordis",
-    "plugin-development",
     "agent-skill",
-    "agent-skills",
     "knowledge-base",
-    "documentation",
-    "cli",
     "scaffold",
     "checker",
-    "typescript"
+    "cli"
   ],
   "license": "Apache-2.0",
   "repository": {

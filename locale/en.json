@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "dsh-primer",
-    "description": "DeepSeek Harness plugin-development knowledge base: official-docs and preset-skill mirror, version/seam ledger, migration guides, verified issue index, and the dsh-plugin-dev CLI."
+    "description": "DeepSeek Harness plugin-development knowledge base: official-docs and preset-skill mirror, version/seam ledger, migration guides, verified issue index, and the dsh-plugin-dev CLI.",
+    "detail": "Delivers the DeepSeek Harness plugin development knowledge base as an on-demand agent skill—keeping only name and description in the session catalog until invoked—paired with the zero-dependency new, check, verify, seams, and compat CLI."
   }
 }

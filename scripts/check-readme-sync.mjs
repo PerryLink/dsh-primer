@@ -1,19 +1,13 @@
 #!/usr/bin/env node
-// Five-language README sync gate: the Chinese file is the source of truth.
+// Multilingual README sync gate: the Chinese file is the source of truth.
 //
-// The READMEs translate their `## ` headings into each language (the family
-// standard: README.md is Simplified Chinese, README.<lang>.md are the
-// translations), so heading TEXT is not compared — a translation that
-// localises a heading must not fail for no reason, and
-// `check-readme-parity.mjs` already compares block-level structure. What this
-// gate owns is:
+// The READMEs translate their `## ` headings into each language (README.md is
+// Simplified Chinese, README-en.md is English, README-es/pt/hi.md are
+// Spanish, Portuguese, and Hindi), so heading TEXT is not compared.
+// What this gate owns is:
 //   * the NUMBER and ORDER of `## ` sections (a section added to the Chinese
-//     source must be added everywhere), and
-//   * the configuration-table keys, which are API names and must match
-//     verbatim (the Configuration / 配置 / Configuración / Configuração /
-//     कॉन्फ़िगरेशन section, whichever language spells it).
-// The quick references keep the opposite convention (English headings in every
-// language); they are covered by the parity gate instead.
+//     source must be added to every other README), and
+//   * the configuration-table keys, which are API names and must match verbatim.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -27,15 +21,14 @@ const LANGUAGES = [
   ['README-hi.md', 'hi'],
 ]
 
-/** The configuration section heading, in any of the five README languages. */
+/** The configuration section heading, in any supported README language. */
 const CONFIG_HEADING = /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u
+const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
 
 const headingsOf = (text) => text.split(/\r?\n/u)
   .map(line => /^##\s+(.+)$/u.exec(line)?.[1]?.trim())
   .filter((heading) => heading !== undefined)
 
-// Configuration-table keys: the first cell of every row under the
-// "Configuration" section (until the next `## ` heading).
 const configKeysOf = (text) => {
   const lines = text.split(/\r?\n/u)
   const start = lines.findIndex(line => CONFIG_HEADING.test(line))
@@ -43,15 +36,15 @@ const configKeysOf = (text) => {
   const end = lines.findIndex((line, index) => index > start && line.startsWith('## '))
   const section = lines.slice(start, end === -1 ? undefined : end)
   const keys = []
-  let headerSkipped = false
-  for (const line of section) {
+  for (let i = 0; i < section.length; i++) {
+    const line = section[i]
     if (!line.startsWith('|')) continue
-    if (!headerSkipped) { headerSkipped = true; continue }
+    const nextLine = section[i + 1] ?? ''
+    if (/^\|\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$/u.test(nextLine)) continue
     const cells = line.split('|').map(cell => cell.trim())
     if (cells.length < 2) continue
     const key = cells[1]
-    if (key === '' || key === 'Key') continue
-    if (/^-+$/u.test(key)) continue
+    if (key === '' || HEADER_CELLS.has(key) || /^[\s:-]+$/u.test(key)) continue
     keys.push(key)
   }
   return keys
@@ -69,7 +62,7 @@ const refText = readFileSync(refPath, 'utf8')
 const refHeadings = headingsOf(refText)
 const refKeys = configKeysOf(refText)
 
-for (const [file, label] of LANGUAGES.slice(1)) {
+for (const [file, label] of LANGUAGES) {
   const filePath = path.join(root, file)
   if (!existsSync(filePath)) {
     failures.push(`${file}: missing (${label})`)
@@ -77,9 +70,6 @@ for (const [file, label] of LANGUAGES.slice(1)) {
   }
   const text = readFileSync(filePath, 'utf8')
   const headings = headingsOf(text)
-  // Section count only. The READMEs share English headings by convention, but
-  // comparing the text would break the moment a translation localises one, and
-  // structural parity is already owned by check-readme-parity.mjs.
   if (headings.length !== refHeadings.length) {
     failures.push(`${file}: ${headings.length} sections, expected ${refHeadings.length}`)
   }
