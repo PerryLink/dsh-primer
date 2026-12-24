@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
+### Changed
+
+- docs: note DSH 0.4.0 agent/request-finish and workflow/ralph tool removal
+- feat(theme): support system dark/light mode and manual theme toggle
+
 ## [0.5.4] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
