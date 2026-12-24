@@ -7,7 +7,7 @@ DeepSeek Harness प्लगइन विकास ज्ञानकोष ए
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md) · [कॉन्फ़िगरेशन](docs/configuration.md) · [प्लगइन परिवार](docs/family.md)
 
 <!-- automd:compat -->
-**Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.3.0-rc.4` (2026-12-18)
+**Compatibility**: DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.4.0-alpha.1` (2026-12-24)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -68,13 +68,13 @@ npx dsh-primer check .
 - **अनुमतियाँ**: केवल `filesystem:read` घोषित करता है, जो बंडल की गई `SKILL.md`, `guide/`, `references/` और `data/` फ़ाइलों को पढ़ने तक सीमित है।
 - **ऑफ़लाइन संचालन**: स्किल लोडिंग और CLI जाँच बिना किसी बाहरी नेटवर्क कॉल या टेलीमेट्री के स्थानीय रूप से चलती हैं।
 - **बाइनरी सह-अस्तित्व**: यह पैकेज `dsh-plugin-dev` पंजीकृत करता है; एकीकृत डिस्पैचर पैकेज `dsh-plugin-dev` छोटा कमांड `dsh-dev` उजागर करता है, इसलिए दोनों साथ रहते हैं।
-- **संस्करण अद्यतनता**: मिरर और लेजर नवीनतम सत्यापित होस्ट रिलीज़ (`dsh-v0.3.0-rc.4`) को दर्शाते हैं; नए रिलीज़ के लिए `dsh-primer` अपग्रेड करें।
+- **संस्करण अद्यतनता**: मिरर और लेजर नवीनतम सत्यापित होस्ट रिलीज़ (`dsh-v0.4.0-alpha.1`) को दर्शाते हैं; नए रिलीज़ के लिए `dsh-primer` अपग्रेड करें।
 
 ## संगतता
 
 | आवश्यकता | समर्थित सीमा |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | एकीकरण प्रोटोकॉल | `harness-profile` (`cordis.patch.yml`) |
 | जीवनचक्र | `activation: restart-profile` · `dispose: supported` |

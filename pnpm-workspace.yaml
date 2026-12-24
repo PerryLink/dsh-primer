@@ -18,6 +18,7 @@ allowBuilds:
 verifyDepsBeforeRun: false
 
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/dsh-attachment@0.1.2-alpha.2 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1'
   - '@deepseek-ai/dsh-attachment@0.1.2-alpha.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1'
   - '@deepseek-ai/dsh-attachment@0.1.2-alpha.5 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1'

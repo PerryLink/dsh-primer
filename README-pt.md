@@ -7,7 +7,7 @@ Base de conhecimento para desenvolvimento de plugins do DeepSeek Harness empacot
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md) · [Configuração](docs/configuration.md) · [Família de plugins](docs/family.md)
 
 <!-- automd:compat -->
-**Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.3.0-rc.4` (2026-12-18)
+**Compatibility**: DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.4.0-alpha.1` (2026-12-24)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -68,13 +68,13 @@ Na inicialização do perfil, `cordis.patch.yml` registra o serviço `dsh-primer
 - **Permissões**: Declara apenas `filesystem:read`, estritamente para ler `SKILL.md`, `guide/`, `references/` e `data/` incluídos.
 - **Operação offline**: O carregamento da skill e as verificações da CLI ocorrem localmente sem chamadas de rede externas ou telemetria.
 - **Coexistência de binários**: Este pacote registra `dsh-plugin-dev`; o pacote despachante unificado `dsh-plugin-dev` expõe o comando curto `dsh-dev`, permitindo convivência limpa.
-- **Atualidade das versões**: O espelho e o registro refletem a versão mais recente verificada do host (`dsh-v0.3.0-rc.4`); atualize `dsh-primer` ao direcionar versões mais novas.
+- **Atualidade das versões**: O espelho e o registro refletem a versão mais recente verificada do host (`dsh-v0.4.0-alpha.1`); atualize `dsh-primer` ao direcionar versões mais novas.
 
 ## Compatibilidade
 
 | Requisito | Intervalo suportado |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Protocolo de integração | `harness-profile` (`cordis.patch.yml`) |
 | Ciclo de vida | `activation: restart-profile` · `dispose: supported` |

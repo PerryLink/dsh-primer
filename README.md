@@ -7,7 +7,7 @@
 [简体中文](README.md) · [English](README-en.md) · [配置说明](docs/configuration.md) · [插件家族](docs/family.md)
 
 <!-- automd:compat -->
-**兼容性**：DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.3.0-rc.4`（2026-12-18）
+**兼容性**：DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -68,13 +68,13 @@ npx dsh-primer check .
 - **声明权限**：仅 `filesystem:read`，用于读取包内随附的 `SKILL.md`、`guide/`、`references/` 与 `data/` 文件。
 - **网络与副作用**：技能读取与 CLI 检查默认在本地离线完成，不向第三方服务上报代码或配置。
 - **命令名共存**：本包同时注册了 `dsh-plugin-dev` 可执行名；若同时全局安装统一分发器 `dsh-plugin-dev`（其命令为 `dsh-dev`），两者互不冲突。
-- **版本时效性**：知识库内容按最近一次核验版本（`dsh-v0.3.0-rc.4`）维护，若宿主发布破坏性更新需同步升级本包。
+- **版本时效性**：知识库内容按最近一次核验版本（`dsh-v0.4.0-alpha.1`）维护，若宿主发布破坏性更新需同步升级本包。
 
 ## 兼容性
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 集成协议 | `harness-profile`（`cordis.patch.yml`） |
 | 生命周期 | `activation: restart-profile` · `dispose: supported` |
