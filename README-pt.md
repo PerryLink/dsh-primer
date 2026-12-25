@@ -7,7 +7,7 @@ Base de conhecimento para desenvolvimento de plugins do DeepSeek Harness empacot
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md) · [Configuração](docs/configuration.md) · [Família de plugins](docs/family.md)
 
 <!-- automd:compat -->
-**Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.3.0-rc.4` (2026-12-18)
+**Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.3.0-rc.4` (2026-12-18)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -74,7 +74,7 @@ Na inicialização do perfil, `cordis.patch.yml` registra o serviço `dsh-primer
 
 | Requisito | Intervalo suportado |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Protocolo de integração | `harness-profile` (`cordis.patch.yml`) |
 | Ciclo de vida | `activation: restart-profile` · `dispose: supported` |

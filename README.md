@@ -7,7 +7,7 @@
 [简体中文](README.md) · [English](README-en.md) · [配置说明](docs/configuration.md) · [插件家族](docs/family.md)
 
 <!-- automd:compat -->
-**兼容性**：DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.3.0-rc.4`（2026-12-18）
+**兼容性**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.3.0-rc.4`（2026-12-18）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -74,7 +74,7 @@ npx dsh-primer check .
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 集成协议 | `harness-profile`（`cordis.patch.yml`） |
 | 生命周期 | `activation: restart-profile` · `dispose: supported` |
