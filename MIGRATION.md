@@ -28,3 +28,19 @@ The new guide is at:
 - Package: `dsh-plugin-guide@0.4.0`
 
 New work on the old skill/CLI happens in `dsh-primer`.
+
+## Upgrading to DeepSeek Harness 0.4.0 (`workspace.json` v3 Backup Notice)
+
+Before running `dsh-primer` or upgrading an existing profile to DeepSeek Harness `>=0.4.0-alpha.1`, back up your existing `workspace.json` before DSH migrates it to the v3 schema:
+
+```sh
+# POSIX / macOS / Linux
+cp "$DSH_HOME/workspace.json" "$DSH_HOME/workspace.json.v2.bak"
+```
+
+```powershell
+# Windows PowerShell 5.1+
+Copy-Item "$env:DSH_HOME\workspace.json" "$env:DSH_HOME\workspace.json.v2.bak"
+```
+
+Keeping a v2 backup lets you roll back cleanly if you need to downgrade to a `0.3.x` host during staged rollout.
