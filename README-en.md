@@ -1,5 +1,7 @@
 # dsh-primer
 
+> **[LEGACY / Retired Entrypoint]**: New plugin scaffolding has moved to `dsh-plugin-start`, conformance checking is unified in `dsh-standards`, and the three-track quality guide lives in `dsh-plugin-guide`. This package remains available for historical compatibility matrices and migration seam reference.
+
 DeepSeek Harness plugin development knowledge base packaged as an on-demand agent skill—carrying a verbatim official-docs mirror, version-compatibility matrix, migration seams, and verified pitfalls—paired with the zero-dependency `dsh-plugin-dev new / check / verify / seams / compat` CLI.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE) [![npm](https://img.shields.io/npm/v/dsh-primer?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-primer) [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-primer/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-primer/actions/workflows/verify.yml) [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility) [![DSH Market](https://img.shields.io/badge/DSH_Market-listed-4B67B4?style=flat-square&labelColor=2B3245)](https://dsh.market/)
