@@ -46,7 +46,8 @@ description: Use when developing, reviewing, packaging, debugging, migrating, or
 - **扩展点用"最弱的够用机制"**：`ctx.tools.restrict()`（只移除）< `ctx.tools.guard()`（只拒绝）< waterfall 改写（依赖顺序）< `system-prompt/assemble`（整段替换）。机制越强，越要替其他插件保留贡献。结果只看 `tools/result`；只有要变换结果才用 `tools/post-execute`。
 - **模型可见 ⟺ 已记录**：进入模型请求的一切必须能从会话日志重建；新增模型可见输入必须新增 `SessionEventMap` 会话事件（**由宿主侧新增**，见下一条）。
 - **绝不要用新的 `type` 追加会话事件**：读方只在事件带信封 `ignorable: true` 时接受未知类型，而运行时 `Session.append()` 写不了该标记——写了会让**整个会话打不开**。插件状态从既有事件推导，或放进 inspection 找到的 storage 服务。
-- **`agent.inject()` 的 `source` 不再接受 `{ kind: 'plugin', plugin: '<name>' }`**（会话格式 V4 在消息准入处拒绝）：先 `declare module '@deepseek-ai/dsh-llm' { interface MessageSourceMap { '<your-kind>': { kind: '<your-kind>' } } }` 再用；`inject` 不唤醒（要唤醒用 `followup()` / `steer()`）。
+- **`agent.inject()` 的 `source` 不再接受 `{ kind: 'plugin', plugin: '<name>' }`**（会话格式 V4 在消息准入处拒绝）：先 `declare module '@deepseek-ai/dsh-llm/types' { interface MessageSourceMap { '<your-kind>': { kind: '<your-kind>' } } }`（DSH 0.4.0-rc.1 起合并目标迁至 `@deepseek-ai/dsh-llm/types`；如需兼容 0.3.x 可同时保留 `@deepseek-ai/dsh-llm` 声明）再用；`inject` 不唤醒（要唤醒用 `followup()` / `steer()`）。
+- **DSH 0.4.0-rc.1 宿主契约升级**：异步后台任务优先用 Cordis Fiber 新增的 `ctx.fiber.signal` 与 `ctx.fiber.task()` 在卸载/HMR 时中止并等待完成；创建 Agent 改用 `ctx.agents.create`（取代 `AgentLoop.create`）；`ctx.on/once` 仅接受 `EventOptions` 对象；关联服务键用冒号 `:` 分隔；模型请求结束事件改用 `agent/request-finish`。
 - 类型安全事件/服务用 declaration merging（`declare module '@deepseek-ai/cordis'`）；事件文档标注 `@mode`。
 - 配置用 Schemastery `Schema<Config>`（禁止普通对象）；非法配置加载期响亮失败；**不得硬编码可调参数**（判断：cordis.yml 能否改）。要暴露给用户的实时字段用 `Volatile<T>` + `loader/volatile-update`（表单命名空间 = profile 条目 id；settings 已在 0.2 世代重写）。
 - 工具走 `defineTool`：`execute` 只返回 `output.schema` 声明的规范 JSON 值；尊重 `exec.signal`；人类可读内容放 `output.render`；UI 卡片 presenter 是**纯函数**（禁 I/O/时钟/随机）。工具 `parameters` 是 **DSH 自己的方言，不是 JSON Schema**；可选钩子 `projectContent()`、`ToolSchema.deferLoading`、`ask.displayReason`。

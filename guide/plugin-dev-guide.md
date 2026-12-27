@@ -283,10 +283,10 @@ schema 自动汇入系统提示词组装；模型可用原生函数调用或 Cod
 5. **抛错或返回非法值 ⇒ `isError`**：基础设施故障用 throw；成功的领域结果放进规范值（即使渲染层解释一个"不理想"状态，如非零退出码）。
 6. **尊重 `exec.signal`**：触发时取消在途工作（前台工作与其绑定；后台任务改用任务自带取消信号）。
 7. **`presentationMeta(args, value)`（可选）**：从同一规范值导出可回放的 JSON 持久化到 `tool/result`，供 UI 卡片回放。
-8. **异步通知用 `exec.agent`**：`agent.inject({ content, source: { kind: '<你的 kind>' } })` 把上下文注入**下一条**模型请求（不是唤醒；空闲 agent 保持空闲）。⚠️ **本世代硬性变化**：`source` 不再接受退役的 `{ kind: 'plugin', plugin: '<name>' }` 包装——会话格式 V4 在**消息准入**处直接拒绝它（`packages/core/session/src/index.ts` 的 source 准入；官方 `docs/cookbook/adding-a-tool.md:49` 明写）。插件自己的 kind 必须先经声明合并注册，否则先用宿主已有的 kind：
+8. **异步通知用 `exec.agent`**：`agent.inject({ content, source: { kind: '<你的 kind>' } })` 把上下文注入**下一条**模型请求（不是唤醒；空闲 agent 保持空闲）。⚠️ **本世代硬性变化**：`source` 不再接受退役的 `{ kind: 'plugin', plugin: '<name>' }` 包装——会话格式 V4 在**消息准入**处直接拒绝它（`packages/core/session/src/index.ts` 的 source 准入；官方 `docs/cookbook/adding-a-tool.md:49` 明写）。**自 `0.4.0-alpha.3` / `0.4.0-rc.1` 起**，类型映射声明已迁移至 `@deepseek-ai/dsh-llm/types`（如需同时兼容 `0.3.x`，可双写 `@deepseek-ai/dsh-llm` 与 `@deepseek-ai/dsh-llm/types`）：
 
 ```ts
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@deepseek-ai/dsh-llm/types' {
   interface MessageSourceMap {
     'my-plugin': { kind: 'my-plugin' }   // kind 必须与 MESSAGE_SOURCE_KIND_PATTERN 匹配
   }
@@ -294,6 +294,8 @@ declare module '@deepseek-ai/dsh-llm' {
 ```
 
 `agent.inject()` 只是 `send(input, 'next-step', false)`（`packages/core/agent-loop/src/agent.ts:171`）；同族还有 `followup()`（下一回合，唤醒）与 `steer()`（下一步，唤醒）。对已释放的 agent 要 try/catch。
+
+> **DSH `0.4.0-rc.1`（Cordis 4.x）Fiber 生命周期特性**：`ctx.fiber.signal` 在插件卸载或 HMR 时自动触发中止（可组合进 `AbortSignal.any([userSignal, ctx.fiber.signal])`）；`ctx.fiber.task(promise)` 注册后台异步任务，确保卸载/热重载时等待在途任务优雅收尾。创建子代理请统一使用 `ctx.agents.create()`（替代已废弃的 `AgentLoop.create`）。
 
 ### 4.3 后台任务（长任务）
 
