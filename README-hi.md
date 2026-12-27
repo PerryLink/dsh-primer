@@ -7,7 +7,7 @@ DeepSeek Harness प्लगइन विकास ज्ञानकोष ए
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md) · [कॉन्फ़िगरेशन](docs/configuration.md) · [प्लगइन परिवार](docs/family.md)
 
 <!-- automd:compat -->
-**Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · License `Apache-2.0` · Last verified `dsh-v0.4.0-rc.1` (2026-12-24)
+**Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0` · Last verified `dsh-v0.4.0-rc.1` (2026-12-24)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -75,7 +75,7 @@ npx dsh-primer check .
 | आवश्यकता | समर्थित सीमा |
 |---|---|
 | DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25` |
+| Node.js | `>=24.9.0 <25 || >=26.13.1` |
 | एकीकरण प्रोटोकॉल | `harness-profile` (`cordis.patch.yml`) |
 | जीवनचक्र | `activation: restart-profile` · `dispose: supported` |
 
