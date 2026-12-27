@@ -6,7 +6,7 @@ This file keeps no separate version matrix of its own.
 ## Host (`@deepseek-ai/dsh`) and Node
 
 - `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0`
-- `engines.node`: `>=24.9.0 <25` (the generated plugin templates keep a wider range for older hosts)
+- `engines.node`: `>=24.9.0 <25 || >=26.13.1` (the generated plugin templates keep a wider range for older hosts)
 - `peerDependencies` for DSH packages (grouped by identical range):
   - `>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0 || >=0.4.0-0 <0.5.0-0` — `@deepseek-ai/dsh`
 - Other peers (not DSH releases): none declared.
