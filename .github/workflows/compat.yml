@@ -61,10 +61,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The declared floor (0.3.0-rc.4) plus the current 0.4.0-rc.1 line
-        # inside engines.dsh. A plugin that only works on one of them is
-        # a compatibility regression, not a flaky install.
-        host: ['0.3.0-rc.4', '0.4.0-rc.1']
+        # The declared floor (0.3.0-rc.4), the verify CLI default
+        # (0.4.0-alpha.1) and the current 0.4.0-rc.1 line inside engines.dsh.
+        # A plugin that only works on one of them is a compatibility
+        # regression, not a flaky install.
+        host: ['0.3.0-rc.4', '0.4.0-alpha.1', '0.4.0-rc.1']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 

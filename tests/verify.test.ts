@@ -52,7 +52,8 @@ describe('verify helpers', () => {
     // had already moved to 0.2.1-alpha.1; because `dsh` enforces install-time
     // compatibility, that made `verify` fail on every newer harness with a
     // message naming the base bundle instead of the plugin under test. The
-    // workflow now runs a two-line matrix; the default pin must be one of them.
+    // workflow matrix must still include the default pin and the declared
+    // floor.
     const compat = readFileSync(join(process.cwd(), '.github', 'workflows', 'compat.yml'), 'utf8')
     const version = VERIFY_BASE_SPEC.slice(VERIFY_BASE_SPEC.lastIndexOf('@') + 1)
     expect(version).toMatch(/^\d+\.\d+\.\d+/)
@@ -63,7 +64,7 @@ describe('verify helpers', () => {
       .map((host) => host.trim().replace(/^['"]|['"]$/g, ''))
       .filter(Boolean)
     expect(hosts).toContain(version)
-    expect(hosts).toContain('0.2.2-rc.5')
+    expect(hosts).toContain('0.3.0-rc.4')
     // All three installs read the same matrix value; a literal in one place
     // and a matrix expression in another would make the line silently split.
     expect(compat).toContain('@deepseek-ai/dsh@${{ matrix.host }}')
