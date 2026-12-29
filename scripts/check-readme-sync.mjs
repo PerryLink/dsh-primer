@@ -15,15 +15,20 @@ import { fileURLToPath } from 'node:url'
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const LANGUAGES = [
   ['README.md', 'zh'],
+  ['README-zh-TW.md', 'zh-TW'],
   ['README-en.md', 'en'],
+  ['README-fr.md', 'fr'],
+  ['README-ru.md', 'ru'],
   ['README-es.md', 'es'],
   ['README-pt.md', 'pt'],
+  ['README-de.md', 'de'],
+  ['README-ja.md', 'ja'],
   ['README-hi.md', 'hi'],
 ]
 
 /** The configuration section heading, in any supported README language. */
-const CONFIG_HEADING = /^##\s+(?:Configuration|配置|Configuración|Configuração|कॉन्फ़िगरेशन)\s*$/u
-const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '配置键', '配置项', '参数', '选项', '字段', 'Clave', 'Chave', 'कुंजी'])
+const CONFIG_HEADING = /^##\s+(?:Configuration|配置|設定|Настройка|Configuración|Configuração|Konfiguration|कॉन्फ़िगरेशन)\s*$/u
+const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '鍵', '配置键', '配置项', '参数', '选项', '字段', 'Clé', 'Ключ', 'Clave', 'Chave', 'Schlüssel', 'キー', 'कुंजी'])
 
 const headingsOf = (text) => text.split(/\r?\n/u)
   .map(line => /^##\s+(.+)$/u.exec(line)?.[1]?.trim())

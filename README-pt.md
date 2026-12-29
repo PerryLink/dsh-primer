@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-Versão atual `0.6.3`.
+Versão atual `0.6.4`.
 
 **Pergunte primeiro a qual versão você está mirando: faça o agente construir contra a linha do host, não contra uma API lembrada.**
 
@@ -15,7 +15,7 @@ A base de conhecimento de desenvolvimento de plugins para o DeepSeek Harness: es
 
 Última verificação: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-29, `@deepseek-ai/cordis@4.3.0` integrado; espelho offline fixado em `dsh-v0.3.0-rc.4`).
 
-[Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [Français](README-fr.md) · [Русский](README-ru.md) · [Español](README-es.md) · [Português](README-pt.md) · [Deutsch](README-de.md) · [日本語](README-ja.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)

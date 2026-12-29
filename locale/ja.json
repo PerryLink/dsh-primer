@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-primer",
+    "description": "DeepSeek Harness プラグイン開発ナレッジベース：公式ドキュメントと preset skill のミラー、バージョン／seam 台帳、移行ガイド、ソース検証済みの課題インデックス、および dsh-plugin-dev CLI。",
+    "detail": "DeepSeek Harness プラグイン開発ナレッジベースをオンデマンド読込の agent スキルとして提供します（呼び出し前はセッション一覧に名前と概要のみ常駐）。依存関係ゼロの new / check / verify / seams / compat CLI を同梱。"
+  }
+}

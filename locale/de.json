@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-primer",
+    "description": "Wissensdatenbank für die DeepSeek-Harness-Plugin-Entwicklung: Spiegel der offiziellen Dokumentation und Preset-Skills, Versions-/Seam-Verzeichnis, Migrationsleitfäden, verifizierter Problemindex und die dsh-plugin-dev-CLI.",
+    "detail": "Stellt die Wissensdatenbank zur DeepSeek-Harness-Plugin-Entwicklung als bedarfsgeladenen Agent-Skill bereit – im Sitzungskatalog bleiben bis zum Aufruf nur Name und Beschreibung – kombiniert mit der abhängigkeitsfreien CLI für new, check, verify, seams und compat."
+  }
+}

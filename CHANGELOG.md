@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-29
+
+- i18n: add 9-language localization (zh-TW/fr/ru/es/pt/de/ja) for READMEs and locale strings.
+
 ## [0.6.3] - 2026-12-29
 
 - docs: add `guide/migration-0.4.md` and `guide/version-lessons.md`; refresh the version matrix and five-language READMEs for DeepSeek Harness `0.4.0-rc.1` (vendored `@deepseek-ai/cordis@4.3.0`) while keeping the official-docs mirror honestly pinned at `dsh-v0.3.0-rc.4`.

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-primer",
+    "description": "DeepSeek Harness 外掛開發知識庫：官方文件與 preset skill 鏡像、版本/seam 帳本、遷移指南、原始碼核實的問題索引，以及 dsh-plugin-dev 命令列工具。",
+    "detail": "以按需載入的 agent 技能提供 DSH 外掛開發知識庫，工作階段目錄僅常駐技能名稱與簡介，觸發後按需讀取 SKILL.md、guide/ 與 references/，並附帶 new / check / verify / seams / compat 零相依鷹架與檢查 CLI。"
+  }
+}

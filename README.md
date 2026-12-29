@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-当前版本 `0.6.3`。
+当前版本 `0.6.4`。
 
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
@@ -15,7 +15,7 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.4.0-rc.1`（2026-12-29，内置 `@deepseek-ai/cordis@4.3.0`；离线官方文档镜像快照为 `dsh-v0.3.0-rc.4`）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [Français](README-fr.md) · [Русский](README-ru.md) · [Español](README-es.md) · [Português](README-pt.md) · [Deutsch](README-de.md) · [日本語](README-ja.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)

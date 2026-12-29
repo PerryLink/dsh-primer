@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-primer",
+    "description": "Base de connaissances pour le développement de plugins DeepSeek Harness : miroir de la documentation officielle et des preset skills, registre versions/seams, guides de migration, index de problèmes vérifiés et CLI dsh-plugin-dev.",
+    "detail": "Fournit la base de connaissances de développement de plugins DeepSeek Harness sous forme de compétence agent chargée à la demande — ne conservant que le nom et la description dans le catalogue de session jusqu'à l'invocation — accompagnée de la CLI sans dépendance new, check, verify, seams et compat."
+  }
+}
