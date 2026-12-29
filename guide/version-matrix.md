@@ -17,10 +17,10 @@
 
 | # | 说法 | 值（2026-12-29） | 怎么查 | 性质 |
 |---|---|---|---|---|
-| 1 | npm `latest` | 以 `npm view` 实时为准（0.3.x 末版 `0.3.0-rc.5` / 0.4 线 `0.4.0-rc.1`） | `npm view @deepseek-ai/dsh dist-tags` | 默认安装通道；0.3/0.4 交接期可能与 `next` 短暂分离 |
-| 2 | npm `next` | `0.4.0-rc.1` | 同上 | 当前最新 rc 通道 |
+| 1 | npm `latest` | `0.4.0-rc.1`（`a27af8b`，2026-12-26） | `npm view @deepseek-ai/dsh dist-tags` | 默认安装通道 |
+| 2 | npm `next` | `0.4.0-rc.2`（`29eaced`，2026-12-29） | 同上 | 最新已发布 RC（**注意**：POSIX 新建文本文件默认权限 `0o600`→`0o644`，并修复 fork 按钮显示） |
 | 3 | npm `alpha` | `0.4.0-alpha.3` | 同上 | 0.4 alpha 通道最新 |
-| 4 | 最新 tag | `dsh-v0.4.0-rc.1`（`a27af8b`，2026-12-26） | GitHub `/tags`、`/releases` | 源码线最新基线（Cordis `4.3.0`） |
+| 4 | 最新已发布 tag | `dsh-v0.4.0-rc.2`（`29eaced`，2026-12-29） | GitHub `/tags`、`/releases` | 注：`0.4.1-alpha.1` 目前仅在 `master` 开发分支（15 份未发布指南，无 tag/npm） |
 | 5 | **本机实际** | 以 `dsh --version` 为准 | `dsh --version` | **唯一真正要紧的数** |
 
 ### 1.1 没有"稳定版"这回事
