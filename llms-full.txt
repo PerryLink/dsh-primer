@@ -2900,7 +2900,7 @@ pnpm `ignored-builds` 阻断（`environment`，报为 `skip`）。
 > ⚠️ **花名册计数存在五个互相冲突的说法**，引用前先看日期：
 > `data/repos.json`（2026-10-12）95 条 · certification README 94/86 · doctor README 42/34 ·
 > doctor 自己的表 45 行 · `dsh-catalog` README 自相矛盾（开头 96 / 计数节 42）·
-> `dsh-kit` README "87 活跃 + 5 冻结 = 92"。
+> `perrylink-dsh-kit` README "87 活跃 + 5 冻结 = 92"。
 > **以 `data/repos.json` 为准**；本库 `guide/when-to-retire-a-plugin.md` 的
 > "44 仓 / 7 冻结"是 **2026-10-05 那次审计的快照**，测的是不同时点，**不要直接换算**。
 
