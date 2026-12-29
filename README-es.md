@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
@@ -7,13 +7,13 @@
 
 # dsh-primer
 
-Versión actual `0.6.2`.
+Versión actual `0.6.3`.
 
 **Pregunta primero a qué versión apuntas: haz que el agente construya contra la línea del host, no contra una API recordada.**
 
 La base de conocimiento de desarrollo de plugins para DeepSeek Harness: espejo literal de la documentación oficial, matriz de compatibilidad de versiones, seams de migración y trampas probadas, instalada como skill de agente bajo demanda; además del CLI `dsh-plugin-dev new / check / verify / seams / compat`.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificación: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-29, `@deepseek-ai/cordis@4.3.0` integrado; espejo sin conexión fijado en `dsh-v0.3.0-rc.4`).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,8 +47,8 @@ Mantenido por la comunidad, **no** es un producto oficial de DeepSeek. DeepSeek 
 
 | Brecha | Qué añade este plugin |
 |---|---|
-| **"¿Contra qué versión de DSH estoy desarrollando?"** | Una [matriz de versiones](guide/version-matrix.md): los cinco valores que se llaman "latest", las etiquetas `latest` congeladas de los subpaquetes, los seams de cambio incompatible y cómo elegir un rango de `peerDependencies`. **No existe línea estable.** |
-| **"¿Qué rompe esta versión?"** | Una [guía de migración](guide/migration-0.2.md) que ordena `0.1.6-alpha.2` → `0.2.2-rc.3` como seams citables (§0–§13 cubren la línea 0.1.6→0.2.1; §14 son los 46 seams `K1`–`K46` de la línea 0.2.2 publicados en rc.3), cada uno con síntoma *y* arreglo y su fuente oficial, incluido un riesgo de pérdida de datos y un cambio que hace fallar los prompts antes de construir la petición al modelo; [migration-0.3.md](guide/migration-0.3.md) continúa con el corredor U/P 0.2.2-rc.3 → 0.3.0-rc.4. |
+| **"¿Contra qué versión de DSH estoy desarrollando?"** | Una [matriz de versiones](guide/version-matrix.md) y [lecciones entre versiones](guide/version-lessons.md): las 6 eras (`0.0.1` → `0.4.0-rc.1`), los cinco valores que se llaman "latest", etiquetas congeladas, 10 trampas recurrentes y cómo elegir rangos de `engines.dsh` / `peerDependencies`. **No existe línea estable.** |
+| **"¿Qué rompe esta versión?"** | Guías de migración citables para `0.1.6-alpha.2` → `0.2.2-rc.3` ([migration-0.2.md](guide/migration-0.2.md)), `0.2.2-rc.3` → `0.3.0-rc.5` ([migration-0.3.md](guide/migration-0.3.md)) y `0.3.x` → `0.4.0-rc.1` ([migration-0.4.md](guide/migration-0.4.md), cubriendo `ctx.reflect.provide`, `@deepseek-ai/cordis@4.3.0`, `dsh-sdk` y Node `^24.22.3 || >=26.13.1`), cada una con síntoma, arreglo y fuente. |
 | **"¿Mi plugin es realmente correcto?"** | Un [CLI sin dependencias](SKILL.md) (`dsh-plugin-dev new / check / verify / seams / compat`) más un [espejo literal sin conexión](references/official-docs/) de la documentación oficial, para que el agente cite la página exacta en vez de adivinar. |
 
 <picture>

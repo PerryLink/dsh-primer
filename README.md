@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-zh-dark.webp">
@@ -7,13 +7,13 @@
 
 # dsh-primer
 
-当前版本 `0.6.2`。
+当前版本 `0.6.3`。
 
 **先问清楚版本再动手——让 agent 按目标宿主写插件，而不是背旧 API。**
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify / seams / compat` 脚手架与检查 CLI。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.0-rc.1`（2026-12-29，内置 `@deepseek-ai/cordis@4.3.0`；离线官方文档镜像快照为 `dsh-v0.3.0-rc.4`）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -51,9 +51,9 @@ dsh plugin --profile <name> add dsh-primer
 
 | 缺口 | 本插件补什么 |
 |---|---|
-| **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、破坏性变更断层，以及 `peerDependencies` 区间怎么选。**不存在稳定版**。 |
-| **"这一版破坏了什么？"** | [迁移指南](guide/migration-0.2.md)：把 `0.1.6-alpha.2` → `0.2.2-rc.3` 整理成可引用的 seam（§0–§13 覆盖 0.1.6→0.2.1 线，§14 是 rc.3 包内 0.2.2 线的 46 个 `K1`–`K46`），每条含症状*与*修法并附官方出处——包括一处数据丢失风险和一处"模型请求还没发出就失败"的变更；[migration-0.3.md](guide/migration-0.3.md) 接上 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊。 |
-| **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（`dsh-plugin-dev new / check / verify / seams / compat`）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
+| **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md) + [全版本演进经验与教训](guide/version-lessons.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、六个时代的破坏性断层与静默失效模式，以及 `engines.dsh` 区间怎么选。**不存在稳定版**。 |
+| **"这一版破坏了什么？"** | [migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.2-rc.3）、[migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊）与 [migration-0.4.md](guide/migration-0.4.md)（0.3.0-rc.5 → 0.4.0-rc.1，含 Cordis 4.3.0、`MessageSourceMap` 迁移与移除 API 清单）。 |
+| **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（本包内置 `dsh-plugin-dev new / check / verify / seams / compat`，注意与独立插件包 `dsh-plugin-dev` 区分）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-flow-v5-dark.svg">
@@ -111,9 +111,9 @@ dsh plugin --profile <name> add dsh-primer
 
 - **插件契约与红线** —— effect/disposer、waterfall 必调 `next()`、宿主自有会话事件、模型可见 ⟺ 已记录、Schemastery 配置、UI 与性能规则。
 - **官方文档逐字镜像** —— `references/official-docs/`：官方仓库文档（英 + 中）逐字副本，在最近核验快照处与上游逐字节一致，含从不进文档站的页面。
-- **版本适配矩阵** —— [guide/version-matrix.md](guide/version-matrix.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、各代破坏性变更断层、peer 区间怎么选、会话格式 V0→V4 谱系、`0.2.1-alpha.2` 的 19 条与 rc.3 包内 0.2.2 线的 46 条（`K1`–`K46`），以及 0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊（见 [migration-0.3.md](guide/migration-0.3.md)）。
-- **迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.1 的每条破坏性变更，附官方出处与 12 项检查清单）；[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊与主题入口）。
-- **Cordis 入门、内核版本与官方技能原文** —— Cordis 的五个概念、DSH 内核（wrapper 4.2.1 / 上游 4.0.0-rc.12）与 fork 差异；官方 `dsh-doc` / `dsh-upgrade-plugin` 原文已入镜像，[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 做定位，[guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) 记录内核事实。
+- **版本适配矩阵与全版本教训** —— [guide/version-matrix.md](guide/version-matrix.md) 与 [guide/version-lessons.md](guide/version-lessons.md)：几个"最新"的区别、子包 `latest` 冻结陷阱、0.0.1 → 0.4.0-rc.1 六代破坏性断层与静默失效模式、`engines.dsh` 区间与多元组写法、会话格式 V0→V4 谱系。
+- **分代迁移指南** —— [guide/migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.2-rc.3）、[guide/migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4）与 [guide/migration-0.4.md](guide/migration-0.4.md)（0.3.0-rc.5 → 0.4.0-rc.1）。
+- **Cordis 入门、内核版本与官方技能原文** —— Cordis 的五个概念、DSH 内核（0.4.0-rc.1 内置 `@deepseek-ai/cordis@4.3.0`，上游 `4.0.0-rc.16`；切勿使用公网 npm `cordis`）；官方 `dsh-doc` / `dsh-upgrade-plugin` 原文已入镜像，[references/official-plugin-dev-skill.md](references/official-plugin-dev-skill.md) 做定位，[guide/cordis-in-dsh.md](guide/cordis-in-dsh.md) 记录内核事实。
 - **来源可核验的 bug 索引** —— [guide/unfixed-issues.md](guide/unfixed-issues.md)：22 条未修 + 11 条新验证条目，每条带 `path:line`、规避法与修复提交，另有"设计取舍 vs 真 bug"对照表与明确的"无法复现"小节。
 - **30+ 个实战踩坑** —— 附根因 + 修法（cordis 双副本、tsconfig 三件套、多帧 zstd 会话、Windows junction、过期 npm `latest`、`file:` 安装加载副本、实时 patch 写入…）。
 - **社区深读** —— 归档 114 个社区仓库（15 个深读），每条事实都链回出处的完整来源索引。

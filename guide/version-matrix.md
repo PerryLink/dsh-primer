@@ -3,9 +3,8 @@
 > **这份文件回答一个问题**：我的插件要跑在哪个 DSH 上，那个版本有什么、没有什么、
 > 哪一版开始行为变了。
 >
-> **测量时间**：2026-12-18（官方版本线 = `0.3.0-rc.4`）。npm dist-tags = `latest`=`0.3.0-rc.4`、`next`=`0.3.0-rc.4`、`alpha`=`0.3.0-alpha.1`，最新 tag = `dsh-v0.3.0-rc.4`；**55 个 npm 版本 / 50 个 GitHub Release**；镜像已同步到 `dsh-v0.3.0-rc.4`（`22a53e17…`，1047 md / 521 对中英）。宿主 Node `^24.22.3 || >=26.13.1`，Cordis wrapper `4.2.1`（上游 `4.0.0-rc.12`）。
-> **数据来源**：npm registry `@deepseek-ai/dsh` 的 dist-tags 与版本清单、GitHub REST API（tags/releases）、
-> 官方 `docs/upgrade-guide/**`（镜像已钉发布 tag `dsh-v0.3.0-rc.4`）、官方 `docs/persistence-changes/**`。逐条可复现命令见 §7。
+> **测量时间**：2026-12-29（官方版本线 = `0.4.0-rc.1`，tag `dsh-v0.4.0-rc.1`，commit `a27af8b`，2026-12-26 发布）。内置 Cordis wrapper 已升至 **`@deepseek-ai/cordis@4.3.0`**（上游 `4.0.0-rc.16`），宿主 Node `^24.22.3 || >=26.13.1`。注：仓库内离线文档镜像 `references/official-docs/` 仍停在 `dsh-v0.3.0-rc.4` 快照（`22a53e17…`），`0.3.0-rc.5` → `0.4.0-rc.1` 的增量变更见 [migration-0.4.md](migration-0.4.md)，全版本跨代教训见 [version-lessons.md](version-lessons.md)。
+> **数据来源**：GitHub Releases (`dsh-v0.4.0-rc.1` 等)、npm registry `@deepseek-ai/dsh` dist-tags、官方 `docs/upgrade-guide/**` 与 `docs/persistence-changes/**`。
 >
 > **口径**：本文件只写**有出处**的数字。取不到的一律写 `未核`，不写推测值。
 > 官方说法与社区实测冲突时分别标注。
@@ -16,12 +15,12 @@
 
 这是插件作者**第一个**要做的判断。五个数可以不相等，而 peer 范围按线分叉：
 
-| # | 说法 | 值（2026-12-18） | 怎么查 | 性质 |
+| # | 说法 | 值（2026-12-29） | 怎么查 | 性质 |
 |---|---|---|---|---|
-| 1 | npm `latest` | `0.3.0-rc.4` | `npm view @deepseek-ai/dsh dist-tags` | 默认装的就是这个；**它已是当前最新** |
-| 2 | npm `next` | `0.3.0-rc.4` | 同上 | 与 `latest` 同值（0.3.0-rc.4 重新合流） |
-| 3 | npm `alpha` | `0.3.0-alpha.1` | 同上 | alpha 通道最新 |
-| 4 | 最新 tag | `dsh-v0.3.0-rc.4`（`22a53e17…`，2026-12-18） | GitHub `/tags`、`/releases` | 源码线的名字；master 已合并 rc.3 发布 |
+| 1 | npm `latest` | 以 `npm view` 实时为准（0.3.x 末版 `0.3.0-rc.5` / 0.4 线 `0.4.0-rc.1`） | `npm view @deepseek-ai/dsh dist-tags` | 默认安装通道；0.3/0.4 交接期可能与 `next` 短暂分离 |
+| 2 | npm `next` | `0.4.0-rc.1` | 同上 | 当前最新 rc 通道 |
+| 3 | npm `alpha` | `0.4.0-alpha.3` | 同上 | 0.4 alpha 通道最新 |
+| 4 | 最新 tag | `dsh-v0.4.0-rc.1`（`a27af8b`，2026-12-26） | GitHub `/tags`、`/releases` | 源码线最新基线（Cordis `4.3.0`） |
 | 5 | **本机实际** | 以 `dsh --version` 为准 | `dsh --version` | **唯一真正要紧的数** |
 
 ### 1.1 没有"稳定版"这回事
@@ -86,9 +85,10 @@
 | **0.2.3-alpha.2 批次** | `0.2.3-alpha.2` | `0.2.3-alpha.3` | **30 条**指南；高影响 P10–P15：工具注册表 root、三个 Client 包动态化、React 19、bundle row 解析、custom headless preset、office → document 改名 |
 | **0.2.3-alpha.3 批次** | `0.2.3-alpha.3` | `0.2.3-alpha.4` | **24 条**指南；高影响 P16–P19：emit 聚合错误、listener 移除快照、session-store/session-data 拆分 |
 | **0.2.3-alpha.4 批次** | `0.2.3-alpha.4` | `0.3.0-alpha.1` | **22 条**指南；高影响 P20–P26、P32–P33：session state map、projection cache、exec-host 改名、agent 创建注册表、subagent continuable、working-directory-context、declarative agent 配置、session panel activities、projection 发布 |
-| **0.3.0 线** | `0.3.0-alpha.1` → `0.3.0-rc.2` | `0.3.0-rc.1` / `rc.2` / `rc.3`（`rc.4` 无新 guide，只有 bash 可选 description 回移） | `client-ui-rewind` 移除（P27）、CUA bundle 退役（P28）、CUA 默认开启 / `computer-use` skill / Chat 工具面（P29–P31）；U5 的 macOS provider 改名也在 `0.3.0-rc.2` 落地 |
+| **0.3.0 线** | `0.3.0-alpha.1` → `0.3.0-rc.5` | `0.3.0-rc.1`–`rc.5` | `client-ui-rewind` 移除（P27）、CUA bundle 退役（P28）、CUA 默认开启 / `computer-use` skill / Chat 工具面（P29–P31）；`rc.4`/`rc.5` 回移 `bash`/`pwsh` 可选 description 并修复前台超时退出码 0 误报 |
+| **0.4.0 线** | `0.4.0-alpha.1` → `0.4.0-rc.1` | `0.4.0-rc.1`（`a27af8b`） | 内置 `@deepseek-ai/cordis@4.3.0`、`pi-ai 1.11.0`（移除 57 模型）、`MessageSourceMap` 迁至 `@deepseek-ai/dsh-llm/types`、`AgentLoop.create` / `session/page` / `ChatSnapshot.legacy` / workflow-Ralph 工具移除、系统提示词热重载、冒号服务键 + `ctx.get` 门禁、`Fiber.signal`/`task()`、`sessionSearch`、`environment/change`（66 事件，V4 不变）、TS 7.1 默认 |
 
-**0.3.0-rc.4 基线**：rc.4 tag 内 `docs/upgrade-guide` 共 283 条指南，**全部已对该宿主落地**；本库把 `U1`–`U13`（旧 unreleased）和 33 条高影响 `P1`–`P33` 结构化，其余 168 条仍在 `data/upgrade-guides.json`，用 `seams --coverage` 查看。逐条标题、落地版本与官方原文见 [migration-0.3.md](migration-0.3.md)；0.2.2 线及以前的 K/L 走廊仍见 [migration-0.2.md](migration-0.2.md) §13/§14。
+**0.4.0-rc.1 基线**：`0.3.0-rc.4` 及以前的 283 条官方指南见 [migration-0.2.md](migration-0.2.md) 与 [migration-0.3.md](migration-0.3.md)；`0.3.0-rc.5` → `0.4.0-rc.1` 迁移步骤见 [migration-0.4.md](migration-0.4.md)；六代跨版本经验与工程踩坑见 [version-lessons.md](version-lessons.md)。
 
 **目录名不是落地版本**：`v0.2.2-rc.3`、`v0.2.2-rc.4`、`v0.2.2-rc.5` 的指南主要落在 `0.2.3-alpha.1`（不是 `rc.4`/`rc.5`），因为 0.2.2 的 `rc.4`/`rc.5` 是补丁线；`v0.2.2-rc.2` 的 13 条更是跨到 `0.2.3-alpha.1`、`alpha.2` 和 `0.3.0-rc.2`。判断"我的版本有没有这条"用 `seams --since <版本>`，不要只看目录名。
 
@@ -179,9 +179,10 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 | 用了 §3 里任何一条新形态（如 `webStartup`、`BundleInfo.official`） | `>=0.2.1-0` |
 | 用了 0.2.2 线（`engines.dsh` 门禁语义、`BundleInfo.update`、`dsh-doc`、Office kit、`Session.append` 双 overload、`window-drag-regions` 等，见 migration §14） | `>=0.2.2-0` |
 | 用了 0.3.0 线（Cordis 4.2.x 的 root/元数据 API、ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、sessionPanelActivities 等，见 [migration-0.3.md](migration-0.3.md)） | `>=0.3.0-0` |
+| 用了 0.4.0 线（Cordis 4.3.0、`Fiber.signal`/`task()`、`@deepseek-ai/dsh-llm/types` 的 `MessageSourceMap`、`sessionSearch`、系统提示词热重载等，见 [migration-0.4.md](migration-0.4.md)） | `>=0.4.0-0` |
 
 **不要**写开区间上界（如 `>=0.1.2-rc.1 <0.3.0`）：它跨过了整代破坏性变更，
-门禁放行但运行时会炸。**上界必须按世代切**（`<0.2.0` / `<0.3.0` / `<0.4.0`）。
+门禁放行但运行时会炸。**上界必须按世代切且带 `-0`**（`<0.2.0-0` / `<0.3.0-0` / `<0.4.0-0` / `<0.5.0-0`）。注意：双元组写法 `>=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0` 是为兼容标准 npm semver 预发布规则而刻意设计的，并非冗余。
 
 ---
 
@@ -223,7 +224,20 @@ Python 环境）。它放在旧目录属于例外——上游自己的规则是"
 **要精确到 API 就查 `references/official-docs/docs/subsystems/*.md` 与 `docs/capability-seams.md`**，
 不要拿这张表当 API 级答案。
 
-**本表是 0.2.x 的 22 面基线（A1–A22）**；`0.3.0-rc.4` 新增或重划的面——ToolRegistry roots、sessionData/state map、Client 动态包与 React 19、exec-host、CUA 默认、agent creation registry、subagent continuable、sessionPanelActivities 等——不在表内。它们由 P 走廊与 [surface-atlas.md](surface-atlas.md) 负责。
+**本表是 0.2.x 的 22 面基线（A1–A22）**；`0.3.x` / `0.4.0-rc.1` 新增与重构的原生能力面见下方 §6.1（完整细节由 [migration-0.3.md](migration-0.3.md)、[migration-0.4.md](migration-0.4.md) 与 [surface-atlas.md](surface-atlas.md) 负责）。
+
+### 6.1 `0.3.x` / `0.4.0-rc.1` 新增与重构能力面
+
+| 能力面 | 引入 / 重构版本 | 核心变化 |
+|---|---|---|
+| **ToolRegistry roots** | `0.2.3-alpha.3` → `0.3.0` | `ToolExecutor` 改为 `ToolRegistry` / `AgentToolRegistry` / `NativeToolRegistry`（支持 `config.allow` 白名单） |
+| **SessionData / State Map** | `0.2.3-alpha.4` → `0.3.0-alpha.1` | `ctx.sessionData` 与 `dsh-session-store` 接管会话状态与创建/分叉 |
+| **React 19 动态 Client 插件** | `0.2.3-alpha.3` | Web 客户端切至 React 19，`ui-slots` / `ui-primitives` / `ui-dockkit` 改为动态插件 |
+| **Exec-Host 体系** | `0.3.0-alpha.1` | 全面替代旧 `environment` 包名，统一命令执行宿主抽象 |
+| **内置 Computer Use** | `0.3.0-rc.2` → `0.3.0-rc.3` | 退役 `dsh-cua-bundle`，`ui-cua` 默认开启并默认注册 `computer-use` skill，新增 `ctx.appCastOverlays` |
+| **Agent 创建注册表** | `0.2.3-alpha.4` → `0.4.0-rc.1` | `ctx.agents.create()` / `.resume()` 取代 `AgentLoop.create` 与声明式 `config.agents` |
+| **Cordis 4.3.0 Fiber & 冒号键** | `0.4.0-alpha.1` → `0.4.0-rc.1` | `ctx.fiber.signal` / `ctx.fiber.task()`、冒号服务键（PR #9865）、严格 `ctx.get` 门禁 |
+| **`sessionSearch` 与 `environment/change`** | `0.4.0-alpha.1` → `0.4.0-rc.1` | 取代已移除的 `session/page`；V4 会话格式扩至 66 个已知事件；系统提示词支持热重载 |
 
 **口径警告（必须连带引用）**：本 checkout 里**最早的 tag 是 `dsh-v0.1.0-rc.7`（2026-08-17）**。
 更早的 `dsh-v0.0.1-rc.1` … `dsh-v0.1.0-rc.6` **只在 `docs/persistence-changes/releases/` 里有文档、没有 tag**。

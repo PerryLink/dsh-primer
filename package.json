@@ -1,6 +1,6 @@
 {
   "name": "dsh-primer",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "DSH plugin development as an on-demand agent skill: official docs mirror, version-compatibility matrix, migration seams, measured pitfalls, plus a scaffolder, checker and pack verifier CLI.",
   "type": "module",
   "main": "index.js",
@@ -171,7 +171,8 @@
         "0.3.0-rc.2",
         "0.3.0-rc.3",
         "0.3.0-rc.4",
-        "0.4.0-alpha.1"
+        "0.4.0-alpha.1",
+        "0.4.0-rc.1"
       ]
     },
     "capability": {

@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-primer/main/docs/assets/dsh-primer-hero-en-dark.webp">
@@ -7,13 +7,13 @@
 
 # dsh-primer
 
-वर्तमान संस्करण `0.6.2`।
+वर्तमान संस्करण `0.6.3`।
 
 **कोड लिखने से पहले पूछें कि लक्ष्य कौन-सा संस्करण है — एजेंट को याद की हुई API नहीं, होस्ट लाइन के अनुसार बनाने दें।**
 
 DeepSeek Harness के लिए प्लगइन-डेवलपमेंट ज्ञान-आधार: आधिकारिक दस्तावेज़ों का शब्दशः मिरर, संस्करण-संगतता मैट्रिक्स, माइग्रेशन seam और परखी हुई गलतियाँ, माँगने पर लोड होने वाली एजेंट स्किल के रूप में — साथ में `dsh-plugin-dev new / check / verify / seams / compat` CLI।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-29, वेंडर्ड `@deepseek-ai/cordis@4.3.0`; ऑफ़लाइन आधिकारिक दस्तावेज़ मिरर `dsh-v0.3.0-rc.4` पर पिन है)।
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -47,8 +47,8 @@ dsh plugin --profile <name> add dsh-primer
 
 | अंतराल | यह प्लगइन क्या जोड़ता है |
 |---|---|
-| **"मैं किस DSH के लिए बना रहा हूँ?"** | एक [संस्करण मैट्रिक्स](guide/version-matrix.md): वे पाँच मान जो स्वयं को "latest" कहते हैं, उप-पैकेजों के जमे हुए `latest` टैग, असंगत-बदलाव seam, और `peerDependencies` रेंज कैसे चुनें। **कोई स्थिर लाइन नहीं है।** |
-| **"यह संस्करण क्या तोड़ता है?"** | एक [माइग्रेशन गाइड](guide/migration-0.2.md) जो `0.1.6-alpha.2` → `0.2.2-rc.3` को उद्धरण-योग्य seam के रूप में व्यवस्थित करता है (§0–§13 0.1.6→0.2.1 लाइन, §14 rc.3 में जारी 0.2.2 लाइन के 46 `K1`–`K46` seam), हर एक में लक्षण *और* समाधान तथा आधिकारिक स्रोत — जिसमें डेटा-हानि का एक जोखिम और एक ऐसा बदलाव शामिल है जो मॉडल अनुरोध बनने से पहले ही prompt विफल कर देता है; [migration-0.3.md](guide/migration-0.3.md) 0.2.2-rc.3 → 0.3.0-rc.4 के U/P कॉरिडोर के साथ आगे बढ़ता है। |
+| **"मैं किस DSH के लिए बना रहा हूँ?"** | एक [संस्करण मैट्रिक्स](guide/version-matrix.md) और [संस्करण-दर-संस्करण सबक](guide/version-lessons.md): सभी 6 युग (`0.0.1` → `0.4.0-rc.1`), वे पाँच मान जो "latest" कहलाते हैं, जमे हुए टैग, 10 बार-बार आने वाली इंजीनियरिंग गलतियाँ और `engines.dsh` / `peerDependencies` रेंज चुनने के नियम। **कोई स्थिर लाइन नहीं है।** |
+| **"यह संस्करण क्या तोड़ता है?"** | उद्धरण-योग्य माइग्रेशन गाइड: `0.1.6-alpha.2` → `0.2.2-rc.3` ([migration-0.2.md](guide/migration-0.2.md)), `0.2.2-rc.3` → `0.3.0-rc.5` ([migration-0.3.md](guide/migration-0.3.md)), और `0.3.x` → `0.4.0-rc.1` ([migration-0.4.md](guide/migration-0.4.md), जिसमें `ctx.reflect.provide`, `@deepseek-ai/cordis@4.3.0`, `dsh-sdk` और Node `^24.22.3 || >=26.13.1` शामिल हैं), हर एक में लक्षण, समाधान और स्रोत। |
 | **"मेरा प्लगइन सचमुच सही है?"** | एक [शून्य-निर्भरता CLI](SKILL.md) (`dsh-plugin-dev new / check / verify / seams / compat`) और आधिकारिक दस्तावेज़ों का [शब्दशः ऑफ़लाइन मिरर](references/official-docs/), ताकि एजेंट अनुमान न लगाए बल्कि सटीक पृष्ठ उद्धृत करे। |
 
 <picture>
