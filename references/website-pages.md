@@ -480,9 +480,9 @@
 #### `/reference/cordis-api/fiber` —— Fiber（生成自 `vendor/cordis/src/fiber.ts`）
 
 - Fiber = 一个已加载插件实例（生命周期状态、校验后的配置、已注册 effect）。`ctx.fiber` 是当前 fiber；`ctx.effect()` 委托给它。
-- `ctx.effect(execute, label?)`：立即执行 `execute`，其产生的 disposer 在 disposer 被调用或 fiber 卸载时（逆序）执行；重复调用 disposer 是 no-op；已 dispose 抛 `CordisError('INACTIVE_EFFECT')`。
-- Fiber 类成员：`uid`（root 为 0，dispose 后为 null）、`ctx`、`config`、`state`（状态转移发 `internal/status`）、`dispose()`、`store`、`inertia`、`name`、`assertActive()`、`getEffects()`、`await()`、`restart()`、`update(config, noSave?)`（先跑 `internal/update` waterfall，HMR/更新钩子可 veto 或替换重启）。
-- `Effect` 类型（单 disposer / promise / (async) iterable）、`Disposable`、`EffectMeta`、`CordisError`（稳定 code）、`ValidationError`（StandardSchemaV1 校验失败）。
+- `ctx.effect(execute, label?)`：立即执行 `execute`，其产生的 disposer 在 disposer 被调用或 fiber 卸载时（逆序）执行；重复调用 disposer 是 no-op；非活跃/已 dispose 抛 `FiberError('NOT_LIVE' | 'DISPOSED')`（0.4.1-alpha.1 前为 `CordisError('INACTIVE_EFFECT')`）。
+- Fiber 类成员：`isLive`/`isDisposed`/`assertLive()`（0.4.1-alpha.1 起替代可空 `uid` 与 `assertActive()`）、`ctx`、`config`、`state`（状态转移发 `internal/status`）、`dispose()`、`store`、`inertia`、`name`、`getEffects()`、`await()`、`restart()`、`update(config, noSave?)`（先跑 `internal/update` waterfall，HMR/更新钩子可 veto 或替换重启）。
+- `Effect` 类型（单 disposer / promise / (async) iterable）、`Disposable`、`EffectMeta`、`FiberError`（稳定 code；0.4.1-alpha.1 前为 `CordisError`）、`ValidationError`（StandardSchemaV1 校验失败）。
 
 #### `/reference/cordis-api/inherited` —— 继承接口面（生成）
 

@@ -13,15 +13,14 @@
 
 面向 DeepSeek Harness 的插件开发知识库：官方文档逐字镜像、版本兼容矩阵、迁移 seam 与实战踩坑，装成一项按需加载的 agent 技能；外加 `dsh-plugin-dev new / check / verify / seams / compat` 脚手架与检查 CLI。
 
-最近一次核验：DeepSeek Harness `dsh-v0.4.0-rc.1`（2026-12-29，内置 `@deepseek-ai/cordis@4.3.0`；离线官方文档镜像快照为 `dsh-v0.3.0-rc.4`）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.1-alpha.1`（2026-12-29，默认 PTC `run_code` Agent Mode、移除内置 Creator `cordis` preset、内置 `@deepseek-ai/cordis@4.3.0`；离线官方文档镜像快照为 `dsh-v0.3.0-rc.4`）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [Français](README-fr.md) · [Русский](README-ru.md) · [Español](README-es.md) · [Português](README-pt.md) · [Deutsch](README-de.md) · [日本語](README-ja.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-primer?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-primer)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-primer/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-primer/actions/workflows/verify.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-primer?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-primer/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-primer?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-primer)
@@ -52,7 +51,7 @@ dsh plugin --profile <name> add dsh-primer
 | 缺口 | 本插件补什么 |
 |---|---|
 | **"我到底在对着哪一版开发？"** | [版本矩阵](guide/version-matrix.md) + [全版本演进经验与教训](guide/version-lessons.md)：五个都自称"最新"的值、子包 `latest` 冻结陷阱、六个时代的破坏性断层与静默失效模式，以及 `engines.dsh` 区间怎么选。**不存在稳定版**。 |
-| **"这一版破坏了什么？"** | [migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.2-rc.3）、[migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊）与 [migration-0.4.md](guide/migration-0.4.md)（0.3.0-rc.5 → 0.4.0-rc.1，含 Cordis 4.3.0、`MessageSourceMap` 迁移与移除 API 清单）。 |
+| **"这一版破坏了什么？"** | [migration-0.2.md](guide/migration-0.2.md)（0.1.6 → 0.2.2-rc.3）、[migration-0.3.md](guide/migration-0.3.md)（0.2.2-rc.3 → 0.3.0-rc.4 的 U/P 走廊）与 [migration-0.4.md](guide/migration-0.4.md)（0.3.0-rc.5 → `0.4.0-rc.1` / `0.4.1-alpha.1`，含 PTC 默认 Agent Mode、`presets/cordis.patch.yml` 移除、`FiberError`、`createMode`、Cordis 4.3.0 与 Node `^24.22.3 \|\| >=26.13.1`）。 |
 | **"我的插件真的对吗？"** | [零依赖 CLI](SKILL.md)（本包内置 `dsh-plugin-dev new / check / verify / seams / compat`，注意与独立插件包 `dsh-plugin-dev` 区分）+ [官方文档逐字离线镜像](references/official-docs/)，让 agent 能引确切页面而不是靠猜。 |
 
 <picture>

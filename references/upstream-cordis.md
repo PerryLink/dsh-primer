@@ -101,7 +101,7 @@ export class MyService extends Service {
   - 单个 disposer `() => T`
   - 一个 disposer 的 `Promise`
   - （async）可迭代的多个 disposer——**generator effect 每 yield 一个 disposer 就立即登记一个**
-  - 在已 dispose 的 fiber 上调用会抛 `CordisError('INACTIVE_EFFECT')`；返回非法形状抛 `TypeError`。
+  - 在非活跃或已 dispose 的 fiber 上调用会抛 `FiberError('NOT_LIVE' | 'DISPOSED')`（0.4.1-alpha.1 前为 `CordisError('INACTIVE_EFFECT')`）；返回非法形状抛 `TypeError`。
 - `ctx.fiber`：当前 fiber（拥有此 context 的插件实例）。`ctx.effect()` 委托给它。
 - **disposer 逆序执行、多个 async disposer 并发**：教程第二章明确提醒“如果拆除步骤必须顺序执行，把它们放进同一个 disposer 并在此 await”（https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/02-lifecycle-and-effects.md ）。
 

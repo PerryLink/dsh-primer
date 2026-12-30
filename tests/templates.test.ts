@@ -19,9 +19,9 @@ describe('scaffold templates', () => {
   it('follows the family package.json standards in both skeletons', () => {
     for (const lang of ['ts', 'js'] as const) {
       const pkg = JSON.parse(files(lang).get('package.json') ?? '{}')
-      expect(pkg.engines.node).toBe('^22.19.0 || >=24.0.0')
+      expect(pkg.engines.node).toBe('^24.22.3 || >=26.13.1')
       expect(pkg.packageManager).toBe('pnpm@11.7.0')
-      expect(pkg.peerDependencies['@deepseek-ai/cordis']).toBe('^4.0.2')
+      expect(pkg.peerDependencies['@deepseek-ai/cordis']).toBe('^4.0.2 || ^4.3.0')
       expect(pkg.peerDependencies['@deepseek-ai/schemastery']).toBe('^3.18.2')
       expect(pkg.peerDependencies['@deepseek-ai/dsh-tools']).toBe(DSH_PEER_RANGE)
       expect(pkg.devDependencies['@deepseek-ai/dsh-tools']).toBe(DSH_PEER_RANGE)

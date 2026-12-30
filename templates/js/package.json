@@ -19,13 +19,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/cordis": "^4.0.2 || ^4.3.0",
     "@deepseek-ai/dsh-tools": "{{dshPeerRange}}",
     "@deepseek-ai/schemastery": "^3.18.2",
     "vitest": "^3.2.7"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/cordis": "^4.0.2 || ^4.3.0",
     "@deepseek-ai/dsh-tools": "{{dshPeerRange}}",
     "@deepseek-ai/schemastery": "^3.18.2"
   },
@@ -34,6 +34,9 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
+    "capabilities": [
+      "tools:register"
+    ],
     "standards": {
       "schema": "dsh-levels/1",
       "entry": { "status": "not-run", "evidence": null },
@@ -42,7 +45,7 @@
     }
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "packageManager": "pnpm@11.7.0",
   "license": "Apache-2.0"
