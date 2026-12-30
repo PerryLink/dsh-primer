@@ -13,4 +13,7 @@ export default defineConfig({
   // With `platform: node` tsdown forces `.mjs`/`.cjs`; disable that so ESM output
   // follows the package `"type": "module"` and emits `dist/dsh-plugin-dev.js`.
   fixedExtension: false,
+  deps: {
+    neverBundle: [/^@perrylink\/dsh-core(?:\/|$)/],
+  },
 })
