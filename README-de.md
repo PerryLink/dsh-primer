@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-Aktuelle Version `0.6.4`.
+Aktuelle Version `0.6.5`.
 
 **Erst die Version klären, dann loslegen — damit der Agent Plugins für den Ziel-Host schreibt statt alte APIs aus dem Gedächtnis zu raten.**
 

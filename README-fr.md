@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-Version actuelle `0.6.4`.
+Version actuelle `0.6.5`.
 
 **Demandez d'abord la version ciblée — faites coder l'agent contre la ligne d'hôte réelle plutôt que de mémoire.**
 

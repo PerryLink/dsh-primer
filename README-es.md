@@ -7,7 +7,7 @@
 
 # dsh-primer
 
-Versión actual `0.6.4`.
+Versión actual `0.6.5`.
 
 **Pregunta primero a qué versión apuntas: haz que el agente construya contra la línea del host, no contra una API recordada.**
 
