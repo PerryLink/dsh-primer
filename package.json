@@ -39,6 +39,7 @@
     "README-pt.md",
     "README-de.md",
     "README-ja.md",
+    "README-ko.md",
     "README-hi.md",
     "STANDARDS.md",
     "docs/*.md",
@@ -63,7 +64,7 @@
     "url": "git+https://github.com/PerryLink/dsh-primer.git"
   },
   "scripts": {
-    "check": "pnpm run typecheck && pnpm test",
+    "check": "pnpm run typecheck && pnpm test && pnpm run check:readmes",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "typecheck:ci": "tsc --noEmit --pretty false",

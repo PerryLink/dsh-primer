@@ -36,6 +36,7 @@ const FAMILIES = [
       'README-pt.md',
       'README-de.md',
       'README-ja.md',
+      'README-ko.md',
       'README-hi.md',
     ],
   },

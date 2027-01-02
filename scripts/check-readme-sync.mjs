@@ -23,12 +23,13 @@ const LANGUAGES = [
   ['README-pt.md', 'pt'],
   ['README-de.md', 'de'],
   ['README-ja.md', 'ja'],
+  ['README-ko.md', 'ko'],
   ['README-hi.md', 'hi'],
 ]
 
 /** The configuration section heading, in any supported README language. */
-const CONFIG_HEADING = /^##\s+(?:Configuration|配置|設定|Настройка|Configuración|Configuração|Konfiguration|कॉन्फ़िगरेशन)\s*$/u
-const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '鍵', '配置键', '配置项', '参数', '选项', '字段', 'Clé', 'Ключ', 'Clave', 'Chave', 'Schlüssel', 'キー', 'कुंजी'])
+const CONFIG_HEADING = /^##\s+(?:Configuration|配置|設定|설정|Настройка|Configuración|Configuração|Konfiguration|कॉन्फ़िगरेशन)\s*$/u
+const HEADER_CELLS = new Set(['Key', 'Flag', 'Option', 'Name', 'Setting', 'Field', '键', '鍵', '配置键', '配置项', '参数', '选项', '字段', 'Clé', 'Ключ', 'Clave', 'Chave', 'Schlüssel', 'キー', '키', 'कुंजी'])
 
 const headingsOf = (text) => text.split(/\r?\n/u)
   .map(line => /^##\s+(.+)$/u.exec(line)?.[1]?.trim())
